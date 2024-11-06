@@ -10,16 +10,14 @@ const VerifyOTP = () => {
   const [otp, setOTP] = useState('')
   const dispatch = useDispatch()
   const router = useRouter()
-  const { loading, error, message, isAuthenticated, user } = useSelector((state) => state.auth)
-  
-  console.log(user);
-  
+  const { loading, error, message, isAuthenticated, user ,pendingVerificationEmail} = useSelector((state) => state.auth)
+    
   useEffect(() => {
     // Move any browser-only code here
     let timeoutId;
 
     if (isAuthenticated) {
-      timeoutId = setTimeout(() => router.push('/dashboard'), 0)
+      timeoutId = setTimeout(() => router.push('/'), 0)
     }
 
     if (message) {
@@ -44,7 +42,7 @@ const VerifyOTP = () => {
       return
     }
     try {
-      await dispatch(verifyOTP({ email: user.email, otp })).unwrap()
+      await dispatch(verifyOTP({ email: pendingVerificationEmail, otp })).unwrap()
     } catch (error) {
       console.error('OTP verification failed:', error)
     }

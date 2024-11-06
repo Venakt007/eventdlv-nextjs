@@ -8,7 +8,8 @@ const initialState = {
   isAuthenticated: false,
   loading: false,
   error: null,
-  message: null
+  lastChecked: null,
+  pendingVerificationEmail: null
 }
 
 // Create async thunks for authentication actions
@@ -17,7 +18,7 @@ export const loginUser = createAsyncThunk(
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const data = await authAPI.login(email, password);
-      return data.user; // Only return the user data
+      return data; // Only return the user data
     } catch (error) {
       return rejectWithValue(error.response?.data || { message: 'An error occurred during login' });
     }
@@ -64,6 +65,7 @@ export const verifyOTP = createAsyncThunk(
   'auth/verifyOTP',
   async ({ email, otp }, { rejectWithValue }) => {
     try {
+      console.log(email, otp);
       const data = await authAPI.verifyOTP(email, otp)
       console.log(data);
       
@@ -83,6 +85,8 @@ export const fetchUserData = createAsyncThunk(
       return response;
     } catch (error) {
       if (error.response?.status === 401) {
+        console.log(error.response?.status);
+        
         return rejectWithValue({ message: 'Session expired', clearAuth: true });
       }
       return rejectWithValue(error.response?.data || { message: 'Failed to fetch user data' });
@@ -111,9 +115,17 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(loginUser.fulfilled, (state, action) => {
+        console.log(action);
+        
         state.loading = false;
         state.user = action.payload;
-        state.isAuthenticated = true;
+        if (action.payload.statusCode === 203) {
+          state.pendingVerificationEmail = action.payload.data.userEmail;
+          state.message = 'User not verified';
+          state.error = 203;
+        } else {
+          state.isAuthenticated = true;
+        }
         state.error = null;
       })
       .addCase(loginUser.rejected, (state, action) => {
@@ -126,6 +138,7 @@ const authSlice = createSlice({
       .addCase(logoutUser.fulfilled, (state) => {
         state.user = null;
         state.isAuthenticated = false;
+        state.pendingVerificationEmail = null;
       })
       .addCase(signupUser.pending, (state) => {
         state.loading = true;
@@ -133,6 +146,7 @@ const authSlice = createSlice({
       })
       .addCase(signupUser.fulfilled, (state, action) => {
         state.loading = false;
+        state.pendingVerificationEmail = action.payload.email;
         state.error = null;
         state.message = 'Signup successful. Please verify your email.';
       })
@@ -151,6 +165,7 @@ const authSlice = createSlice({
         state.accessToken = action.payload.accessToken;
         state.refreshToken = action.payload.refreshToken;
         state.isAuthenticated = true;
+        state.pendingVerificationEmail = null;
         state.message = 'Email verified successfully';
       })
       .addCase(verifyOTP.rejected, (state, action) => {
@@ -159,22 +174,17 @@ const authSlice = createSlice({
       })
       .addCase(fetchUserData.pending, (state) => {
         state.loading = true;
-        state.error = null;
       })
       .addCase(fetchUserData.fulfilled, (state, action) => {
         state.loading = false;
-        state.user = action.payload; // Store the user data directly
+        state.user = action.payload;
         state.isAuthenticated = true;
-        state.error = null; // Clear any previous errors
-        // We don't need to set tokens here as they are handled by cookies
+        state.lastChecked = Date.now();
       })
-      .addCase(fetchUserData.rejected, (state, action) => {
+      .addCase(fetchUserData.rejected, (state, action) => {        
         state.loading = false;
-        state.error = action.payload?.message || 'Failed to fetch user data';
-        if (action.payload?.clearAuth) {
-          state.isAuthenticated = false;
-          state.user = null;
-        }
+        state.error = action.payload.message;
+        state.lastChecked = Date.now();
       });
   },
 })

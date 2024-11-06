@@ -26,7 +26,7 @@ const SignInForm = () => {
         console.log("Authentication successful:", message);
         toast.success(message)
         router.push('/')
-      } else if (message === 'User not verified') {
+      } else if (error === 203) {
         console.log("Email verification required:", message);
         toast.info('Please verify your email')
         router.push('/auth/verify-otp')
