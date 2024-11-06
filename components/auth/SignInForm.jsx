@@ -23,7 +23,7 @@ const SignInForm = () => {
     
     if (message) {
       if (isAuthenticated) {
-        console.log("Authentication successful:", message);
+        console.log("Authentication successful :", message);
         toast.success(message)
         router.push('/')
       } else if (error === 203) {
