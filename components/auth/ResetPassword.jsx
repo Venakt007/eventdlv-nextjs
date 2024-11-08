@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { resetPassword } from '@/api/auth'
 import { useSelector } from 'react-redux'
 import { FaArrowLeft } from 'react-icons/fa'
-import Button from '../Ui/ButtonBlack'
+import Button from '@/components/Ui/ButtonBlack'
 
 const ResetPassword = () => {
   const [otp, setOtp] = useState('')

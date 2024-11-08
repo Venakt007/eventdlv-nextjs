@@ -1,18 +1,17 @@
 'use client'
 
 import React, { useState } from 'react'
-import Button from '../Ui/ButtonBlack'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { useDispatch, useSelector } from 'react-redux'
 import { sendOtp } from '@/store/slices/authSlice'
+import Button from '@/components/Ui/ButtonBlack'
 
 const SendOtpForm = () => {
   const [email, setEmail] = useState('')
   const router = useRouter()
   const dispatch = useDispatch()
-  const { loading } = useSelector((state) => state.auth) // Extract only what's needed
-
+  const { loading } = useSelector((state) => state.auth)
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {

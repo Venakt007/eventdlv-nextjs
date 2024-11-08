@@ -7,7 +7,7 @@ import { signInSchema } from '@/utils/validationSchemas'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import Button from '../Ui/ButtonBlack'
+import ButtonBlack from '@/components/Ui/ButtonBlack'
 
 const SignInForm = () => {
   const [email, setEmail] = useState('')
@@ -96,7 +96,7 @@ const SignInForm = () => {
           <div>
             <input
               type='email'
-              placeholder='Enter your email'
+              placeholder='Enter email'
               value={email}
               onChange={handleChange}
               required
@@ -109,7 +109,7 @@ const SignInForm = () => {
           <div>
             <input
               type='password'
-              placeholder='Enter your password'
+              placeholder='Enter password'
               value={password}
               onChange={handleChange}
               required
@@ -120,7 +120,7 @@ const SignInForm = () => {
             )}
           </div>
           {errors.form && <p className='text-red-500 text-sm'>{errors.form}</p>}
-          <Button
+          <ButtonBlack
             type='submit'
             className={`w-full font-bold py-2 px-4 rounded ${
               isFormValid
@@ -130,7 +130,7 @@ const SignInForm = () => {
             disabled={!isFormValid}
           >
             Sign In
-          </Button>
+          </ButtonBlack>
         </form>
         <div className='text-center'>
           <Link href='/auth/send-otp' className='text-blue-500 hover:underline'>

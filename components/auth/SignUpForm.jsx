@@ -5,7 +5,7 @@ import { signupUser } from '@/store/slices/authSlice'
 import { signUpSchema } from '@/utils/validationSchemas'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import Button from '../Ui/ButtonBlack'
+import Button from '@/components/Ui/ButtonBlack'
 
 const SignUpForm = () => {
   const [formData, setFormData] = useState({
