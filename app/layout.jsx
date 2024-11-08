@@ -4,16 +4,14 @@ import { Toaster } from 'sonner'
 
 export const metadata = {
   title: 'Visual Lab',
-  description: 'Your Visual Lab application', 
+  description: 'Your Visual Lab application',
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang='en'>
       <body>
-        <Providers>
-          {children}
-        </Providers>
+        <Providers>{children}</Providers>
         <Toaster />
       </body>
     </html>

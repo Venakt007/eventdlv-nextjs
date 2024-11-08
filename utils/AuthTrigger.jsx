@@ -1,8 +1,0 @@
-'use client'
-
-import { useAuth } from '@/hooks/useAuth'
-
-export default function AuthTrigger() {
-  useAuth()
-  return null
-}

@@ -6,7 +6,6 @@
 
 body {
   margin: 0;
-  /* font-family: 'Koulen', sans-serif; */
-  font-family: theme('fontFamily.sans');
-  background-color: #525151;
+  font-family: 'Koulen', sans-serif;
+  background-color: #f3f3f3;
 }
