@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { resetPassword } from '@/api/auth'
 import { useSelector } from 'react-redux'
 import { FaArrowLeft } from 'react-icons/fa'
-import Button from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/Ui/ButtonBlack'
 
 const ResetPassword = () => {
   const [otp, setOtp] = useState('')
@@ -84,12 +84,12 @@ const ResetPassword = () => {
               className='w-full p-3 border rounded-lg focus:outline-none'
             />
           </div>
-          <Button
+          <ButtonBlack
             type='submit'
             className='w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded'
           >
             Reset Password
-          </Button>
+          </ButtonBlack>
         </form>
       </div>
     </div>

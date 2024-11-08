@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { verifyOTP } from '@/store/slices/authSlice'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import Button from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/Ui/ButtonBlack'
 
 const VerifyOTP = () => {
   const [otp, setOTP] = useState('')
@@ -58,13 +58,13 @@ const VerifyOTP = () => {
             className='w-full p-3 border rounded-lg focus:outline-none'
           />
         </div>
-        <Button
+        <ButtonBlack
           type='submit'
           className='w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded'
           disabled={loading}
         >
           {loading ? 'Verifying...' : 'Verify OTP'}
-        </Button>
+        </ButtonBlack>
       </form>
     </div>
   )

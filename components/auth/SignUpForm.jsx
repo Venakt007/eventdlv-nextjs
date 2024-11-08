@@ -5,7 +5,7 @@ import { signupUser } from '@/store/slices/authSlice'
 import { signUpSchema } from '@/utils/validationSchemas'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import Button from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/Ui/ButtonBlack'
 
 const SignUpForm = () => {
   const [formData, setFormData] = useState({
@@ -177,7 +177,7 @@ const SignUpForm = () => {
             )}
           </div>
           {errors.form && <p className='text-red-500 text-sm'>{errors.form}</p>}
-          <Button
+          <ButtonBlack
             type='submit'
             className={`w-full font-bold py-2 px-4 rounded ${
               isFormValid
@@ -187,7 +187,7 @@ const SignUpForm = () => {
             disabled={!isFormValid}
           >
             Sign Up
-          </Button>
+          </ButtonBlack>
         </form>
       </div>
     </div>

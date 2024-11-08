@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { useDispatch, useSelector } from 'react-redux'
 import { sendOtp } from '@/store/slices/authSlice'
-import Button from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/Ui/ButtonBlack'
 
 const SendOtpForm = () => {
   const [email, setEmail] = useState('')
@@ -46,9 +46,9 @@ const SendOtpForm = () => {
           disabled={loading}
         />
       </div>
-      <Button type='submit' disabled={loading}>
+      <ButtonBlack type='submit' disabled={loading}>
         {loading ? 'Sending...' : 'Send OTP'}
-      </Button>
+      </ButtonBlack>
     </form>
   )
 }
