@@ -7,7 +7,7 @@ import { signInSchema } from '@/utils/validationSchemas'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import ButtonBlack from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const SignInForm = () => {
   const [email, setEmail] = useState('')

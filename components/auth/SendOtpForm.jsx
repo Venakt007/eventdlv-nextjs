@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { useDispatch, useSelector } from 'react-redux'
 import { sendOtp } from '@/store/slices/authSlice'
-import ButtonBlack from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const SendOtpForm = () => {
   const [email, setEmail] = useState('')

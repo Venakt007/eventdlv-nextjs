@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { verifyOTP } from '@/store/slices/authSlice'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import ButtonBlack from '@/components/Ui/ButtonBlack'
+import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const VerifyOTP = () => {
   const [otp, setOTP] = useState('')
