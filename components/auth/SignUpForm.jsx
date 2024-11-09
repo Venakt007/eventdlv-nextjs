@@ -36,7 +36,7 @@ const SignUpForm = () => {
     try {
       await dispatch(signupUser(data)).unwrap()
     } catch (error) {
-      toast.error(error || 'An error occurred during signup')
+      toast.error(error.message || 'An error occurred during signup')
     }
   }
 

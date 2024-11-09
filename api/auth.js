@@ -137,3 +137,20 @@ export const resetPassword = async ({
     throw error
   }
 }
+
+// Change Password
+export const changePassword = async ({ oldPassword, newPassword }) => {
+  try {
+    const response = await axios.patch(
+      `${API_URL}/changepassword`,
+      { oldPassword, newPassword },
+      {
+        withCredentials: true,
+      }
+    )
+    return response.data
+  } catch (error) {
+    console.error('Change password error:', error)
+    throw error
+  }
+}
