@@ -216,6 +216,7 @@ const authSlice = createSlice({
         state.loading = false
       })
       .addCase(fetchUserData.rejected, (state, action) => {
+        console.log('rejected')
         state.loading = false
         state.message = action.payload.message || 'Session Expired'
         state.isAuthenticated = false
