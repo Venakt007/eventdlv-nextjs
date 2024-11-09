@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { useSelector } from 'react-redux'
-import withAuth from '@/components/hoc/withAuth'
+import withAuth from '@/hooks/withAuth'
 
 function ProfilePage() {
   const { user } = useSelector((state) => state.auth)

@@ -17,8 +17,8 @@ const withAuth = (WrappedComponent) => {
       const checkAuth = async () => {
         if (!isAuthenticated && !loading) {
           toast.info(message)
-          router.push('/auth/signin')
           dispatch(clearAuthMessage())
+          router.push('/auth/signin')
         }
       }
       checkAuth()
