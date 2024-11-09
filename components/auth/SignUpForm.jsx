@@ -1,6 +1,6 @@
 'use client'
 import { useState, useCallback, useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { signupUser } from '@/store/slices/authSlice'
 import { signUpSchema } from '@/utils/validationSchemas'
 import { useRouter } from 'next/navigation'
@@ -8,6 +8,9 @@ import { toast } from 'sonner'
 import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const SignUpForm = () => {
+  const dispatch = useDispatch()
+  const router = useRouter()
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -17,10 +20,17 @@ const SignUpForm = () => {
     gender: 'other',
   })
   const [errors, setErrors] = useState({})
-  const dispatch = useDispatch()
   const [isFormValid, setIsFormValid] = useState(false)
-  const router = useRouter()
-  const [message, setMessage] = useState('')
+  const { loading, message, statusCode } = useSelector((state) => state.auth)
+
+  useEffect(() => {
+    if (message) {
+      if (statusCode === 201) {
+        toast.success(message)
+        router.push('/auth/verify-otp')
+      }
+    }
+  }, [message, statusCode])
 
   const validateForm = useCallback(() => {
     try {
@@ -50,35 +60,10 @@ const SignUpForm = () => {
     try {
       const validatedData = signUpSchema.parse(formData)
       const result = await dispatch(signupUser(validatedData)).unwrap()
-      if (result.message && result.message.includes('verify your email')) {
-        setMessage(result.message)
-        toast.success(result.message)
-        router.push('/auth/verify-otp')
-      }
     } catch (error) {
-      if (error.errors) {
-        // Zod validation error
-        const formattedErrors = {}
-        error.errors.forEach((err) => {
-          formattedErrors[err.path[0]] = err.message
-        })
-        setErrors(formattedErrors)
-      } else {
-        // API error
-        setErrors({ form: error.message || 'An error occurred during signup' })
-        toast.error(error.message || 'An error occurred during signup')
-      }
+      toast.error(error.message || 'An error occurred during signup')
     }
   }
-
-  useEffect(() => {
-    let timeoutId
-    if (message && message.includes('verify your email')) {
-      toast.success(message)
-      timeoutId = setTimeout(() => router.push('/auth/verify-otp'), 0)
-    }
-    return () => clearTimeout(timeoutId)
-  }, [message, router])
 
   return (
     <div className=''>

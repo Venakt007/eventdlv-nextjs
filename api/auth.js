@@ -1,8 +1,6 @@
 import axios from 'axios'
-import Cookies from 'js-cookie'
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api/v1/user'
+const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/user'
 
 export const login = async (email, password) => {
   try {
@@ -10,9 +8,11 @@ export const login = async (email, password) => {
       `${API_URL}/login`,
       { email, password },
       {
-        withCredentials: true, // This is crucial for receiving and sending cookies
+        withCredentials: true,
       }
     )
+    console.log(response)
+
     return response.data
   } catch (error) {
     console.log('Login error:', error)
@@ -96,12 +96,9 @@ export const getUserData = async () => {
     const response = await axios.get(`${API_URL}/userdata`, {
       withCredentials: true,
     })
-    console.log('User data fetched successfully')
-    console.log(response.data)
-
     return response.data.data
   } catch (error) {
-    console.error('Error fetching user data:', error.message)
+    console.error('Error fetching user data:', error)
     throw error
   }
 }

@@ -9,6 +9,7 @@ const initialState = {
   isAuthenticated: false,
   loading: false,
   error: null,
+  statusCode: null,
   message: null,
   lastChecked: null,
   pendingVerificationEmail: null,
@@ -20,6 +21,8 @@ export const loginUser = createAsyncThunk(
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const data = await authAPI.login(email, password)
+      console.log(data)
+
       return data // Only return the user data
     } catch (error) {
       return rejectWithValue(
@@ -120,6 +123,7 @@ const authSlice = createSlice({
     clearAuthMessage: (state) => {
       state.message = null
       state.error = null
+      state.statusCode = null
     },
     logout: (state) => {
       state.user = null
@@ -132,22 +136,29 @@ const authSlice = createSlice({
       .addCase(loginUser.pending, (state) => {
         state.loading = true
         state.error = null
+        state.statusCode = null
+        state.message = null
       })
       .addCase(loginUser.fulfilled, (state, action) => {
-        state.loading = false
         state.user = action.payload.data.user
         state.message = action.payload.message || 'Login successful'
         if (action.payload.statusCode === 203) {
+          console.log(action.payload.data)
           state.pendingVerificationEmail = action.payload.data.userEmail
           state.error = action.payload.statusCode
+          state.statusCode = action.payload.statusCode
         } else {
           state.isAuthenticated = true
+          state.statusCode = action.payload.statusCode
+          state.accessToken = action.payload.accessToken
+          state.refreshToken = action.payload.refreshToken
         }
+        state.loading = false
       })
       .addCase(loginUser.rejected, (state, action) => {
-        state.loading = false
-        state.error = action.payload?.error || 'Login failed'
+        state.statusCode = action.payload.statusCode
         state.message = action.payload.message
+        state.loading = false
       })
       .addCase(refreshUserToken.fulfilled, (state, action) => {
         state.accessToken = action.payload.accessToken
@@ -162,15 +173,19 @@ const authSlice = createSlice({
         state.error = null
       })
       .addCase(signupUser.fulfilled, (state, action) => {
+        console.log(action.payload)
+        state.pendingVerificationEmail = action.payload.data.email
+        state.statusCode = action.payload.statusCode
+        state.message = action.payload.message
         state.loading = false
-        state.pendingVerificationEmail = action.payload.email
-        state.error = null
-        state.message = 'Signup successful. Please verify your email.'
       })
       .addCase(signupUser.rejected, (state, action) => {
+        console.log(action.payload)
+
         state.loading = false
         state.error = action.payload
-        state.message = action.payload || 'Signup failed'
+        state.statusCode = action.payload.statusCode
+        state.message = action.payload.message || 'Signup failed'
       })
       .addCase(verifyOTP.pending, (state) => {
         state.loading = true
@@ -180,8 +195,6 @@ const authSlice = createSlice({
         console.log(action.payload)
         state.loading = false
         state.user = action.payload.data
-        state.accessToken = action.payload.accessToken
-        state.refreshToken = action.payload.refreshToken
         state.isAuthenticated = true
         state.pendingVerificationEmail = null
         state.message = action.payload.message || 'Email verified successfully'
@@ -197,6 +210,8 @@ const authSlice = createSlice({
         state.loading = true
       })
       .addCase(fetchUserData.fulfilled, (state, action) => {
+        console.log(action.payload)
+
         state.loading = false
         state.user = action.payload
         state.isAuthenticated = true
@@ -218,8 +233,8 @@ const authSlice = createSlice({
       })
       .addCase(sendOtp.rejected, (state, action) => {
         state.loading = false
-        state.error = action.payload?.error || 'Failed to Send OTP'
-        state.pendingVerificationEmail = null
+        state.statusCode = action.payload.statusCode
+        state.message = action.payload.message || 'Failed to Send OTP'
       })
   },
 })
