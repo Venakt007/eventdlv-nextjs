@@ -58,17 +58,6 @@ const SendOtpForm = () => {
     try {
       sendOtpSchema.parse({ email })
       const resultAction = await dispatch(sendOtp({ email }))
-
-      if (sendOtp.fulfilled.match(resultAction)) {
-        const message = resultAction.payload.message
-        toast.success(message)
-        setTimeout(() => {
-          router.push('/auth/reset-password') // Add a delay for better UX
-        }, 1000)
-      } else {
-        const errorMessage = resultAction.error?.message || 'Failed to send OTP'
-        toast.error(errorMessage)
-      }
     } catch (err) {
       toast.error(err.message || 'Server Error')
     }

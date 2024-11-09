@@ -240,6 +240,5 @@ const authSlice = createSlice({
   },
 })
 
-// Export actions and reducer
 export const { clearAuthMessage, logout } = authSlice.actions
 export default authSlice.reducer

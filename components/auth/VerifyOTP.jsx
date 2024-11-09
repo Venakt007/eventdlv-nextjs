@@ -39,23 +39,19 @@ const VerifyOTP = () => {
   const handleOtpChange = (e) => {
     const value = e.target.value
     setOTP(value)
-    validateOtp(value) // Validate on each input change
+    validateOtp(value)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
 
     try {
-      otpSchema.parse({ otp }) // Final validation before submission
+      otpSchema.parse({ otp })
       await dispatch(
         verifyOTP({ email: pendingVerificationEmail, otp })
       ).unwrap()
     } catch (error) {
-      if (error) {
-        toast.error(error)
-      } else {
-        toast.error('An error occurred. Please try again.')
-      }
+      toast.error(error.message || 'An error occurred. Please try again.')
     }
   }
 
