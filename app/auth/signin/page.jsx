@@ -46,7 +46,7 @@ function SignIn() {
         </button>
         <button
           style={{
-            padding: '10px 40px',
+            padding: '10px 35px',
             color: '#fff',
             backgroundColor: !isLoginActive ? '#4e4f51' : '#323334',
             borderRadius: '33px',

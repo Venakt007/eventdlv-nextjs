@@ -210,17 +210,17 @@ const authSlice = createSlice({
         state.loading = true
       })
       .addCase(fetchUserData.fulfilled, (state, action) => {
-        console.log(action.payload)
-
-        state.loading = false
         state.user = action.payload
         state.isAuthenticated = true
         state.lastChecked = Date.now()
+        state.loading = false
       })
       .addCase(fetchUserData.rejected, (state, action) => {
         state.loading = false
-        state.error = action.payload?.error || 'Failed to fetch user data'
+        state.message = action.payload.message || 'Session Expired'
+        state.isAuthenticated = false
         state.lastChecked = Date.now()
+        state.user = null
       })
       .addCase(sendOtp.pending, (state) => {
         state.loading = true
