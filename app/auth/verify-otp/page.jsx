@@ -1,13 +1,15 @@
 import VerifyOTP from '@/components/auth/VerifyOTP'
-import withMainLayout from '@/components/layout/withMainLayout';
+import AuthLayout from '@/components/layout/AuthLayout'
+import withMainLayout from '@/components/layout/withMainLayout'
 
 function VerifyOTPPage() {
   return (
     <div>
-      <h1>Verify OTP</h1>
-      <VerifyOTP />
+      <AuthLayout>
+        <VerifyOTP />
+      </AuthLayout>
     </div>
-  );
+  )
 }
 
-export default withMainLayout(VerifyOTPPage);
+export default withMainLayout(VerifyOTPPage)

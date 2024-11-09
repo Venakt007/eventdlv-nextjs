@@ -11,22 +11,23 @@ function AuthTrigger() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    Promise.resolve(auth.initAuth()).finally(() => setLoading(false)) 
+    Promise.resolve(auth.initAuth()).finally(() => setLoading(false))
   }, [auth])
 
   if (loading) {
-    return   <>
-    <Loader2 />
-    </>
+    return (
+      <>
+        <Loader2 />
+      </>
+    )
   }
 
   return null
 }
 
-
 export function Providers({ children }) {
-  return ( 
-  <Provider store={store}>
+  return (
+    <Provider store={store}>
       <AuthTrigger />
       {children}
     </Provider>
