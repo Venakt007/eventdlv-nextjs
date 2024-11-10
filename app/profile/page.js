@@ -1,7 +1,8 @@
+import React from 'react'
 import ProfilePage from '@/components/shared/ProfilePage'
 import ProfileLayout from '@/layout/ProfileLayout'
 
-export default function Profile() {
+const InfoPage = () => {
   return (
     <>
       <ProfileLayout>
@@ -10,3 +11,5 @@ export default function Profile() {
     </>
   )
 }
+
+export default InfoPage
