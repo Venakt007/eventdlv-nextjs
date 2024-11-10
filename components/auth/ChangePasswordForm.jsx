@@ -1,3 +1,4 @@
+'use client'
 import React, { useState } from 'react'
 import { changePassword } from '@/api/auth'
 import { toast } from 'sonner'
@@ -7,7 +8,7 @@ const ChangePasswordForm = () => {
   const [newPassword, setNewPassword] = useState('')
 
   const handleSubmit = async (e) => {
-    e.preventDefault() // Prevent default form submission
+    e.preventDefault()
 
     try {
       const response = await changePassword({ oldPassword, newPassword })
@@ -22,7 +23,7 @@ const ChangePasswordForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className='bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4'
+      className='bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 font-sans'
     >
       <h2 className='text-2xl font-semibold mb-4'>Change Password</h2>
       <div className='mb-4'>
