@@ -21,8 +21,6 @@ const SignInForm = () => {
     register,
     handleSubmit,
     formState: { errors, isValid },
-    setValue, // To manually set form values if needed
-    reset, // If you want to reset form manually
   } = useForm({
     resolver: zodResolver(signInSchema),
     mode: 'onChange',
@@ -42,8 +40,7 @@ const SignInForm = () => {
     }
   }, [message, statusCode, dispatch, router])
 
-  const onSubmit = async (data, e) => {
-    e.preventDefault()
+  const onSubmit = async (data) => {
     try {
       await dispatch(loginUser(data)).unwrap()
     } catch (error) {
@@ -81,12 +78,8 @@ const SignInForm = () => {
           )}
         </div>
         <ButtonBlack
-          type='submit'
-          className={`w-full font-bold py-2 px-4 rounded ${
-            loading
-              ? 'bg-blue-500 hover:bg-blue-600 text-white'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+          type='submit' // Important for form submission
+          className={`w-full font-bold py-2 px-4 rounded`}
           disabled={loading || !isValid}
         >
           {loading ? 'Signing In...' : 'Sign In'}

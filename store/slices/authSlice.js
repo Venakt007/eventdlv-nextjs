@@ -22,8 +22,7 @@ export const loginUser = createAsyncThunk(
     try {
       const data = await authAPI.login(email, password)
       console.log(data)
-
-      return data // Only return the user data
+      return data
     } catch (error) {
       return rejectWithValue(
         error.response?.data || { message: 'An error occurred during login' }
@@ -140,6 +139,7 @@ const authSlice = createSlice({
         state.message = null
       })
       .addCase(loginUser.fulfilled, (state, action) => {
+        state.loading = false
         state.user = action.payload.data.user
         state.message = action.payload.message || 'Login successful'
         if (action.payload.statusCode === 203) {
@@ -153,12 +153,11 @@ const authSlice = createSlice({
           state.accessToken = action.payload.accessToken
           state.refreshToken = action.payload.refreshToken
         }
-        state.loading = false
       })
       .addCase(loginUser.rejected, (state, action) => {
+        state.loading = false
         state.statusCode = action.payload.statusCode
         state.message = action.payload.message
-        state.loading = false
       })
       .addCase(refreshUserToken.fulfilled, (state, action) => {
         state.accessToken = action.payload.accessToken
@@ -210,10 +209,10 @@ const authSlice = createSlice({
         state.loading = true
       })
       .addCase(fetchUserData.fulfilled, (state, action) => {
+        state.loading = false
         state.user = action.payload
         state.isAuthenticated = true
         state.lastChecked = Date.now()
-        state.loading = false
       })
       .addCase(fetchUserData.rejected, (state, action) => {
         state.loading = false

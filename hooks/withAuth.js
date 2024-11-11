@@ -1,4 +1,3 @@
-// utils/withAuth.js
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useDispatch, useSelector } from 'react-redux'
@@ -15,14 +14,18 @@ const withAuth = (WrappedComponent) => {
 
     useEffect(() => {
       const checkAuth = async () => {
-        if (!isAuthenticated && !loading) {
-          toast.info(message)
-          dispatch(clearAuthMessage())
-          router.push('/auth/signin')
-        }
+        setTimeout(() => {
+          if (!isAuthenticated && !loading) {
+            if (message) {
+              toast.info(message)
+              dispatch(clearAuthMessage())
+              router.push('/auth/signin')
+            }
+          }
+        }, 1000)
       }
       checkAuth()
-    }, [isAuthenticated, loading, dispatch, router])
+    }, [isAuthenticated, loading, dispatch, router, message])
 
     return <WrappedComponent {...props} />
   }
