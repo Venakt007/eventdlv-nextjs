@@ -23,7 +23,7 @@ const ProfileLayout = ({ children }) => {
         Home
       </button>
       <div
-        className='relative h-48 bg-cover bg-center rounded-lg'
+        className='relative h-48 mb-10 bg-cover bg-center rounded-lg'
         style={styling}
       >
         {/* Profile Picture */}
@@ -44,7 +44,7 @@ const ProfileLayout = ({ children }) => {
         </div>
       </div>
 
-      <div className='flex mt-16'>
+      <div className='flex mt-18'>
         {/* Left Side Navbar for User Profile */}
         <UserSidebar />
 

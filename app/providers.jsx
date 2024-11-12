@@ -8,13 +8,13 @@ import { fetchUserData } from '../store/slices/authSlice'
 
 function AuthTrigger() {
   const dispatch = useDispatch()
-  const { loading } = useSelector((state) => state.auth)
+  const { currentLoading } = useSelector((state) => state.auth)
 
   useEffect(() => {
     dispatch(fetchUserData())
   }, [dispatch])
 
-  if (loading) {
+  if (currentLoading) {
     return <Loader2 />
   }
 }
