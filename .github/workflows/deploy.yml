@@ -1,18 +1,15 @@
 name: Deploy Next.js site
 
 on:
-  # Trigger the workflow on pushes to specific branches
   push:
     branches: ["main", "production", "development"]
 
-  # Allows you to run this workflow manually
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
     steps:
@@ -69,15 +66,22 @@ jobs:
             echo "DEPLOY_PATH=./deployfrontend/development" >> $GITHUB_ENV
           fi
 
-      # Step to upload build files to the self-hosted server
+      - name: Ensure PM2 is installed
+        run: |
+          sudo npm install -g pm2  # Install PM2 globally if not already installed
+
+      - name: Set Folder Permissions
+        run: |
+          sudo chown -R githubrunner:githubrunner $DEPLOY_PATH  # Adjust based on user
+          sudo chmod -R 755 $DEPLOY_PATH  # Make deploy folder writable
+
       - name: Deploy Application
         run: |
           echo "Deploying to $DEPLOY_PATH"
           mkdir -p $DEPLOY_PATH
           cp -R .next/* $DEPLOY_PATH
 
-      # Restart the application with PM2
       - name: Restart PM2 Process
         run: |
-          pm2 restart frontend_app  # Replace 'frontend_app' with your PM2 process name
-          pm2 save
+          sudo -u githubrunner pm2 restart frontend_app  # Run pm2 as githubrunner user
+          sudo -u githubrunner pm2 save
