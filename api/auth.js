@@ -2,8 +2,6 @@ import axios from 'axios'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/user'
 
-console.log(API_URL)
-
 export const login = async (email, password) => {
   try {
     const response = await axios.post(
