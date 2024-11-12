@@ -54,16 +54,15 @@ jobs:
       - name: Build with Next.js
         run: NODE_OPTIONS="--max-old-space-size=4096" ${{ steps.detect-package-manager.outputs.runner }} next build
 
-
       - name: Set Deployment Path
         id: set-path
         run: |
           if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "DEPLOY_PATH=./deployfrontend/main" >> $GITHUB_ENV
+            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/main" >> $GITHUB_ENV
           elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-            echo "DEPLOY_PATH=./deployfrontend/production" >> $GITHUB_ENV
+            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/production" >> $GITHUB_ENV
           elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-            echo "DEPLOY_PATH=./deployfrontend/development" >> $GITHUB_ENV
+            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
           fi
 
       - name: Deploy Application
@@ -71,8 +70,6 @@ jobs:
           echo "Deploying to $DEPLOY_PATH"
           mkdir -p $DEPLOY_PATH
           cp -R .next/* $DEPLOY_PATH
-
- 
 
       - name: Restart PM2 Processes
         run: pm2 restart all
