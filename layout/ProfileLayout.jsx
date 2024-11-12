@@ -1,57 +1,62 @@
 'use client'
-
 import UserSidebar from '@/components/layout/sidebar/UserSidebar'
 import { useSelector } from 'react-redux'
 import profileIcon from '@/assets/profile/profile-pic.png'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { FaArrowLeft } from 'react-icons/fa'
+import Loader2 from '@/components/ui/Loader2'
 
 const ProfileLayout = ({ children }) => {
   const user = useSelector((state) => state.auth.user)
   const router = useRouter()
+
+  const { currentLoading } = useSelector((state) => state.auth)
+
+  if (currentLoading) {
+    return (
+      <div className='loader-container'>
+        <Loader2 />
+      </div>
+    )
+  }
+
   const styling = {
     backgroundImage: `url('https://res.cloudinary.com/dphwk3hos/image/upload/v1727170489/pexels-pixabay-531880_hujubk.jpg')`,
   }
+
   return (
-    <div className='px-4 pt-5 md:px-10 font-sans font-semibold'>
-      <button
-        className='flex items-center text-black-600 mb-4'
-        onClick={() => router.push('/')}
-      >
-        <FaArrowLeft className='mr-2' />
+    <div className='profile-layout'>
+      <button className='back-button' onClick={() => router.push('/')}>
+        <FaArrowLeft className='back-icon' />
         Home
       </button>
-      <div
-        className='relative h-48 mb-10 bg-cover bg-center rounded-lg'
-        style={styling}
-      >
+
+      {/* Top Section */}
+      <div className='top-section' style={styling}>
         {/* Profile Picture */}
-        <div className='absolute -bottom-12 left-8'>
+        <div className='profile-picture'>
           <Image
             src={profileIcon}
             alt='Profile'
             width={96}
             height={96}
-            className='w-24 h-24 rounded-full border-4 border-white shadow-lg'
+            className='profile-image'
           />
         </div>
+
         {/* User Name */}
-        <div className='absolute bottom-4 left-36 text-white'>
-          <h1 className='text-3xl font-sans font-semibold'>
-            {user ? user.fullName : 'User Name'}
-          </h1>
+        <div className='user-name'>
+          <h1>{user ? user.fullName : 'User Name'}</h1>
         </div>
       </div>
 
-      <div className='flex mt-18'>
+      <div className='content-wrapper'>
         {/* Left Side Navbar for User Profile */}
         <UserSidebar />
 
         {/* Right Content */}
-        <div className='flex-1 h-full'>
-          <div>{children}</div>
-        </div>
+        <div className='main-content'>{children}</div>
       </div>
     </div>
   )

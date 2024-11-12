@@ -12,7 +12,7 @@ const initialState = {
   statusCode: null,
   message: null,
   pendingVerificationEmail: null,
-  currentLoading: null,
+  currentLoading: true,
 }
 
 // Create async thunks for authentication actions
