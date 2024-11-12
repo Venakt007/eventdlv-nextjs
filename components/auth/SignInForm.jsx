@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { loginUser, clearAuthMessage } from '@/store/slices/authSlice'
 import { toast } from 'sonner'
@@ -32,24 +32,19 @@ const SignInForm = () => {
         toast.success(message)
         dispatch(clearAuthMessage())
         router.push('/')
-        dispatch(clearAuthMessage())
       } else if (statusCode === 203) {
-        console.log('Stat')
-
         toast.info(message)
         dispatch(clearAuthMessage())
         router.push('/auth/verify-otp')
-        dispatch(clearAuthMessage())
       }
     }
-  }, [message, statusCode])
+  }, [message, statusCode, dispatch, router])
 
   const onSubmit = async (data) => {
     try {
       await dispatch(loginUser(data)).unwrap()
     } catch (error) {
-      toast.error(error)
-      dispatch(clearAuthMessage())
+      toast.error(error.message)
     }
   }
 
@@ -83,12 +78,8 @@ const SignInForm = () => {
           )}
         </div>
         <ButtonBlack
-          type='submit'
-          className={`w-full font-bold py-2 px-4 rounded ${
-            loading
-              ? 'bg-blue-500 hover:bg-blue-600 text-white'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+          type='submit' // Important for form submission
+          className={`w-full font-bold py-2 px-4 rounded`}
           disabled={loading || !isValid}
         >
           {loading ? 'Signing In...' : 'Sign In'}

@@ -8,7 +8,7 @@ function ProfilePage() {
   const { user } = useSelector((state) => state.auth)
 
   return (
-    <div className='container mx-auto mt-10 p-5'>
+    <div className='container mx-auto mt-10 p-5 font-sans'>
       <h1 className='text-3xl font-bold mb-5'>Profile Page</h1>
       <p className='text-xl'>Welcome, {user?.email}!</p>
     </div>

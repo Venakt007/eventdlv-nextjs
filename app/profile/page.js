@@ -1,11 +1,15 @@
+import React from 'react'
 import ProfilePage from '@/components/shared/ProfilePage'
-import MainLayout from '@/layout/MainLayout'
+import ProfileLayout from '@/layout/ProfileLayout'
 
-export default function Profile() {
-  return <>
-     <MainLayout>
-      <ProfilePage />
-      </MainLayout>
-  </>
-   
+const InfoPage = () => {
+  return (
+    <>
+      <ProfileLayout>
+        <ProfilePage />
+      </ProfileLayout>
+    </>
+  )
 }
+
+export default InfoPage

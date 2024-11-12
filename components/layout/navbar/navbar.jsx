@@ -42,10 +42,7 @@ const Navbar = () => {
 
       setIsProfileMenuOpen(false)
     } else if (isProfileMenuOpen == false) {
-      console.log(isProfileMenuOpen)
-
       setIsProfileMenuOpen(true)
-      console.log(isProfileMenuOpen)
     }
     setIsMenuOpen(false)
   }

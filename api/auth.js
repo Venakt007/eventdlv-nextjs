@@ -96,6 +96,7 @@ export const getUserData = async () => {
     const response = await axios.get(`${API_URL}/userdata`, {
       withCredentials: true,
     })
+    console.log('User data fetched:', response)
     return response.data.data
   } catch (error) {
     console.error('Error fetching user data:', error)
@@ -134,6 +135,23 @@ export const resetPassword = async ({
     return response.data
   } catch (error) {
     console.error('Reset password error:', error)
+    throw error
+  }
+}
+
+// Change Password
+export const changePassword = async ({ oldPassword, newPassword }) => {
+  try {
+    const response = await axios.patch(
+      `${API_URL}/changepassword`,
+      { oldPassword, newPassword },
+      {
+        withCredentials: true,
+      }
+    )
+    return response.data
+  } catch (error) {
+    console.error('Change password error:', error)
     throw error
   }
 }

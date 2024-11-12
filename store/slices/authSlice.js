@@ -11,8 +11,8 @@ const initialState = {
   error: null,
   statusCode: null,
   message: null,
-  lastChecked: null,
   pendingVerificationEmail: null,
+  currentLoading: true,
 }
 
 // Create async thunks for authentication actions
@@ -22,8 +22,7 @@ export const loginUser = createAsyncThunk(
     try {
       const data = await authAPI.login(email, password)
       console.log(data)
-
-      return data // Only return the user data
+      return data
     } catch (error) {
       return rejectWithValue(
         error.response?.data || { message: 'An error occurred during login' }
@@ -140,10 +139,10 @@ const authSlice = createSlice({
         state.message = null
       })
       .addCase(loginUser.fulfilled, (state, action) => {
+        state.loading = false
         state.user = action.payload.data.user
         state.message = action.payload.message || 'Login successful'
         if (action.payload.statusCode === 203) {
-          console.log(action.payload.data)
           state.pendingVerificationEmail = action.payload.data.userEmail
           state.error = action.payload.statusCode
           state.statusCode = action.payload.statusCode
@@ -153,12 +152,11 @@ const authSlice = createSlice({
           state.accessToken = action.payload.accessToken
           state.refreshToken = action.payload.refreshToken
         }
-        state.loading = false
       })
       .addCase(loginUser.rejected, (state, action) => {
+        state.loading = false
         state.statusCode = action.payload.statusCode
         state.message = action.payload.message
-        state.loading = false
       })
       .addCase(refreshUserToken.fulfilled, (state, action) => {
         state.accessToken = action.payload.accessToken
@@ -173,15 +171,12 @@ const authSlice = createSlice({
         state.error = null
       })
       .addCase(signupUser.fulfilled, (state, action) => {
-        console.log(action.payload)
         state.pendingVerificationEmail = action.payload.data.email
         state.statusCode = action.payload.statusCode
         state.message = action.payload.message
         state.loading = false
       })
       .addCase(signupUser.rejected, (state, action) => {
-        console.log(action.payload)
-
         state.loading = false
         state.error = action.payload
         state.statusCode = action.payload.statusCode
@@ -207,27 +202,23 @@ const authSlice = createSlice({
         state.message = action.payload.message
       })
       .addCase(fetchUserData.pending, (state) => {
-        state.loading = true
+        state.currentLoading = true
       })
       .addCase(fetchUserData.fulfilled, (state, action) => {
+        state.currentLoading = false
         state.user = action.payload
         state.isAuthenticated = true
-        state.lastChecked = Date.now()
-        state.loading = false
       })
       .addCase(fetchUserData.rejected, (state, action) => {
-        console.log('rejected')
-        state.loading = false
+        state.currentLoading = false
         state.message = action.payload.message || 'Session Expired'
         state.isAuthenticated = false
-        state.lastChecked = Date.now()
         state.user = null
       })
       .addCase(sendOtp.pending, (state) => {
         state.loading = true
       })
       .addCase(sendOtp.fulfilled, (state, action) => {
-        console.log(action.payload)
         state.loading = false
         state.message = action.payload.message
         state.pendingVerificationEmail = action.payload.email
@@ -240,6 +231,5 @@ const authSlice = createSlice({
   },
 })
 
-// Export actions and reducer
 export const { clearAuthMessage, logout } = authSlice.actions
 export default authSlice.reducer
