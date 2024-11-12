@@ -1,4 +1,5 @@
 // layouts/MainLayout.js
+'use client'
 
 import Navbar from '@/components/layout/navbar/navbar'
 import Footer from '@/components/layout/footer/footer'
