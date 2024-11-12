@@ -3,8 +3,8 @@ import { Providers } from './providers'
 import { Toaster } from 'sonner'
 
 export const metadata = {
-  title: 'Visual Lab',
-  description: 'Your Visual Lab application',
+  title: 'EventDTL',
+  description: 'Book Events',
 }
 
 export default function RootLayout({ children }) {

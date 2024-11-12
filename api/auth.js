@@ -96,6 +96,7 @@ export const getUserData = async () => {
     const response = await axios.get(`${API_URL}/userdata`, {
       withCredentials: true,
     })
+    console.log('User data fetched:', response)
     return response.data.data
   } catch (error) {
     console.error('Error fetching user data:', error)
