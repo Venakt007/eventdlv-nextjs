@@ -80,9 +80,9 @@ jobs:
         run: |
           echo "Deploying to $DEPLOY_PATH"
           mkdir -p $DEPLOY_PATH
-          cp -R .next/* $DEPLOY_PATH
+          cp -R .next/* $DEPLOY_PATH  # Copy the build output
           cp package.json $DEPLOY_PATH  # Ensure package.json is copied
-          cp .env $DEPLOY_PATH  # Ensure the .env file is copied to the deployment path
+          cp $DEPLOY_PATH/.env $DEPLOY_PATH  # Ensure the .env file is copied
 
       - name: Restart PM2 Processes
         run: pm2 restart all
