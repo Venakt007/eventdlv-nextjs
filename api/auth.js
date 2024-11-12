@@ -14,6 +14,7 @@ export const login = async (email, password) => {
       }
     )
     console.log(response)
+    console.log(document.cookie)
 
     return response.data
   } catch (error) {
