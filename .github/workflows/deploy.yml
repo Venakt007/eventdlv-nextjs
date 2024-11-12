@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: self-hosted
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,7 +22,7 @@ jobs:
           node-version: "20"
           cache: npm
 
-      - name: Install Dependencies
+      - name: Install Dependencies in Build Directory
         run: npm ci
 
       - name: Build with Next.js
@@ -56,11 +57,6 @@ jobs:
           mkdir -p $DEPLOY_PATH
           cp -R .next/* $DEPLOY_PATH  # Copy the build output
           cp package.json $DEPLOY_PATH  # Ensure package.json is copied
-
-      - name: Install Production Dependencies
-        run: |
-          cd $DEPLOY_PATH
-          npm install --omit=dev  # Install only production dependencies
 
       - name: Start or Restart PM2 Process
         run: |
