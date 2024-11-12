@@ -82,7 +82,6 @@ jobs:
           mkdir -p $DEPLOY_PATH
           cp -R .next/* $DEPLOY_PATH  # Copy the build output
           cp package.json $DEPLOY_PATH  # Ensure package.json is copied
-          cp $DEPLOY_PATH/.env $DEPLOY_PATH  # Ensure the .env file is copied
 
       - name: Restart PM2 Processes
         run: pm2 restart all
