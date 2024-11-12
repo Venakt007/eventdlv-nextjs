@@ -62,11 +62,11 @@ jobs:
         id: set-path
         run: |
           if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/main" >> $GITHUB_ENV
+            echo "DEPLOY_PATH=./deployfrontend/main" >> $GITHUB_ENV
           elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/production" >> $GITHUB_ENV
+            echo "DEPLOY_PATH=./deployfrontend/production" >> $GITHUB_ENV
           elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
+            echo "DEPLOY_PATH=./deployfrontend/development" >> $GITHUB_ENV
           fi
 
       # Step to upload build files to the self-hosted server
