@@ -65,11 +65,23 @@ jobs:
             echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
           fi
 
+      - name: Create .env file from secrets
+        run: |
+          touch .env
+          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+            echo "${{ secrets.MAIN_ENV_FILE }}" > .env
+          elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+            echo "${{ secrets.PROD_ENV_FILE }}" > .env
+          elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+            echo "${{ secrets.DEV_ENV_FILE }}" > .env
+          fi
+
       - name: Deploy Application
         run: |
           echo "Deploying to $DEPLOY_PATH"
           mkdir -p $DEPLOY_PATH
           cp -R .next/* $DEPLOY_PATH
+          cp .env $DEPLOY_PATH  # Ensure the .env file is copied to the deployment path
 
       - name: Restart PM2 Processes
         run: pm2 restart all
