@@ -3,7 +3,6 @@ name: Deploy Next.js site
 on:
   push:
     branches: ["main", "production", "development"]
-
   workflow_dispatch:
 
 permissions:
@@ -66,16 +65,13 @@ jobs:
             echo "DEPLOY_PATH=./deployfrontend/development" >> $GITHUB_ENV
           fi
 
-      - name: Set Folder Permissions
-        run: |
-          mkdir -p $DEPLOY_PATH
-          sudo chown -R $(whoami):$(whoami) $DEPLOY_PATH  # Use current user
-          sudo chmod -R 755 $DEPLOY_PATH  # Make deploy folder writable
-
       - name: Deploy Application
         run: |
           echo "Deploying to $DEPLOY_PATH"
+          mkdir -p $DEPLOY_PATH
           cp -R .next/* $DEPLOY_PATH
+
+ 
 
       - name: Restart PM2 Processes
         run: pm2 restart all
