@@ -72,7 +72,7 @@ jobs:
 
       - name: Set Folder Permissions
         run: |
-          sudo chown -R githubrunner:githubrunner $DEPLOY_PATH  # Adjust based on user
+          sudo chown -R githubrunner:githubrunner $DEPLOY_PATH  # Using 'githubrunner' user
           sudo chmod -R 755 $DEPLOY_PATH  # Make deploy folder writable
 
       - name: Deploy Application
@@ -83,5 +83,5 @@ jobs:
 
       - name: Restart PM2 Process
         run: |
-          sudo -u githubrunner pm2 restart frontend_app  # Run pm2 as githubrunner user
+          sudo -u githubrunner pm2 restart frontend_app  # Run pm2 as the githubrunner user
           sudo -u githubrunner pm2 save
