@@ -26,7 +26,11 @@ jobs:
         run: npm ci
 
       - name: Build with Next.js
-        run: NODE_OPTIONS="--max-old-space-size=4096" npm run build
+        run: |
+          echo "Building Next.js app..."
+          NODE_OPTIONS="--max-old-space-size=4096" npm run build
+          echo "Build completed. Listing contents of .next folder..."
+          ls -alh .next  # Check if .next directory is created
 
       - name: Set Deployment Path
         id: set-path
@@ -55,12 +59,18 @@ jobs:
         run: |
           echo "Deploying to $DEPLOY_PATH"
           mkdir -p $DEPLOY_PATH
-          cp -R .next $DEPLOY_PATH  # Copy the entire .next directory
+          cp -R .next/* $DEPLOY_PATH/.next/  # Ensure .next content is copied
           cp package.json $DEPLOY_PATH  # Ensure package.json is copied
+          cp -R public $DEPLOY_PATH  # If you have a public folder
 
+      - name: Verify Project Structure
+        run: |
+          echo "Verifying project structure"
+          ls -alh
 
       - name: Start or Restart PM2 Process
         run: |
           cd $DEPLOY_PATH
-          pm2 start npm --name "my-next-app" -- start || pm2 restart "my-next-app"
+          pm2 stop "my-next-app" || true  # Ensure it’s stopped first
+          pm2 start npm --name "my-next-app" -- start --log /home/githubrunner/deployfrontend/main/pm2.log
           pm2 save
