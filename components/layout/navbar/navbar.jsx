@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import { useSelector, useDispatch } from 'react-redux'
-import { logoutUser } from '@/store/slices/authSlice'
+import { clearAuthMessage, logoutUser } from '@/store/slices/authSlice'
 import myTicketsIcon from 'assets/icons/ticket.svg'
 import notificationIcon from 'assets/icons/notification.svg'
 import profileIcon from 'assets/icons/profile.svg'
@@ -14,11 +14,20 @@ import eventDTLLogo from 'assets/eventdtl/EventDTL-Logo-white.png'
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { toast } from 'sonner'
+import { useRouter } from 'next/navigation'
 
 const Navbar = () => {
   const dispatch = useDispatch()
-  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated)
+  const router = useRouter()
 
+  const { globalMessage, isAuthenticated } = useSelector((state) => state.auth)
+
+  if (globalMessage) {
+    toast.info(globalMessage)
+    dispatch(clearAuthMessage())
+    router.push('/auth/signin')
+  }
   const handleLogout = () => {
     dispatch(logoutUser())
   }
