@@ -22,13 +22,9 @@ export const login = async (email, password) => {
 
 export const getUserData = async () => {
   try {
-    const response = await axios.get(
-      `${API_URL}/userdata`,
-      {},
-      {
-        withCredentials: true,
-      }
-    )
+    const response = await axios.get(`${API_URL}/userdata`, {
+      withCredentials: true,
+    })
 
     console.log('User data fetched: ', response)
 
