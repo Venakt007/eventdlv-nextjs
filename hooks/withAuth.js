@@ -17,6 +17,7 @@ const withAuth = (WrappedComponent) => {
         setTimeout(() => {
           if (!isAuthenticated && !loading) {
             if (message) {
+              console.log(message)
               toast.info(message)
               dispatch(clearAuthMessage())
               router.push('/auth/signin')

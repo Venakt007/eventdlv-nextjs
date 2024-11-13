@@ -9,6 +9,7 @@ const initialState = {
   isAuthenticated: false,
   loading: false,
   error: null,
+  globalMessage: null,
   statusCode: null,
   message: null,
   pendingVerificationEmail: null,
@@ -21,36 +22,11 @@ export const loginUser = createAsyncThunk(
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const data = await authAPI.login(email, password)
-      console.log(data)
       return data
     } catch (error) {
       return rejectWithValue(
         error.response?.data || { message: 'An error occurred during login' }
       )
-    }
-  }
-)
-
-export const refreshUserToken = createAsyncThunk(
-  'auth/refreshToken',
-  async (_, { getState, rejectWithValue }) => {
-    try {
-      const { refreshToken } = getState().auth
-      const data = await authAPI.refreshToken(refreshToken)
-      return data
-    } catch (error) {
-      return rejectWithValue(error.response.data)
-    }
-  }
-)
-
-export const logoutUser = createAsyncThunk(
-  'auth/logout',
-  async (_, { rejectWithValue }) => {
-    try {
-      await authAPI.logout()
-    } catch (error) {
-      return rejectWithValue(error.response?.data)
     }
   }
 )
@@ -67,35 +43,30 @@ export const signupUser = createAsyncThunk(
   }
 )
 
-export const verifyOTP = createAsyncThunk(
-  'auth/verifyOTP',
-  async ({ email, otp }, { rejectWithValue }) => {
+export const logoutUser = createAsyncThunk(
+  'auth/logout',
+  async (_, { rejectWithValue }) => {
     try {
-      console.log(email, otp)
-      const data = await authAPI.verifyOTP(email, otp)
+      const data = await authAPI.logout()
       console.log(data)
 
       return data
     } catch (error) {
-      return rejectWithValue(error.response.data)
+      console.log(error)
+
+      return rejectWithValue(error.response?.data)
     }
   }
 )
 
-// Update the fetchUserData action
-export const fetchUserData = createAsyncThunk(
-  'auth/fetchUserData',
-  async (_, { rejectWithValue }) => {
+export const verifyOTP = createAsyncThunk(
+  'auth/verifyOTP',
+  async ({ email, otp }, { rejectWithValue }) => {
     try {
-      const response = await authAPI.getUserData()
-      return response
+      const data = await authAPI.verifyOTP(email, otp)
+      return data
     } catch (error) {
-      if (error.response?.status === 401) {
-        return rejectWithValue({ message: 'Session expired', clearAuth: true })
-      }
-      return rejectWithValue(
-        error.response?.data || { message: 'Failed to fetch user data' }
-      )
+      return rejectWithValue(error.response.data)
     }
   }
 )
@@ -114,6 +85,43 @@ export const sendOtp = createAsyncThunk(
   }
 )
 
+// Update the fetchUserData action
+export const fetchUserData = createAsyncThunk(
+  'auth/fetchUserData',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await authAPI.getUserData()
+      return response
+    } catch (error) {
+      if (error.response?.status === 401) {
+        return rejectWithValue({
+          message: error.response.data.message,
+          clearAuth: true,
+        })
+      }
+      return rejectWithValue(
+        error.response?.data || {
+          message: 'Failed to fetch user data',
+          clearAuth: true,
+        }
+      )
+    }
+  }
+)
+
+export const refreshUserToken = createAsyncThunk(
+  'auth/refreshToken',
+  async (_, { getState, rejectWithValue }) => {
+    try {
+      const { refreshToken } = getState().auth
+      const data = await authAPI.refreshToken(refreshToken)
+      return data
+    } catch (error) {
+      return rejectWithValue(error.response.data)
+    }
+  }
+)
+
 // Create the authentication slice
 const authSlice = createSlice({
   name: 'auth',
@@ -121,6 +129,7 @@ const authSlice = createSlice({
   reducers: {
     clearAuthMessage: (state) => {
       state.message = null
+      state.globalMessage = null
       state.error = null
       state.statusCode = null
     },
@@ -161,10 +170,23 @@ const authSlice = createSlice({
       .addCase(refreshUserToken.fulfilled, (state, action) => {
         state.accessToken = action.payload.accessToken
       })
-      .addCase(logoutUser.fulfilled, (state) => {
+      .addCase(logoutUser.fulfilled, (state, action) => {
+        state.globalMessage = action.payload.message
         state.user = null
         state.isAuthenticated = false
         state.pendingVerificationEmail = null
+      })
+      .addCase(logoutUser.rejected, (state, action) => {
+        if (
+          action.payload.statusCode === 406 ||
+          action.payload.statusCode === 401 ||
+          action.payload.statusCode === 403
+        ) {
+          state.globalMessage = 'Logout Successfully'
+          state.user = null
+          state.isAuthenticated = false
+          state.pendingVerificationEmail = null
+        }
       })
       .addCase(signupUser.pending, (state) => {
         state.loading = true
@@ -210,8 +232,12 @@ const authSlice = createSlice({
         state.isAuthenticated = true
       })
       .addCase(fetchUserData.rejected, (state, action) => {
+        console.log(action.payload)
+        if (action.payload.statusCode === 401) {
+          state.globalMessage = action.payload.message
+        }
+        state.message = action.payload.message
         state.currentLoading = false
-        state.message = action.payload.message || 'Session Expired'
         state.isAuthenticated = false
         state.user = null
       })
