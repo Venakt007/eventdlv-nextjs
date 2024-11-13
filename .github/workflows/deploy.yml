@@ -15,7 +15,6 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - uses: actions/checkout@v4
@@ -67,22 +66,39 @@ jobs:
         cp -R ./* $DEPLOY_PATH/
         cp .env $DEPLOY_PATH/
         
-        # Fix PostCSS config issue
+        # Navigate to deployment directory
         cd $DEPLOY_PATH
+        
+        # Update package.json to use type module
         if [ -f "package.json" ]; then
-          sed -i 's/"type": "module"/"type": "commonjs"/g' package.json
+          # Ensure type is set to module
+          sed -i 's/"type": "commonjs"/"type": "module"/g' package.json
+          if ! grep -q '"type": "module"' package.json; then
+            sed -i '/"name": / a\  "type": "module",' package.json
+          fi
         fi
         
-        if [ -f "postcss.config.js" ]; then
-          mv postcss.config.js postcss.config.cjs
-        fi
+        # Create/Update jsconfig.json for module resolution
+        echo '{
+          "compilerOptions": {
+            "baseUrl": ".",
+            "paths": {
+              "@/*": ["./*"]
+            },
+            "module": "ESNext",
+            "moduleResolution": "bundler",
+            "jsx": "preserve"
+          }
+        }' > jsconfig.json
         
-        # Install dependencies in deployment directory
+        # Clean install in deployment directory
+        rm -rf node_modules
+        rm -rf .next
         npm ci
         npm install sharp
         
         # Build the application
-        npm run build
+        NODE_OPTIONS='--experimental-json-modules' npm run build
 
     # Restart PM2 processes
     - name: Restart PM2 Processes
