@@ -145,33 +145,28 @@ jobs:
         pm2 save
 
     # Handle deployment failure with improved logging
-    - name: Handle Deployment Failure
-      if: failure()
+    # Restart PM2 processes
+    - name: Restart PM2 Processes
+      if: success()
       run: |
-        echo "Deployment failed. Starting rollback procedure..."
-        if [ -d "$DEPLOY_PATH.backup" ]; then
-          echo "Backup found, performing rollback..."
-          rm -rf $DEPLOY_PATH
-          mv "$DEPLOY_PATH.backup" $DEPLOY_PATH
-          cd $DEPLOY_PATH
-          
-          # Verify rollback build files
-          if [ -d ".next" ] && [ -f ".next/BUILD_ID" ]; then
-            echo "Rollback build files verified"
-            # Restart the specific PM2 process for this branch
-            if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-              pm2 restart main-frontend
-            elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-              pm2 restart prod-frontend
-            elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-              pm2 restart dev-frontend
-            fi
-            echo "Rollback completed successfully"
-          else
-            echo "Critical Error: Rollback build files missing!"
-            exit 1
-          fi
-        else
-          echo "No backup found for rollback"
+        cd $DEPLOY_PATH
+        
+        # Verify the build one final time
+        if [ ! -d ".next" ] || [ ! -f ".next/BUILD_ID" ]; then
+          echo "Critical Error: Build files missing before PM2 restart!"
           exit 1
         fi
+        
+        # List current PM2 processes for logging
+        echo "Current PM2 processes before restart:"
+        pm2 list
+        
+        # Restart all PM2 processes
+        echo "Restarting all PM2 processes..."
+        pm2 restart all
+        
+        # Save PM2 process list
+        pm2 save
+        
+        echo "PM2 processes after restart:"
+        pm2 list
