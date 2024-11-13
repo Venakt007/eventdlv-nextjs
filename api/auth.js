@@ -20,6 +20,25 @@ export const login = async (email, password) => {
   }
 }
 
+export const getUserData = async () => {
+  try {
+    const response = await axios.get(
+      `${API_URL}/userdata`,
+      {},
+      {
+        withCredentials: true,
+      }
+    )
+
+    console.log('User data fetched: ', response)
+
+    return response.data.data
+  } catch (error) {
+    console.error('Error fetching user data:', error)
+    throw error
+  }
+}
+
 export const refreshToken = async () => {
   try {
     const response = await axios.post(
@@ -87,19 +106,6 @@ export const verifyOTP = async (email, otp) => {
     return response.data
   } catch (error) {
     console.error('OTP verification error:', error)
-    throw error
-  }
-}
-
-export const getUserData = async () => {
-  try {
-    const response = await axios.get(`${API_URL}/userdata`, {
-      withCredentials: true,
-    })
-    console.log('User data fetched:', response)
-    return response.data.data
-  } catch (error) {
-    console.error('Error fetching user data:', error)
     throw error
   }
 }
