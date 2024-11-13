@@ -1,4 +1,4 @@
-name: Next.js 14 CI/CD
+name: Node.js CI/CD
 
 on:
   push:
@@ -10,29 +10,25 @@ on:
 jobs:
   build:
     runs-on: self-hosted
+
     strategy:
       matrix:
         node-version: [ 20.x ]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - uses: actions/checkout@v4
-    
+
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    
-    - name: Clean Install Dependencies
-      run: npm ci
-    
-    - name: Build Next.js Application
-      run: npm run build
-      env:
-        NEXT_TELEMETRY_DISABLED: 1
-    
-    - name: Create environment file
-      run: |
+
+    - run: npm ci
+
+    - run: |
+        touch .env
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
           echo "${{ secrets.MAIN_ENV_FILE }}" > .env
         elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
@@ -40,7 +36,7 @@ jobs:
         elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
           echo "${{ secrets.DEV_ENV_FILE }}" > .env
         fi
-    
+
     - name: Set Deployment Path
       id: set-path
       run: |
@@ -51,92 +47,27 @@ jobs:
         elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
           echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
         fi
-    
-    - name: Prepare Deploy Directory
+
+    - name: Create Deployment Directory
       run: |
-        # Load environment variables from .env file
-        if [ -f ".env" ]; then
-          set -o allexport
-          source .env
-          set +o allexport
-        else
-          echo ".env file not found"
-        fi
-        
-        # List files for debugging
-        ls -la
+        echo "Creating deployment directory at $DEPLOY_PATH"
+        mkdir -p $DEPLOY_PATH  # Ensure the deployment directory exists
 
-        # Create deploy directory if it doesn't exist
-        echo "$SUDO_PASSWORD" | sudo -S mkdir -p $DEPLOY_PATH
-        # Set proper ownership
-        echo "$SUDO_PASSWORD" | sudo -S chown -R $USER:$USER $DEPLOY_PATH
-        # Clean existing directory while preserving .env if it exists
-        if [ -f "$DEPLOY_PATH/.env" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S cp "$DEPLOY_PATH/.env" /tmp/.env.backup
-        fi
-        echo "$SUDO_PASSWORD" | sudo -S rm -rf $DEPLOY_PATH/*
-        if [ -f "/tmp/.env.backup" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S mv /tmp/.env.backup "$DEPLOY_PATH/.env"
-        fi
-
-        # Ensure that package.json exists and copy essential files
-        if [ -f "package.json" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S cp package.json $DEPLOY_PATH/
-        else
-          echo "Warning: package.json not found!"
-        fi
-
-        if [ -f "next.config.js" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S cp next.config.js $DEPLOY_PATH/
-        fi
-
-        if [ -d "public" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S cp -R public $DEPLOY_PATH/
-        fi
-
-        # Copy .env if it exists
-        if [ -f ".env" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S cp .env $DEPLOY_PATH/
-        fi
-
-        # Set proper permissions
-        echo "$SUDO_PASSWORD" | sudo -S chown -R $USER:$USER $DEPLOY_PATH
-        echo "$SUDO_PASSWORD" | sudo -S chmod -R 755 $DEPLOY_PATH
-
-    - name: Install Production Dependencies
+    - name: Build Next.js Application in Deployment Folder
       run: |
-        # Check if package.json is in place before proceeding
-        if [ -f "$DEPLOY_PATH/package.json" ]; then
-          cd $DEPLOY_PATH
-          npm ci --only=production
-        else
-          echo "Error: package.json is missing in $DEPLOY_PATH"
-          exit 1
-        fi
-    
-    - name: Restart PM2 Process
+        echo "Building Next.js in $DEPLOY_PATH"
+        cp -R ./* $DEPLOY_PATH  # Copy all files to the deployment folder
+        cd $DEPLOY_PATH         # Change to the deployment folder
+        npm install             # Ensure dependencies are installed in the deployment folder
+        npm run build           # Build the Next.js app
+
+    - name: Deploy Frontend Application
       run: |
-        cd $DEPLOY_PATH
-        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          pm2 describe main-frontend > /dev/null
-          if [ $? -eq 0 ]; then
-            pm2 restart main-frontend --update-env
-          else
-            pm2 start npm --name "main-frontend" -- start
-          fi
-        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          pm2 describe prod-frontend > /dev/null
-          if [ $? -eq 0 ]; then
-            pm2 restart prod-frontend --update-env
-          else
-            pm2 start npm --name "prod-frontend" -- start
-          fi
-        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          pm2 describe dev-frontend > /dev/null
-          if [ $? -eq 0 ]; then
-            pm2 restart dev-frontend --update-env
-          else
-            pm2 start npm --name "dev-frontend" -- start
-          fi
-        fi
+        echo "Deploying Frontend to $DEPLOY_PATH"
+        # Optionally, you can copy additional assets like public files, etc.
+        cp .env $DEPLOY_PATH  # Ensure the .env file is copied to the deployment path
+
+    - name: Restart PM2 Processes
+      run: |
+        pm2 restart devbranch  # Restarting only the frontend PM2 process
         pm2 save
