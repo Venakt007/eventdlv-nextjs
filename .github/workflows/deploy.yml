@@ -1,76 +1,88 @@
-name: Deploy Next.js Site
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+
+name: Next.js 14 CI/CD
 
 on:
   push:
-    branches: ["main", "production", "development"]
-  workflow_dispatch:
-
-permissions:
-  contents: read
+    branches: 
+      - main
+      - production
+      - development
 
 jobs:
   build:
     runs-on: self-hosted
+    strategy:
+      matrix:
+        node-version: [ 20.x ]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: npm
-
-      - name: Install Dependencies in Build Directory
-        run: npm ci
-
-      - name: Build with Next.js
-        run: |
-          echo "Building Next.js app..."
-          NODE_OPTIONS="--max-old-space-size=4096" npm run build
-          echo "Build completed. Listing contents of .next folder..."
-          ls -alh .next  # Check if .next directory is created
-
-      - name: Set Deployment Path
-        id: set-path
-        run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/main" >> $GITHUB_ENV
-          elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/production" >> $GITHUB_ENV
-          elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-            echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
-          fi
-
-      - name: Prepare .env File from Secrets
-        run: |
-          mkdir -p $DEPLOY_PATH
-          touch $DEPLOY_PATH/.env
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "${{ secrets.MAIN_ENV_FILE }}" > $DEPLOY_PATH/.env
-          elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-            echo "${{ secrets.PROD_ENV_FILE }}" > $DEPLOY_PATH/.env
-          elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-            echo "${{ secrets.DEV_ENV_FILE }}" > $DEPLOY_PATH/.env
-          fi
-
-      - name: Deploy Application
-        run: |
-          echo "Deploying to $DEPLOY_PATH"
-          mkdir -p $DEPLOY_PATH
-          cp -R .next/* $DEPLOY_PATH/.next/  # Ensure .next content is copied
-          cp package.json $DEPLOY_PATH  # Ensure package.json is copied
-          cp -R public $DEPLOY_PATH  # If you have a public folder
-
-      - name: Verify Project Structure
-        run: |
-          echo "Verifying project structure"
-          ls -alh
-
-      - name: Start or Restart PM2 Process
-        run: |
-          cd $DEPLOY_PATH
-          pm2 stop "my-next-app" || true  # Ensure it’s stopped first
-          pm2 start npm --name "my-next-app" -- start --log /home/githubrunner/deployfrontend/main/pm2.log
-          pm2 save
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    
+    - name: Clean Install Dependencies
+      run: npm ci
+    
+    - name: Build Next.js Application
+      run: npm run build
+      env:
+        NEXT_TELEMETRY_DISABLED: 1
+    
+    - run: |
+        touch .env
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          echo "${{ secrets.MAIN_ENV_FILE }}" > .env
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          echo "${{ secrets.PROD_ENV_FILE }}" > .env
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          echo "${{ secrets.DEV_ENV_FILE }}" > .env
+        fi
+    
+    - name: Set Deployment Path
+      id: set-path
+      run: |
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/main" >> $GITHUB_ENV
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/production" >> $GITHUB_ENV
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
+        fi
+    
+    - name: Deploy Application
+      run: |
+        echo "Deploying to $DEPLOY_PATH"
+        # Create directory if it doesn't exist
+        mkdir -p $DEPLOY_PATH
+        # Remove existing files except .env if directory exists
+        if [ -d "$DEPLOY_PATH" ]; then
+          find $DEPLOY_PATH -mindepth 1 ! -name '.env' -exec rm -rf {} +
+        fi
+        # Copy all files including hidden files
+        cp -R . $DEPLOY_PATH
+        # Ensure proper permissions
+        chmod -R 755 $DEPLOY_PATH
+    
+    - name: Install Production Dependencies
+      run: |
+        cd $DEPLOY_PATH
+        npm ci --production
+    
+    - name: Restart PM2 Processes
+      run: |
+        cd $DEPLOY_PATH
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          pm2 restart main-frontend || pm2 start npm --name "main-frontend" -- start
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          pm2 restart prod-frontend || pm2 start npm --name "prod-frontend" -- start
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          pm2 restart dev-frontend || pm2 start npm --name "dev-frontend" -- start
+        fi
+        pm2 save
