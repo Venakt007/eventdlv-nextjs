@@ -55,9 +55,16 @@ jobs:
     - name: Prepare Deploy Directory
       run: |
         # Load environment variables from .env file
-        set -o allexport
-        source .env
-        set +o allexport
+        if [ -f ".env" ]; then
+          set -o allexport
+          source .env
+          set +o allexport
+        else
+          echo ".env file not found"
+        fi
+        
+        # List files for debugging
+        ls -la
 
         # Create deploy directory if it doesn't exist
         echo "$SUDO_PASSWORD" | sudo -S mkdir -p $DEPLOY_PATH
@@ -72,38 +79,31 @@ jobs:
           echo "$SUDO_PASSWORD" | sudo -S mv /tmp/.env.backup "$DEPLOY_PATH/.env"
         fi
 
-    - name: Deploy Application
-      run: |
-        # Load environment variables from .env file
-        set -o allexport
-        source .env
-        set +o allexport
+        # Copy essential files if they exist
+        if [ -f "next.config.js" ]; then
+          echo "$SUDO_PASSWORD" | sudo -S cp next.config.js $DEPLOY_PATH/
+        fi
 
-        # Copy essential files
-        echo "$SUDO_PASSWORD" | sudo -S cp -R .next package.json package-lock.json next.config.js public $DEPLOY_PATH/
-        # Copy environment file
-        echo "$SUDO_PASSWORD" | sudo -S cp .env $DEPLOY_PATH/.env
+        if [ -d "public" ]; then
+          echo "$SUDO_PASSWORD" | sudo -S cp -R public $DEPLOY_PATH/
+        fi
+
+        # Copy .env if it exists
+        if [ -f ".env" ]; then
+          echo "$SUDO_PASSWORD" | sudo -S cp .env $DEPLOY_PATH/
+        fi
+
         # Set proper permissions
         echo "$SUDO_PASSWORD" | sudo -S chown -R $USER:$USER $DEPLOY_PATH
         echo "$SUDO_PASSWORD" | sudo -S chmod -R 755 $DEPLOY_PATH
-    
+
     - name: Install Production Dependencies
       run: |
-        # Load environment variables from .env file
-        set -o allexport
-        source .env
-        set +o allexport
-
         cd $DEPLOY_PATH
         npm ci --only=production
     
     - name: Restart PM2 Process
       run: |
-        # Load environment variables from .env file
-        set -o allexport
-        source .env
-        set +o allexport
-
         cd $DEPLOY_PATH
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
           pm2 describe main-frontend > /dev/null
