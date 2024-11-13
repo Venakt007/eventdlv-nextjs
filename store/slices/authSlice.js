@@ -221,6 +221,7 @@ const authSlice = createSlice({
       .addCase(sendOtp.fulfilled, (state, action) => {
         state.loading = false
         state.message = action.payload.message
+        state.statusCode = action.payload.statusCode
         state.pendingVerificationEmail = action.payload.email
       })
       .addCase(sendOtp.rejected, (state, action) => {
