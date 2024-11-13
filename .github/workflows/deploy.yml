@@ -26,9 +26,11 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     
-    # Install dependencies
+    # Install dependencies including sharp
     - name: Install dependencies
-      run: npm ci
+      run: |
+        npm ci
+        npm install sharp
       
     # Setup environment variables
     - name: Setup Environment
@@ -65,8 +67,21 @@ jobs:
         cp -R ./* $DEPLOY_PATH/
         cp .env $DEPLOY_PATH/
         
-        # Navigate to deployment directory and build
+        # Fix PostCSS config issue
         cd $DEPLOY_PATH
+        if [ -f "package.json" ]; then
+          sed -i 's/"type": "module"/"type": "commonjs"/g' package.json
+        fi
+        
+        if [ -f "postcss.config.js" ]; then
+          mv postcss.config.js postcss.config.cjs
+        fi
+        
+        # Install dependencies in deployment directory
+        npm ci
+        npm install sharp
+        
+        # Build the application
         npm run build
 
     # Restart PM2 processes
