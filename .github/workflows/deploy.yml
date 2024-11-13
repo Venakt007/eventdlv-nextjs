@@ -2,7 +2,7 @@ name: Node.js CI/CD
 
 on:
   push:
-    branches: 
+    branches:
       - main
       - production
       - development
@@ -13,7 +13,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [ 20.x ]
+        node-version: [20.x]
 
     steps:
     - name: Checkout the code
@@ -60,7 +60,7 @@ jobs:
         echo "Building Next.js app in $DEPLOY_PATH"
         cp -R ./* $DEPLOY_PATH  # Copy all files to the deployment folder
         cd $DEPLOY_PATH         # Change to the deployment folder
-        npm install             # Install dependencies in the deployment folder
+        npm ci                  # Use npm ci to install dependencies (consistent with the CI workflow)
         npm run build           # Build the Next.js app
 
     - name: Deploy Frontend Application
