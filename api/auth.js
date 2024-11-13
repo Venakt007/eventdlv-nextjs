@@ -2,23 +2,39 @@ import axios from 'axios'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/user'
 
-const axiosInstance = axios.create({
-  baseURL: 'https://development.eventdtl.in',
-  withCredentials: true,
-})
-
 export const login = async (email, password) => {
   try {
-    const response = await axiosInstance.post(`${API_URL}/login`, {
-      email,
-      password,
-    })
-
+    const response = await axios.post(
+      `${API_URL}/login`,
+      { email, password },
+      {
+        withCredentials: true,
+      }
+    )
     console.log(response)
 
     return response.data
   } catch (error) {
     console.log('Login error:', error)
+    throw error
+  }
+}
+
+export const getUserData = async () => {
+  try {
+    const response = await axios.get(
+      `${API_URL}/userdata`,
+      {},
+      {
+        withCredentials: true,
+      }
+    )
+
+    console.log('User data fetched: ', response)
+
+    return response.data.data
+  } catch (error) {
+    console.error('Error fetching user data:', error)
     throw error
   }
 }
@@ -90,18 +106,6 @@ export const verifyOTP = async (email, otp) => {
     return response.data
   } catch (error) {
     console.error('OTP verification error:', error)
-    throw error
-  }
-}
-
-export const getUserData = async () => {
-  try {
-    const response = await axiosInstance.get(`${API_URL}/userdata`)
-
-    console.log('User data fetched:', response)
-    return response.data.data
-  } catch (error) {
-    console.error('Error fetching user data:', error)
     throw error
   }
 }
