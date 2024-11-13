@@ -88,6 +88,10 @@ jobs:
           echo "$SUDO_PASSWORD" | sudo -S cp -R public $DEPLOY_PATH/
         fi
 
+        if [ -f "package-lock.json" ]; then
+          echo "$SUDO_PASSWORD" | sudo -S cp package-lock.json $DEPLOY_PATH/
+        fi
+
         # Copy .env if it exists
         if [ -f ".env" ]; then
           echo "$SUDO_PASSWORD" | sudo -S cp .env $DEPLOY_PATH/
