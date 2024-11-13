@@ -25,11 +25,12 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     
-    # Install dependencies including sharp
-    - name: Install dependencies
+    # Install dependencies and build in source directory
+    - name: Install dependencies and build
       run: |
         npm ci
         npm install sharp
+        npm run build
       
     # Setup environment variables
     - name: Setup Environment
@@ -59,49 +60,56 @@ jobs:
     - name: Deploy Application
       run: |
         echo "Deploying to $DEPLOY_PATH"
-        # Create deployment directory if it doesn't exist
+        
+        # Remove existing deployment if it exists
+        rm -rf $DEPLOY_PATH
+        
+        # Create new deployment directory
         mkdir -p $DEPLOY_PATH
         
-        # Copy all necessary files
+        # Copy necessary files
         cp -R ./* $DEPLOY_PATH/
+        cp -R .next $DEPLOY_PATH/
         cp .env $DEPLOY_PATH/
         
         # Navigate to deployment directory
         cd $DEPLOY_PATH
         
-        # Update package.json to use type module
-        if [ -f "package.json" ]; then
-          # Ensure type is set to module
-          sed -i 's/"type": "commonjs"/"type": "module"/g' package.json
-          if ! grep -q '"type": "module"' package.json; then
-            sed -i '/"name": / a\  "type": "module",' package.json
-          fi
-        fi
-        
-        # Create/Update jsconfig.json for module resolution
-        echo '{
-          "compilerOptions": {
-            "baseUrl": ".",
-            "paths": {
-              "@/*": ["./*"]
-            },
-            "module": "ESNext",
-            "moduleResolution": "bundler",
-            "jsx": "preserve"
-          }
-        }' > jsconfig.json
-        
-        # Clean install in deployment directory
-        rm -rf node_modules
-        rm -rf .next
-        npm ci
+        # Install production dependencies only
+        npm ci --omit=dev
         npm install sharp
         
-        # Build the application
-        NODE_OPTIONS='--experimental-json-modules' npm run build
+        # Verify .next directory exists
+        if [ ! -d ".next" ]; then
+          echo "Error: .next directory not found!"
+          exit 1
+        fi
+        
+        # Verify BUILD_ID exists
+        if [ ! -f ".next/BUILD_ID" ]; then
+          echo "Error: BUILD_ID file not found!"
+          exit 1
+        fi
 
     # Restart PM2 processes
     - name: Restart PM2 Processes
+      if: success()
       run: |
+        cd $DEPLOY_PATH
         pm2 restart all
         pm2 save
+
+    # Add error handling
+    - name: Handle Deployment Failure
+      if: failure()
+      run: |
+        echo "Deployment failed. Rolling back..."
+        if [ -d "$DEPLOY_PATH.backup" ]; then
+          rm -rf $DEPLOY_PATH
+          mv "$DEPLOY_PATH.backup" $DEPLOY_PATH
+          cd $DEPLOY_PATH
+          pm2 restart all
+          echo "Rollback completed successfully"
+        else
+          echo "No backup found for rollback"
+        fi
