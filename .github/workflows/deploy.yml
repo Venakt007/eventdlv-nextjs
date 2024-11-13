@@ -1,13 +1,11 @@
 # This workflow will build and deploy a Next.js 14 application across different environments
 name: Next.js CI/CD
-
 on:
   push:
     branches: 
       - main
       - production
       - development
-
 jobs:
   build:
     runs-on: self-hosted
@@ -15,7 +13,6 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x]
-
     steps:
     - uses: actions/checkout@v4
     
@@ -25,14 +22,22 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     
+    # Clean installation and build directories
+    - name: Clean directories
+      run: |
+        rm -rf .next
+        rm -rf node_modules
+    
     # Install dependencies and build in source directory
     - name: Install dependencies and build
       run: |
         npm ci
         npm install sharp
         npm run build
+        # Verify build output
+        ls -la .next/
       
-    # Setup environment variables
+    # Setup environment variables before build
     - name: Setup Environment
       run: |
         touch .env
@@ -56,7 +61,15 @@ jobs:
           echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/development" >> $GITHUB_ENV
         fi
 
-    # Deploy the application
+    # Create backup of existing deployment
+    - name: Backup Existing Deployment
+      run: |
+        if [ -d "$DEPLOY_PATH" ]; then
+          rm -rf "$DEPLOY_PATH.backup"
+          cp -r "$DEPLOY_PATH" "$DEPLOY_PATH.backup"
+        fi
+
+    # Deploy the application with improved build handling
     - name: Deploy Application
       run: |
         echo "Deploying to $DEPLOY_PATH"
@@ -67,49 +80,98 @@ jobs:
         # Create new deployment directory
         mkdir -p $DEPLOY_PATH
         
-        # Copy necessary files
-        cp -R ./* $DEPLOY_PATH/
-        cp -R .next $DEPLOY_PATH/
-        cp .env $DEPLOY_PATH/
+        # Copy necessary files with verbose output
+        echo "Copying files to deployment directory..."
+        cp -Rv ./* $DEPLOY_PATH/
+        
+        echo "Copying .next directory..."
+        cp -Rv .next $DEPLOY_PATH/
+        
+        echo "Copying environment file..."
+        cp -v .env $DEPLOY_PATH/
         
         # Navigate to deployment directory
         cd $DEPLOY_PATH
         
-        # Install production dependencies only
+        # Install production dependencies
+        echo "Installing production dependencies..."
         npm ci --omit=dev
         npm install sharp
         
-        # Verify .next directory exists
+        # Verify build artifacts
+        echo "Verifying build artifacts..."
+        ls -la .next/
+        
         if [ ! -d ".next" ]; then
           echo "Error: .next directory not found!"
           exit 1
         fi
         
-        # Verify BUILD_ID exists
         if [ ! -f ".next/BUILD_ID" ]; then
           echo "Error: BUILD_ID file not found!"
           exit 1
         fi
-
-    # Restart PM2 processes
+        
+        # Verify standalone and static directories if using output: 'standalone'
+        if [ -d ".next/standalone" ]; then
+          echo "Standalone build detected"
+          cp -Rv .next/standalone/* ./
+        fi
+        
+        # Set proper permissions
+        chmod -R 755 .next/
+        
+    # Restart PM2 processes with build verification
     - name: Restart PM2 Processes
       if: success()
       run: |
         cd $DEPLOY_PATH
-        pm2 restart all
+        
+        # Verify the build one final time
+        if [ ! -d ".next" ] || [ ! -f ".next/BUILD_ID" ]; then
+          echo "Critical Error: Build files missing before PM2 restart!"
+          exit 1
+        fi
+        
+        # Restart the specific PM2 process for this branch
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          pm2 restart main-frontend
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          pm2 restart prod-frontend
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          pm2 restart dev-frontend
+        fi
+        
         pm2 save
 
-    # Add error handling
+    # Handle deployment failure with improved logging
     - name: Handle Deployment Failure
       if: failure()
       run: |
-        echo "Deployment failed. Rolling back..."
+        echo "Deployment failed. Starting rollback procedure..."
         if [ -d "$DEPLOY_PATH.backup" ]; then
+          echo "Backup found, performing rollback..."
           rm -rf $DEPLOY_PATH
           mv "$DEPLOY_PATH.backup" $DEPLOY_PATH
           cd $DEPLOY_PATH
-          pm2 restart all
-          echo "Rollback completed successfully"
+          
+          # Verify rollback build files
+          if [ -d ".next" ] && [ -f ".next/BUILD_ID" ]; then
+            echo "Rollback build files verified"
+            # Restart the specific PM2 process for this branch
+            if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+              pm2 restart main-frontend
+            elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+              pm2 restart prod-frontend
+            elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+              pm2 restart dev-frontend
+            fi
+            echo "Rollback completed successfully"
+          else
+            echo "Critical Error: Rollback build files missing!"
+            exit 1
+          fi
         else
           echo "No backup found for rollback"
+          exit 1
         fi
