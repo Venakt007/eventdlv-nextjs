@@ -25,19 +25,34 @@ jobs:
     # Clean installation and build directories
     - name: Clean directories
       run: |
+        echo "Cleaning previous build files..."
         rm -rf .next
         rm -rf node_modules
-    
-    # Install dependencies and build in source directory
+        
+    # Install dependencies and build with verbose output
     - name: Install dependencies and build
       run: |
+        echo "Installing dependencies..."
         npm ci
         npm install sharp
+        
+        echo "Starting Next.js build..."
         npm run build
-        # Verify build output
+        
+        echo "Verifying build output..."
         ls -la .next/
+        
+        if [ ! -d ".next" ]; then
+          echo "Error: .next directory was not generated!"
+          exit 1
+        fi
+        
+        if [ ! -f ".next/BUILD_ID" ]; then
+          echo "Error: BUILD_ID file was not generated!"
+          exit 1
+        fi
       
-    # Setup environment variables before build
+    # Setup environment variables
     - name: Setup Environment
       run: |
         touch .env
@@ -65,11 +80,12 @@ jobs:
     - name: Backup Existing Deployment
       run: |
         if [ -d "$DEPLOY_PATH" ]; then
+          echo "Creating backup of existing deployment..."
           rm -rf "$DEPLOY_PATH.backup"
           cp -r "$DEPLOY_PATH" "$DEPLOY_PATH.backup"
         fi
 
-    # Deploy the application with improved build handling
+    # Deploy the application with detailed build verification
     - name: Deploy Application
       run: |
         echo "Deploying to $DEPLOY_PATH"
@@ -80,8 +96,8 @@ jobs:
         # Create new deployment directory
         mkdir -p $DEPLOY_PATH
         
-        # Copy necessary files with verbose output
-        echo "Copying files to deployment directory..."
+        # Copy files with verbose output
+        echo "Copying project files..."
         cp -Rv ./* $DEPLOY_PATH/
         
         echo "Copying .next directory..."
@@ -99,74 +115,43 @@ jobs:
         npm install sharp
         
         # Verify build artifacts
-        echo "Verifying build artifacts..."
+        echo "Verifying final build artifacts..."
         ls -la .next/
         
+        # Final build verification
         if [ ! -d ".next" ]; then
-          echo "Error: .next directory not found!"
+          echo "Error: .next directory not found in deployment!"
           exit 1
         fi
         
         if [ ! -f ".next/BUILD_ID" ]; then
-          echo "Error: BUILD_ID file not found!"
+          echo "Error: BUILD_ID file not found in deployment!"
           exit 1
         fi
         
-        # Verify standalone and static directories if using output: 'standalone'
+        # If using standalone output, verify and handle it
         if [ -d ".next/standalone" ]; then
-          echo "Standalone build detected"
+          echo "Standalone build detected, copying standalone files..."
           cp -Rv .next/standalone/* ./
         fi
         
         # Set proper permissions
+        echo "Setting proper permissions..."
         chmod -R 755 .next/
         
-    # Restart PM2 processes with build verification
-    - name: Restart PM2 Processes
-      if: success()
-      run: |
-        cd $DEPLOY_PATH
-        
-        # Verify the build one final time
-        if [ ! -d ".next" ] || [ ! -f ".next/BUILD_ID" ]; then
-          echo "Critical Error: Build files missing before PM2 restart!"
-          exit 1
-        fi
-        
-        # Restart the specific PM2 process for this branch
-        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          pm2 restart main-frontend
-        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          pm2 restart prod-frontend
-        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          pm2 restart dev-frontend
-        fi
-        
-        pm2 save
+        echo "Deployment completed successfully!"
 
-    # Handle deployment failure with improved logging
-    # Restart PM2 processes
-    - name: Restart PM2 Processes
-      if: success()
+    # Handle deployment failure
+    - name: Handle Deployment Failure
+      if: failure()
       run: |
-        cd $DEPLOY_PATH
-        
-        # Verify the build one final time
-        if [ ! -d ".next" ] || [ ! -f ".next/BUILD_ID" ]; then
-          echo "Critical Error: Build files missing before PM2 restart!"
+        echo "Deployment failed. Starting rollback procedure..."
+        if [ -d "$DEPLOY_PATH.backup" ]; then
+          echo "Backup found, performing rollback..."
+          rm -rf $DEPLOY_PATH
+          mv "$DEPLOY_PATH.backup" $DEPLOY_PATH
+          echo "Rollback completed successfully"
+        else
+          echo "No backup found for rollback"
           exit 1
         fi
-        
-        # List current PM2 processes for logging
-        echo "Current PM2 processes before restart:"
-        pm2 list
-        
-        # Restart all PM2 processes
-        echo "Restarting all PM2 processes..."
-        pm2 restart all
-        
-        # Save PM2 process list
-        pm2 save
-        
-        echo "PM2 processes after restart:"
-        pm2 list
