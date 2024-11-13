@@ -1,68 +1,76 @@
-name: Node.js CI
+# This workflow will build and deploy a Next.js 14 application across different environments
+name: Next.js CI/CD
 
 on:
   push:
-    branches:
-      - "main"
-      - "production"
-      - "development"  # Trigger for all relevant branches
+    branches: 
+      - main
+      - production
+      - development
 
 jobs:
   build:
-    runs-on: self-hosted  # Using self-hosted runner (your VPS)
-
+    runs-on: self-hosted
+    
     strategy:
       matrix:
-        node-version: [20.10.0]  # Use the specified Node.js version
+        node-version: [20.x]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
-
-    - name: Set up Node.js
-      uses: actions/setup-node@v3
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-
+    
+    # Install dependencies
     - name: Install dependencies
-      run: npm ci  # Clean install dependencies using npm ci
-
-    - name: Set up .env file
+      run: npm ci
+      
+    # Setup environment variables
+    - name: Setup Environment
       run: |
-        touch .env  # Ensure the .env file exists
+        touch .env
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          echo "${{ secrets.MAIN_ENV_FILE }}" > .env  # Set environment variables for the main branch
+          echo "${{ secrets.MAIN_ENV_FILE }}" > .env
         elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          echo "${{ secrets.PROD_ENV_FILE }}" > .env  # Set environment variables for production branch
+          echo "${{ secrets.PROD_ENV_FILE }}" > .env
         elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          echo "${{ secrets.DEV_ENV_FILE }}" > .env  # Set environment variables for development branch
+          echo "${{ secrets.DEV_ENV_FILE }}" > .env
         fi
-      working-directory: ${{ github.workspace }}  # Ensure the correct working directory
 
-    - name: Print contents of .env file
-      run: cat .env  # Print .env file content for debugging purposes
-
-    - name: Build Next.js Application
-      run: npm run build --if-present  # Build the application (only if the script is present)
-
-    - name: Copy build to deployment path
+    # Set deployment path based on branch
+    - name: Set Deployment Path
+      id: set-path
       run: |
-        DEPLOY_PATH="/home/githubrunner/deployfrontendtest/main"
-        echo "Copying build to $DEPLOY_PATH"
-        mkdir -p $DEPLOY_PATH  # Ensure deployment directory exists
-        cp -R ./* $DEPLOY_PATH  # Copy all files to the deployment folder
-      working-directory: ${{ github.workspace }}  # Ensure correct working directory
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/main" >> $GITHUB_ENV
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/production" >> $GITHUB_ENV
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/development" >> $GITHUB_ENV
+        fi
 
-    - name: Restart PM2 Process
+    # Deploy the application
+    - name: Deploy Application
       run: |
-        echo "Reloading PM2 process"
-        pm2 reload 0  # Restart the PM2 process
-        pm2 save  # Save the PM2 process list
-      working-directory: ${{ github.workspace }}  # Ensure correct working directory
+        echo "Deploying to $DEPLOY_PATH"
+        # Create deployment directory if it doesn't exist
+        mkdir -p $DEPLOY_PATH
+        
+        # Copy all necessary files
+        cp -R ./* $DEPLOY_PATH/
+        cp .env $DEPLOY_PATH/
+        
+        # Navigate to deployment directory and build
+        cd $DEPLOY_PATH
+        npm run build
 
-    - name: Cleanup (Optional)
+    # Restart PM2 processes
+    - name: Restart PM2 Processes
       run: |
-        echo "Cleaning up any temporary files"
-        # Optionally clean up if needed, like removing temporary files or build artifacts
-        # rm -rf $DEPLOY_PATH/build  # Example cleanup step
+        pm2 restart all
+        pm2 save
