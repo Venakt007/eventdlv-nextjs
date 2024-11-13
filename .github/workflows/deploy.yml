@@ -79,17 +79,19 @@ jobs:
           echo "$SUDO_PASSWORD" | sudo -S mv /tmp/.env.backup "$DEPLOY_PATH/.env"
         fi
 
-        # Copy essential files if they exist
+        # Ensure that package.json exists and copy essential files
+        if [ -f "package.json" ]; then
+          echo "$SUDO_PASSWORD" | sudo -S cp package.json $DEPLOY_PATH/
+        else
+          echo "Warning: package.json not found!"
+        fi
+
         if [ -f "next.config.js" ]; then
           echo "$SUDO_PASSWORD" | sudo -S cp next.config.js $DEPLOY_PATH/
         fi
 
         if [ -d "public" ]; then
           echo "$SUDO_PASSWORD" | sudo -S cp -R public $DEPLOY_PATH/
-        fi
-
-        if [ -f "package-lock.json" ]; then
-          echo "$SUDO_PASSWORD" | sudo -S cp package-lock.json $DEPLOY_PATH/
         fi
 
         # Copy .env if it exists
@@ -103,8 +105,14 @@ jobs:
 
     - name: Install Production Dependencies
       run: |
-        cd $DEPLOY_PATH
-        npm ci --only=production
+        # Check if package.json is in place before proceeding
+        if [ -f "$DEPLOY_PATH/package.json" ]; then
+          cd $DEPLOY_PATH
+          npm ci --only=production
+        else
+          echo "Error: package.json is missing in $DEPLOY_PATH"
+          exit 1
+        fi
     
     - name: Restart PM2 Process
       run: |
