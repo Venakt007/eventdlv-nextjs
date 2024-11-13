@@ -28,7 +28,19 @@ jobs:
         echo "Cleaning previous build files..."
         rm -rf .next
         rm -rf node_modules
-        
+
+
+     # Setup environment variables
+    - name: Setup Environment
+      run: |
+        touch .env
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          echo "${{ secrets.MAIN_ENV_FILE }}" > .env
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          echo "${{ secrets.PROD_ENV_FILE }}" > .env
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          echo "${{ secrets.DEV_ENV_FILE }}" > .env
+        fi
     # Install dependencies and build with verbose output
     - name: Install dependencies and build
       run: |
@@ -52,17 +64,7 @@ jobs:
           exit 1
         fi
       
-    # Setup environment variables
-    - name: Setup Environment
-      run: |
-        touch .env
-        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          echo "${{ secrets.MAIN_ENV_FILE }}" > .env
-        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          echo "${{ secrets.PROD_ENV_FILE }}" > .env
-        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          echo "${{ secrets.DEV_ENV_FILE }}" > .env
-        fi
+
 
     # Set deployment path based on branch
     - name: Set Deployment Path
