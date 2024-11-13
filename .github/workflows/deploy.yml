@@ -1,81 +1,68 @@
-name: Node.js CI/CD
+name: Node.js CI
 
 on:
   push:
     branches:
-      - main
-      - production
-      - development
+      - "main"
+      - "production"
+      - "development"  # Trigger for all relevant branches
 
 jobs:
   build:
-    runs-on: self-hosted
+    runs-on: self-hosted  # Using self-hosted runner (your VPS)
 
     strategy:
       matrix:
-        node-version: [20.x]
+        node-version: [20.10.0]  # Use the specified Node.js version
 
     steps:
-    - name: Checkout the code
-      uses: actions/checkout@v4
+    - name: Checkout code
+      uses: actions/checkout@v3
 
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
 
     - name: Install dependencies
-      run: npm ci
+      run: npm ci  # Clean install dependencies using npm ci
 
-    - name: Set up environment file
+    - name: Set up .env file
       run: |
-        touch .env
+        touch .env  # Ensure the .env file exists
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          echo "${{ secrets.MAIN_ENV_FILE }}" > .env
+          echo "${{ secrets.MAIN_ENV_FILE }}" > .env  # Set environment variables for the main branch
         elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          echo "${{ secrets.PROD_ENV_FILE }}" > .env
+          echo "${{ secrets.PROD_ENV_FILE }}" > .env  # Set environment variables for production branch
         elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          echo "${{ secrets.DEV_ENV_FILE }}" > .env
+          echo "${{ secrets.DEV_ENV_FILE }}" > .env  # Set environment variables for development branch
         fi
+      working-directory: ${{ github.workspace }}  # Ensure the correct working directory
 
-    - name: Set Deployment Path
-      id: set-path
-      run: |
-        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/main" >> $GITHUB_ENV
-        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/production" >> $GITHUB_ENV
-        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/development" >> $GITHUB_ENV
-        fi
+    - name: Print contents of .env file
+      run: cat .env  # Print .env file content for debugging purposes
 
-    - name: Create Deployment Directory
-      run: |
-        echo "Creating deployment directory at $DEPLOY_PATH"
-        mkdir -p $DEPLOY_PATH  # Ensure the deployment directory exists
+    - name: Build Next.js Application
+      run: npm run build --if-present  # Build the application (only if the script is present)
 
-    - name: Build Next.js Application in Deployment Folder
+    - name: Copy build to deployment path
       run: |
-        echo "Building Next.js app in $DEPLOY_PATH"
+        DEPLOY_PATH="/home/githubrunner/deployfrontendtest/main"
+        echo "Copying build to $DEPLOY_PATH"
+        mkdir -p $DEPLOY_PATH  # Ensure deployment directory exists
         cp -R ./* $DEPLOY_PATH  # Copy all files to the deployment folder
-        cd $DEPLOY_PATH         # Change to the deployment folder
-        npm ci                  # Use npm ci to install dependencies (consistent with the CI workflow)
-        npm run build           # Build the Next.js app
+      working-directory: ${{ github.workspace }}  # Ensure correct working directory
 
-    - name: Deploy Frontend Application
+    - name: Restart PM2 Process
       run: |
-        echo "Deploying Frontend to $DEPLOY_PATH"
-        cp .env $DEPLOY_PATH  # Ensure the .env file is copied to the deployment path
-
-    - name: Restart All PM2 Processes
-      run: |
-        echo "Restarting all PM2 processes"
-        pm2 restart all  # Restart all running PM2 processes
+        echo "Reloading PM2 process"
+        pm2 reload 0  # Restart the PM2 process
         pm2 save  # Save the PM2 process list
+      working-directory: ${{ github.workspace }}  # Ensure correct working directory
 
-    - name: Cleanup
+    - name: Cleanup (Optional)
       run: |
-        echo "Cleaning up build files"
-        # Optionally, you can add cleanup steps if needed, like clearing temporary files or build artifacts
+        echo "Cleaning up any temporary files"
+        # Optionally clean up if needed, like removing temporary files or build artifacts
         # rm -rf $DEPLOY_PATH/build  # Example cleanup step
