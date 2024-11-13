@@ -14,7 +14,6 @@ jobs:
     strategy:
       matrix:
         node-version: [ 20.x ]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - uses: actions/checkout@v4
@@ -41,11 +40,11 @@ jobs:
       id: set-path
       run: |
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/main" >> $GITHUB_ENV
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/main" >> $GITHUB_ENV
         elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/production" >> $GITHUB_ENV
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/production" >> $GITHUB_ENV
         elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/development" >> $GITHUB_ENV
         fi
 
     - name: Create Deployment Directory
@@ -64,10 +63,10 @@ jobs:
     - name: Deploy Frontend Application
       run: |
         echo "Deploying Frontend to $DEPLOY_PATH"
-        # Optionally, you can copy additional assets like public files, etc.
         cp .env $DEPLOY_PATH  # Ensure the .env file is copied to the deployment path
 
-    - name: Restart PM2 Processes
+    - name: Restart All PM2 Processes
       run: |
-        pm2 restart devbranch  # Restarting only the frontend PM2 process
-        pm2 save
+        echo "Restarting all PM2 processes"
+        pm2 restart all  # Restart all running PM2 processes
+        pm2 save  # Save the PM2 process list
