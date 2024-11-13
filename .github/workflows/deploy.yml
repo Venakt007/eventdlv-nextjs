@@ -55,8 +55,9 @@ jobs:
         run: |
           echo "Deploying to $DEPLOY_PATH"
           mkdir -p $DEPLOY_PATH
-          cp -R .next/* $DEPLOY_PATH  # Copy the build output
+          cp -R .next $DEPLOY_PATH  # Copy the entire .next directory
           cp package.json $DEPLOY_PATH  # Ensure package.json is copied
+
 
       - name: Start or Restart PM2 Process
         run: |
