@@ -1,6 +1,4 @@
 # This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
-
 name: Next.js 14 CI/CD
 
 on:
@@ -16,7 +14,6 @@ jobs:
     strategy:
       matrix:
         node-version: [ 20.x ]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - uses: actions/checkout@v4
@@ -35,8 +32,8 @@ jobs:
       env:
         NEXT_TELEMETRY_DISABLED: 1
     
-    - run: |
-        touch .env
+    - name: Create environment file
+      run: |
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
           echo "${{ secrets.MAIN_ENV_FILE }}" > .env
         elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
@@ -56,33 +53,59 @@ jobs:
           echo "DEPLOY_PATH=/home/githubrunner/deployfrontend/development" >> $GITHUB_ENV
         fi
     
+    - name: Prepare Deploy Directory
+      run: |
+        # Create deploy directory if it doesn't exist
+        sudo mkdir -p $DEPLOY_PATH
+        # Set proper ownership
+        sudo chown -R $USER:$USER $DEPLOY_PATH
+        # Clean existing directory while preserving .env if it exists
+        if [ -f "$DEPLOY_PATH/.env" ]; then
+          sudo cp "$DEPLOY_PATH/.env" /tmp/.env.backup
+        fi
+        sudo rm -rf $DEPLOY_PATH/*
+        if [ -f "/tmp/.env.backup" ]; then
+          sudo mv /tmp/.env.backup "$DEPLOY_PATH/.env"
+        fi
+
     - name: Deploy Application
       run: |
-        echo "Deploying to $DEPLOY_PATH"
-        # Create directory if it doesn't exist
-        mkdir -p $DEPLOY_PATH
-        # Remove existing files except .env if directory exists
-        if [ -d "$DEPLOY_PATH" ]; then
-          find $DEPLOY_PATH -mindepth 1 ! -name '.env' -exec rm -rf {} +
-        fi
-        # Copy all files including hidden files
-        cp -R . $DEPLOY_PATH
-        # Ensure proper permissions
-        chmod -R 755 $DEPLOY_PATH
+        # Copy essential files
+        sudo cp -R .next package.json package-lock.json next.config.js public $DEPLOY_PATH/
+        # Copy environment file
+        sudo cp .env $DEPLOY_PATH/.env
+        # Set proper permissions
+        sudo chown -R $USER:$USER $DEPLOY_PATH
+        sudo chmod -R 755 $DEPLOY_PATH
     
     - name: Install Production Dependencies
       run: |
         cd $DEPLOY_PATH
-        npm ci --production
+        npm ci --only=production
     
-    - name: Restart PM2 Processes
+    - name: Restart PM2 Process
       run: |
         cd $DEPLOY_PATH
         if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-          pm2 restart main-frontend || pm2 start npm --name "main-frontend" -- start
+          pm2 describe main-frontend > /dev/null
+          if [ $? -eq 0 ]; then
+            pm2 restart main-frontend --update-env
+          else
+            pm2 start npm --name "main-frontend" -- start
+          fi
         elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
-          pm2 restart prod-frontend || pm2 start npm --name "prod-frontend" -- start
+          pm2 describe prod-frontend > /dev/null
+          if [ $? -eq 0 ]; then
+            pm2 restart prod-frontend --update-env
+          else
+            pm2 start npm --name "prod-frontend" -- start
+          fi
         elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
-          pm2 restart dev-frontend || pm2 start npm --name "dev-frontend" -- start
+          pm2 describe dev-frontend > /dev/null
+          if [ $? -eq 0 ]; then
+            pm2 restart dev-frontend --update-env
+          else
+            pm2 start npm --name "dev-frontend" -- start
+          fi
         fi
         pm2 save
