@@ -109,19 +109,6 @@ export const fetchUserData = createAsyncThunk(
   }
 )
 
-export const refreshUserToken = createAsyncThunk(
-  'auth/refreshToken',
-  async (_, { getState, rejectWithValue }) => {
-    try {
-      const { refreshToken } = getState().auth
-      const data = await authAPI.refreshToken(refreshToken)
-      return data
-    } catch (error) {
-      return rejectWithValue(error.response.data)
-    }
-  }
-)
-
 // Create the authentication slice
 const authSlice = createSlice({
   name: 'auth',
@@ -158,17 +145,12 @@ const authSlice = createSlice({
         } else {
           state.isAuthenticated = true
           state.statusCode = action.payload.statusCode
-          state.accessToken = action.payload.accessToken
-          state.refreshToken = action.payload.refreshToken
         }
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false
         state.statusCode = action.payload.statusCode
         state.message = action.payload.message
-      })
-      .addCase(refreshUserToken.fulfilled, (state, action) => {
-        state.accessToken = action.payload.accessToken
       })
       .addCase(logoutUser.fulfilled, (state, action) => {
         state.globalMessage = action.payload.message
