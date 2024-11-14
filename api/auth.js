@@ -53,6 +53,8 @@ export const logout = async () => {
         withCredentials: true,
       }
     )
+    console.log(logout)
+
     return response.data
   } catch (error) {
     console.error('Logout error:', error)
