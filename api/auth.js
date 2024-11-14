@@ -46,9 +46,13 @@ export const signup = async (userData) => {
 // Logout User
 export const logout = async () => {
   try {
-    const response = await axios.post(`${API_URL}/logout`, {
-      withCredentials: true,
-    })
+    const response = await axios.post(
+      `${API_URL}/logout`,
+      {},
+      {
+        withCredentials: true,
+      }
+    )
     return response.data
   } catch (error) {
     console.error('Logout error:', error)
