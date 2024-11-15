@@ -24,7 +24,7 @@ const UserSidebar = () => {
     <>
       {/* Toggle button for small screens */}
       <button
-        className='fixed top-20 left-2 md:hidden z-50 bg-gray-500 p-2 text-white rounded-full shadow-md'
+        className='fixed top-20 left-2 md:hidden z-50 bg-gray-500 p-2 text-white rounded-full shadow-md font-sans'
         onClick={toggleSidebar}
       >
         <FaChevronRight
@@ -34,7 +34,7 @@ const UserSidebar = () => {
 
       {/* Sidebar */}
       <nav
-        className={`fixed left-0 top-0 h-full p-5 bg-white shadow-lg md:relative md:w-1/5 text-black transition-transform transform ${
+        className={`fixed  font-sans font-semibold left-0 top-0 h-full p-5 bg-white shadow-lg md:relative md:w-1/5 text-black transition-transform transform ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } md:translate-x-0 md:mr-4 md:rounded-lg z-40`}
         style={{

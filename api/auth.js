@@ -173,6 +173,26 @@ export const changePassword = async ({ oldPassword, newPassword }) => {
   })
 }
 
+// Change User Avatar with token refresh logic
+export const changeAvtar = async ({ file }) => {
+  const formData = new FormData()
+  formData.append('avatar', file)
+
+  const config = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  }
+
+  return await handleApiCall(async () => {
+    const response = await axios.put(`${API_URL}/changevavtar`, formData, {
+      withCredentials: true,
+      ...config,
+    })
+    return response.data
+  })
+}
+
 // // Get Current User Data
 // export const getUserData = async () => {
 //   try {

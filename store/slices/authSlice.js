@@ -109,6 +109,23 @@ export const fetchUserData = createAsyncThunk(
   }
 )
 
+// New async thunk for changing the avatar
+export const changeAvatar = createAsyncThunk(
+  'auth/changeAvatar',
+  async ({ file }, { dispatch, rejectWithValue }) => {
+    try {
+      const data = await authAPI.changeAvtar({ file })
+      // Dispatch fetchUserData to get updated user info
+      dispatch(fetchUserData())
+      return data
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || { message: 'Failed to change avatar' }
+      )
+    }
+  }
+)
+
 // Create the authentication slice
 const authSlice = createSlice({
   name: 'auth',
@@ -208,7 +225,9 @@ const authSlice = createSlice({
         state.message = action.payload.message
       })
       .addCase(fetchUserData.pending, (state) => {
-        state.currentLoading = true
+        if (!state.isAuthenticated) {
+          state.currentLoading = true
+        }
       })
       .addCase(fetchUserData.fulfilled, (state, action) => {
         state.currentLoading = false
@@ -238,6 +257,21 @@ const authSlice = createSlice({
         state.loading = false
         state.statusCode = action.payload.statusCode
         state.message = action.payload.message || 'Failed to Send OTP'
+      })
+      .addCase(changeAvatar.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addCase(changeAvatar.fulfilled, (state, action) => {
+        console.log(action.payload)
+
+        state.loading = false
+        state.message = action.payload.message || 'Avatar changed successfully'
+      })
+      .addCase(changeAvatar.rejected, (state, action) => {
+        state.loading = false
+        state.error = action.payload
+        state.message = action.payload.message || 'Failed to change avatar'
       })
   },
 })
