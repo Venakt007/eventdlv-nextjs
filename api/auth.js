@@ -100,7 +100,7 @@ export const resetPassword = async ({
     const email = pendingVerificationEmail
     console.log(email, otp, newPassword)
 
-    const response = await axios.patch(
+    const response = await axios.put(
       `${API_URL}/resetpassword`,
       { email, otp, newPassword },
       {
@@ -164,7 +164,7 @@ export const getUserData = async () => {
 // Change password with token refresh logic
 export const changePassword = async ({ oldPassword, newPassword }) => {
   return await handleApiCall(async () => {
-    const response = await axios.patch(
+    const response = await axios.put(
       `${API_URL}/changepassword`,
       { oldPassword, newPassword },
       { withCredentials: true }
@@ -192,7 +192,7 @@ export const changePassword = async ({ oldPassword, newPassword }) => {
 // // Change Password
 // export const changePassword = async ({ oldPassword, newPassword }) => {
 //   try {
-//     const response = await axios.patch(
+//     const response = await axios.put(
 //       `${API_URL}/changepassword`,
 //       { oldPassword, newPassword },
 //       {
