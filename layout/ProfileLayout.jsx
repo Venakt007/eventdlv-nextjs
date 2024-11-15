@@ -2,10 +2,10 @@
 import UserSidebar from '@/components/layout/sidebar/UserSidebar'
 import { useSelector } from 'react-redux'
 import profileIcon from '@/assets/profile/profile-pic.png'
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { FaArrowLeft } from 'react-icons/fa'
 import Loader2 from '@/components/ui/Loader2'
+import { CldImage } from 'next-cloudinary'
 
 const ProfileLayout = ({ children }) => {
   const user = useSelector((state) => state.auth.user)
@@ -36,12 +36,12 @@ const ProfileLayout = ({ children }) => {
       <div className='top-section' style={styling}>
         {/* Profile Picture */}
         <div className='profile-picture'>
-          <Image
-            src={profileIcon}
-            alt='Profile'
-            width={96}
-            height={96}
+          <CldImage
             className='profile-image'
+            width='96'
+            height='96'
+            src={user ? user.avatar : profileIcon}
+            alt={user ? user.avatar : profileIcon}
           />
         </div>
 
