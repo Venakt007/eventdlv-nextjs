@@ -80,7 +80,7 @@ const Navbar = () => {
   }
 
   return (
-    <nav className='bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between font-sans font-semibold'>
+    <nav className='bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between  font-semibold '>
       <Link href='/' onClick={handleLinkClick}>
         <div className='flex items-center space-x-5'>
           <Image
