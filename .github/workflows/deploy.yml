@@ -158,8 +158,12 @@ jobs:
           exit 1
         fi
        
-        - name: Restart PM2 Processes
-         run: |
-          echo "Restarting all PM2 processes..."
-          pm2 restart all
+    # Restart PM2 processes after deployment
+    - name: Restart PM2 Processes
+      run: |
+        echo "Checking PM2 processes..."
+        pm2 list || echo "No PM2 processes running"
+        
+        echo "Restarting all PM2 processes..."
+        pm2 restart all || echo "Failed to restart PM2 processes"
 
