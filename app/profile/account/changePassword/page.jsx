@@ -5,9 +5,7 @@ import ProfileLayout from '@/layout/ProfileLayout'
 const ChangePassword = () => {
   return (
     <>
-      <ProfileLayout>
-        <ChangePasswordForm />
-      </ProfileLayout>
+      <ChangePasswordForm />
     </>
   )
 }

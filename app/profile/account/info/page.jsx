@@ -5,9 +5,7 @@ import ProfileLayout from '@/layout/ProfileLayout'
 const InfoPage = () => {
   return (
     <>
-      <ProfileLayout>
-        <ProfilePage />
-      </ProfileLayout>
+      <ProfilePage />
     </>
   )
 }

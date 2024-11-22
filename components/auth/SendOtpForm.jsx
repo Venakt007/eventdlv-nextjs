@@ -19,10 +19,15 @@ const SendOtpForm = () => {
   const isFormValid = email && !errors.email // Form is valid if there's an email and no error
 
   useEffect(() => {
+    console.log(message)
+
     if (message) {
       if (statusCode === 202) {
         toast.success(message)
         router.push('/auth/reset-password')
+        dispatch(clearAuthMessage())
+      } else if (statusCode === 404) {
+        toast.success(message)
         dispatch(clearAuthMessage())
       }
     }
