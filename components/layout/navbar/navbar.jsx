@@ -80,7 +80,7 @@ const Navbar = () => {
   }
 
   return (
-    <nav className='bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between  font-semibold '>
+    <nav className='bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between  font-semibold font-sans'>
       <Link href='/' onClick={handleLinkClick}>
         <div className='flex items-center space-x-5'>
           <Image
@@ -137,11 +137,11 @@ const Navbar = () => {
               </li>
               <li>
                 <Link
-                  href='/organizer'
+                  href='/organiser'
                   className='block px-4 py-2 hover:bg-gray-200'
                   onClick={handleLinkClick}
                 >
-                  Organizer
+                  Organiser
                 </Link>
               </li>
               <li>
@@ -258,11 +258,11 @@ const Navbar = () => {
                 </li>
                 <li>
                   <Link
-                    href='/organizer'
+                    href='/organiser'
                     className='block px-4 py-2 hover:bg-gray-200'
                     onClick={handleLinkClick}
                   >
-                    Organizer
+                    Organiser
                   </Link>
                 </li>
                 <li>

@@ -1,29 +1,41 @@
-// utils/withAuth.js
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useDispatch, useSelector } from 'react-redux'
+import { clearAuthMessage, fetchUserData } from '@/store/slices/authSlice'
 import { toast } from 'sonner'
-import { clearAuthMessage } from '@/store/slices/authSlice'
+import Loader2 from '@/components/ui/Loader2'
 
 const withAuth = (WrappedComponent) => {
   return (props) => {
     const router = useRouter()
     const dispatch = useDispatch()
-    const { isAuthenticated, loading, message } = useSelector(
+    const { isAuthenticated, globalMessage, currentLoading } = useSelector(
       (state) => state.auth
     )
 
     useEffect(() => {
+      dispatch(fetchUserData())
+    }, [dispatch])
+
+    useEffect(() => {
       const checkAuth = async () => {
-        if (!isAuthenticated && !loading) {
-          toast.info(message)
-          router.push('/auth/signin')
-          dispatch(clearAuthMessage())
+        if (!isAuthenticated && !currentLoading) {
+          if (globalMessage) {
+            // toast.info(globalMessage)
+            dispatch(clearAuthMessage())
+          }
         }
       }
       checkAuth()
-    }, [isAuthenticated, loading, dispatch, router])
+    }, [isAuthenticated, currentLoading, dispatch, router])
 
+    if (currentLoading) {
+      return (
+        <div className='loader-container'>
+          <Loader2 />
+        </div>
+      )
+    }
     return <WrappedComponent {...props} />
   }
 }

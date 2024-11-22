@@ -79,7 +79,7 @@ export const sendOtp = createAsyncThunk(
       return { ...data, email }
     } catch (error) {
       return rejectWithValue(
-        error.response?.data || { message: 'Failed to send OTP' }
+        error.response.data || { message: 'Failed to send OTP' }
       )
     }
   }
@@ -174,6 +174,7 @@ const authSlice = createSlice({
       .addCase(logoutUser.fulfilled, (state, action) => {
         state.globalMessage = action.payload.message
         state.user = null
+        state.statusCode = action.payload.statusCode
         state.isAuthenticated = false
         state.pendingVerificationEmail = null
       })
@@ -183,6 +184,7 @@ const authSlice = createSlice({
           action.payload.statusCode === 401 ||
           action.payload.statusCode === 403
         ) {
+          state.statusCode = 202
           state.globalMessage = 'Logout Successfully'
           state.user = null
           state.isAuthenticated = false
@@ -239,6 +241,7 @@ const authSlice = createSlice({
         if (action.payload.statusCode === 401) {
           state.globalMessage = action.payload.message
         }
+        state.globalMessage = action.payload.message
         state.message = action.payload.message
         state.currentLoading = false
         state.isAuthenticated = false

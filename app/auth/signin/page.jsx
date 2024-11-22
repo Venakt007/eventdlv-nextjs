@@ -1,20 +1,32 @@
 'use client'
 
 import SignInForm from '@/components/auth/SignInForm'
-import AuthLayout from '@/components/layout/AuthLayout'
-import withMainLayout from '@/components/layout/withMainLayout'
 import googleLogo from 'assets/icons/google.svg'
 import facebookLogo from 'assets/icons/Facebook.svg'
 import appleLogo from 'assets/icons/apple.svg'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import SignUpForm from '@/components/auth/SignUpForm'
 import Image from 'next/image'
+import Loader4 from '@/components/ui/Loading4'
 
 function SignIn() {
   const [isLoginActive, setIsLoginActive] = useState(true)
+  // const [isLoading, setIsLoading] = useState(true)
 
+  // useEffect(() => {
+  //   const timer = setTimeout(() => setIsLoading(false), 1000)
+  //   return () => clearTimeout(timer)
+  // }, [])
+
+  // if (isLoading) {
+  //   return (
+  //     <div className='flex items-center justify-center min-h-screen'>
+  //       <Loader4 />
+  //     </div>
+  //   )
+  // }
   return (
-    <AuthLayout>
+    <>
       <h2 className='text-center text-2xl text-black mb-5'>
         {isLoginActive
           ? 'Welcome Back to EventDTL'
@@ -111,8 +123,8 @@ function SignIn() {
         {/* Right Line */}
         {/* <div className="flex-grow border-t border-gray-300"></div> */}
       </div>
-    </AuthLayout>
+    </>
   )
 }
 
-export default withMainLayout(SignIn)
+export default SignIn

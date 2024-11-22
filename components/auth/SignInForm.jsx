@@ -10,6 +10,7 @@ import ButtonBlack from '@/components/ui/ButtonBlack'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { signInSchema } from '@/utils/formSchema'
+import Loader3 from '../ui/Loader3'
 
 const SignInForm = () => {
   const router = useRouter()
@@ -79,10 +80,19 @@ const SignInForm = () => {
         </div>
         <ButtonBlack
           type='submit' // Important for form submission
-          className={`w-full font-bold py-2 px-4 rounded`}
+          className='w-full font-bold py-2 px-4 rounded'
           disabled={loading || !isValid}
         >
-          {loading ? 'Signing In...' : 'Sign In'}
+          {loading ? (
+            <>
+              <div className='flex items-center'>
+                <Loader3 />
+                <span className='ml-2'>Signing In...</span>{' '}
+              </div>
+            </>
+          ) : (
+            'Sign In'
+          )}
         </ButtonBlack>
       </form>
       <div className='text-center'>
