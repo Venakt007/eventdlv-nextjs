@@ -81,3 +81,560 @@ body {
   justify-content: center;
   height: 100vh;
 }
+
+/* -------------------------------------------------------- */
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #dcdcde;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #5c5c7b;
+  border-radius: 50px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #7878a3;
+}
+
+.common-container {
+  @apply flex flex-col flex-1  gap-5 pt-3 pb-5 px-6 md:px-8 lg:px-14 custom-scrollbar;
+}
+
+/* All Users */
+.user-container {
+  @apply max-w-5xl flex flex-col items-start w-full gap-4 md:gap-9;
+}
+
+.common-container h1 {
+  color: #4e4f51;
+}
+
+.event-card-navigation-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.group-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  padding-bottom: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.group-component {
+  flex: 0 0 calc(32.333% - 50px);
+  /* Adjusted for horizontal scrolling */
+  display: block;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  background-color: #ffffff;
+  border-radius: 30px 30px 30px 30px;
+  padding-bottom: 20px;
+  box-shadow: 0px 43px 12px rgba(122, 122, 122, 0),
+    0px 28px 11px rgba(122, 122, 122, 0.01),
+    0px 16px 9px rgba(122, 122, 122, 0.05),
+    0px 7px 7px rgba(122, 122, 122, 0.09), 0px 2px 4px rgba(122, 122, 122, 0.1);
+  min-width: 257px;
+  max-width: 357px;
+}
+
+.event-card-image {
+  width: 100%;
+  height: 141px;
+  border-radius: 30px 30px 0px 0px;
+  object-fit: cover;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 13px;
+}
+
+.event-title {
+  font-size: 1.25rem;
+  font-weight: medium;
+  max-width: 100%;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.event-location,
+.event-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.event-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.event-price {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #fb554c;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.event-group-icons {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  padding-right: 20px;
+  flex-shrink: 0;
+}
+
+/* Medium screens (e.g., tablets) */
+@media (max-width: 768px) {
+  .event-price {
+    font-size: 18px;
+    /* Slightly decrease font size for medium screens */
+  }
+
+  .event-group-icons {
+    gap: 3px;
+    padding-right: 20px;
+  }
+
+  .eventslides-container {
+    padding: 10px 0px 10px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-bottom {
+    padding: 8px;
+  }
+
+  .event-price {
+    font-size: 16px;
+  }
+
+  .event-group-icons {
+    gap: 2px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .group-component {
+    flex: 0 0 calc(50% - 20px);
+  }
+}
+
+@media (max-width: 480px) {
+  .group-component {
+    flex: 0 0 89%;
+  }
+}
+
+/* Hide scrollbar for WebKit browsers */
+.group-container::-webkit-scrollbar {
+  display: none;
+}
+
+.group-container {
+  scrollbar-width: none;
+}
+
+.group-container {
+  -ms-overflow-style: none;
+}
+
+.button-container {
+  position: absolute;
+  right: 0;
+  margin: 20px;
+  /* Aligns the button container to the right edge of the parent */
+  /* Centers the button vertically within the parent */
+  transform: translateY(-50%);
+  /* Centers the button vertically */
+}
+
+.button {
+  background-color: transparent;
+  border: 2px solid black;
+  border-radius: 30px;
+  /* Adjust the radius for rounded corners */
+  padding: 5px 30px;
+  /* Adjust padding as needed */
+  color: black;
+  font-family: 'Koulen', sans-serif;
+  /* Use your preferred font */
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  /* Removes underline for links */
+  display: inline-flex;
+  /* Changed to flex to align items */
+  align-items: center;
+  /* Center items vertically */
+  gap: 8px;
+  /* Space between icon and text */
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  /* Smooth transition for hover effects */
+}
+
+@media (max-width: 768px) {
+  .button {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .button {
+    font-size: 0.8rem;
+  }
+}
+
+.button:hover {
+  background-color: black;
+  /* Background color on hover */
+  color: white;
+  /* Text color on hover */
+}
+
+.button:focus {
+  outline: none;
+  /* Removes default focus outline */
+}
+
+.button-icon {
+  width: 20px;
+  /* Adjust size of the icon */
+  height: 20px;
+  /* Adjust size of the icon */
+  transition: filter 0.3s;
+  /* Smooth transition for filter */
+}
+
+/* Apply hover effect to the button and its icon */
+.button:hover .button-icon {
+  filter: invert(1);
+  /* Inverts the color of the icon */
+}
+
+.button-div {
+  display: inline;
+  padding-left: 10px;
+}
+
+.left-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding-right: 10px;
+}
+
+.left-button:hover {
+  background: lightgray;
+  border-radius: 50%;
+}
+
+.right-button {
+  border-radius: 50%;
+  border: 2px solid black;
+  background: black;
+  cursor: pointer;
+}
+
+.right-button:hover {
+  border-radius: 50%;
+  background: gray;
+  border: 2px solid gray;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+  .left-button img,
+  .right-button img {
+    width: 100%;
+  }
+}
+
+.background-1 {
+  background-color: #f3f3f3;
+}
+
+.hero-main {
+  background-color: #f3f3f3;
+  padding: 2rem 75px;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+.hero-greeting-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.hero-greeting-title {
+  font-family: 'Koulen';
+  line-height: 1;
+  letter-spacing: 3px;
+  font-size: 96px; /* Default font size for large screens */
+}
+
+/* Responsive font size for medium screens */
+@media (max-width: 1200px) {
+  .hero-greeting-title {
+    font-size: 72px;
+  }
+}
+
+/* Responsive font size for small screens */
+@media (max-width: 768px) {
+  .hero-greeting-title {
+    font-size: 48px;
+  }
+}
+
+/* Responsive font size for very small screens */
+@media (max-width: 480px) {
+  .hero-greeting-title {
+    font-size: 40px;
+  }
+}
+
+.hero-right-section {
+  flex: 1;
+  margin-top: 2em;
+}
+
+.hero-search-bar {
+  display: flex;
+  background-color: white;
+  border-radius: 30px;
+  box-shadow: 1px 6px 8px 1px rgb(185, 184, 184);
+  padding: 0 20px;
+  max-width: 608px;
+  width: 100%;
+  height: 60px;
+  margin-bottom: 1em;
+}
+
+.hero-search-section {
+  display: flex;
+  align-items: center;
+  flex: 2; /* Make search section larger */
+}
+
+.hero-location-section {
+  display: flex;
+  align-items: center;
+  flex: 1; /* Make location section smaller */
+}
+
+.hero-search-icon {
+  font-size: 28px;
+  margin-right: 1rem;
+}
+
+.hero-input {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  width: 100%;
+}
+
+.hero-divider {
+  height: 60px;
+  width: 2px;
+  background-color: #ddd;
+  margin: 0 10px;
+}
+
+.hero-input::placeholder {
+  color: #000;
+}
+
+.hero-input[type='text'] {
+  border: none;
+  border-bottom: 2px dotted #ccc;
+  border-radius: 0;
+}
+
+.hero-location-icon {
+  color: green; /* Set location icon color to green */
+  font-size: 28px; /* Adjust size if needed */
+  margin-right: 0.5rem;
+}
+
+.hero-dropdown-icon {
+  font-size: 20px; /* Adjust size for the dropdown icon */
+  color: #000; /* Color for the dropdown icon */
+}
+
+.hero-para {
+  font-size: 16px;
+  text-align: right;
+  margin-top: 4rem;
+}
+
+.hero-container {
+  position: relative;
+  margin-top: 3rem;
+  border-radius: 2rem;
+  padding: 3rem;
+  background-image: url('assets/bg-images/cover1.png');
+}
+
+.hero-top-notch {
+  height: 5.5em; /* Base size for larger screens */
+  width: 5.5em; /* Base size for larger screens */
+  background-color: #fb554c;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%; /* Center it on larger screens */
+  top: -3.1em;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem; /* Use rem for scalability */
+  transform: translateX(-50%); /* Center using transform */
+}
+
+/* Media query for smaller screens */
+@media (max-width: 640px) {
+  .hero-top-notch {
+    height: 4em; /* Adjust height for smaller screens */
+    width: 4em; /* Adjust width for smaller screens */
+    font-size: 1.5rem; /* Smaller font size for mobile */
+    top: -2.5em; /* Adjust position for smaller screens */
+  }
+}
+
+.hero-event-card {
+  width: 100%; /* Full width on small screens */
+  max-width: 320px; /* Limit maximum width on larger screens */
+  height: auto; /* Allow height to adjust based on content */
+  padding: 1rem; /* Adjust padding for smaller screens */
+  background-color: #f9f9f9;
+  border-radius: 1rem; /* Adjust border radius */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  position: relative;
+  font-family: 'Arial', sans-serif;
+}
+
+.hero-event-title {
+  font-size: 15px; /* Use rem for scalability */
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.hero-event-date {
+  font-size: 1em; /* Keep this responsive */
+  color: #ff5a5f;
+  font-weight: bold;
+  margin-top: 0.5rem; /* Adjust margin */
+}
+
+.hero-host-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping for smaller screens */
+}
+
+.hero-host-image {
+  width: 40px; /* Adjust for mobile */
+  height: 40px; /* Adjust for mobile */
+  border-radius: 0.5rem; /* Smaller border radius */
+}
+
+.hero-host-name {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.hero-host-title {
+  font-size: 0.8em; /* Adjust font size */
+  color: #7f7f7f;
+  margin: 0;
+}
+
+.hero-arrow {
+  font-size: 1.5em;
+  color: #ff5a5f;
+  margin-top: 1rem; /* Adjust margin for smaller screens */
+  cursor: pointer;
+}
+
+.hero-startup-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-startup-btn {
+  padding: 0.5em 1em; /* Adjust padding for mobile */
+  outline: none;
+  border: none;
+  border-radius: 5em;
+  font-weight: bold;
+}
+
+.hero-startup-icon {
+  font-size: 1.2em; /* Adjust icon size */
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Media query for larger screens */
+@media (min-width: 640px) {
+  .hero-event-card {
+    padding: 2rem; /* Increase padding for larger screens */
+  }
+
+  .hero-event-title {
+    font-size: 15px; /* Increase font size for larger screens */
+  }
+
+  .hero-host-image {
+    width: 50px; /* Original size for larger screens */
+    height: 50px; /* Original size for larger screens */
+  }
+
+  .hero-host-title {
+    font-size: 1em; /* Original size for larger screens */
+  }
+}
