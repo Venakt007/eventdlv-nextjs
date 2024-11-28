@@ -5,6 +5,7 @@ import { IoSearch } from 'react-icons/io5'
 import { FaLongArrowAltRight, FaBell } from 'react-icons/fa'
 import { MdGroups } from 'react-icons/md'
 // import MetroCityDropdown from '../../../Utils/MetroCityDropdown'
+import backgroundImage from 'assets/bg-images/cover1.png'
 import hostImage from 'assets/illustrations/pablo-stanley.svg'
 import Image from 'next/image'
 // import { useFetchEventBySearch } from '../../../Services/react-query/queries'
@@ -13,6 +14,8 @@ import Image from 'next/image'
 
 export const Hero = () => {
   const user = useSelector((state) => state.auth.user)
+
+  console.log(user)
 
   const [searchTitle, setSearchTitle] = useState('')
   // const {
@@ -24,6 +27,14 @@ export const Hero = () => {
   const handleSearchChange = (e) => {
     setSearchTitle(e.target.value)
   }
+
+  const backgroundImageStyle = {
+    backgroundImage: `url('${backgroundImage.src}')`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }
+
   return (
     <div className='common-container'>
       <div className='hero-top'>
@@ -123,7 +134,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className='hero-container'>
+      <div className='hero-container' style={backgroundImageStyle}>
         <div className='hero-top-notch'>NEW!!!</div>
         <div className='hero-event-card'>
           <h2 className='hero-event-title'>GLOBAL STARTUPS CLUB NETWORKING</h2>

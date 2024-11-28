@@ -1,5 +1,4 @@
 import EventCard from '@/components/shared/EventCard'
-import Link from 'next/link'
 import React from 'react'
 
 const EventList = ({ events }) => {
@@ -13,7 +12,7 @@ const EventList = ({ events }) => {
   return (
     <div className='space-y-4'>
       {eventList.map((event) => (
-        <EventCard event={event} />
+        <EventCard key={event._id} event={event} />
       ))}
     </div>
   )
