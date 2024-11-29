@@ -30,7 +30,7 @@ const EventCard = ({ event }) => {
     <div
       className={`group-component bg-white rounded-lg shadow-md overflow-hidden`}
     >
-      <Link href={`event/${event._id}`}>
+      <Link href={`/${event._id}`}>
         <Image className='w-full h-48 object-cover' src={profileIcon} />
         <div className='px-4 font-semibold font-sans'>
           <div className='event-title'>{truncateText(event.title, 3)}</div>
@@ -69,7 +69,7 @@ const EventCard = ({ event }) => {
             alt='Currency Icon'
             className='mr-1'
           />
-          <span>500</span>
+          <span>{event.ticketInfo[0].price}</span>
         </div>
         <div className='event-group-icons flex items-center space-x-2'>
           <div className='cursor-pointer transition-transform duration-300 hover:scale-110 rounded-full '>

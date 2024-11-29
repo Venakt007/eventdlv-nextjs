@@ -2,27 +2,9 @@
 
 import Navbar from '@/components/layout/navbar/navbar'
 import Footer from '@/components/layout/footer/footer'
-import { useDispatch, useSelector } from 'react-redux'
-import { useEffect } from 'react'
-import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
-import { clearAuthMessage } from '@/store/slices/authSlice'
-import withAuth from '@/components/hoc/withAuth'
+import checkAuth from '@/hooks/checkAuth'
 
 const MainLayout = ({ children }) => {
-  const dispatch = useDispatch()
-  const router = useRouter()
-
-  const { globalMessage, statusCode } = useSelector((state) => state.auth)
-
-  useEffect(() => {
-    if (globalMessage && statusCode === 202) {
-      toast.info(globalMessage)
-      dispatch(clearAuthMessage())
-      router.push('/auth/signin')
-    }
-  }, [globalMessage])
-
   return (
     <div>
       <Navbar className='sticky top-0 z-50 w-full' />
@@ -34,4 +16,4 @@ const MainLayout = ({ children }) => {
   )
 }
 
-export default withAuth(MainLayout)
+export default checkAuth(MainLayout)
