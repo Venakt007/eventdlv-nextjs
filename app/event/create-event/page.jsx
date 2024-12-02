@@ -37,7 +37,8 @@ export default function CreateEventPage() {
   const methods = useForm({
     resolver: zodResolver(eventSchema),
     defaultValues: eventData,
-    mode: 'onChange',
+    mode: 'onTouched',
+    reValidateMode: 'onBlur',
   })
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export default function CreateEventPage() {
     if (savedStep) {
       setCurrentStep(savedStep)
     }
-  }, [dispatch, methods])
+  }, [dispatch, methods, currentStep])
 
   const onSubmit = async (data) => {
     console.log('Form submitted:', data)
@@ -107,7 +108,11 @@ export default function CreateEventPage() {
   const handleSaveAndNext = async () => {
     setFormError(null)
     const fieldsToValidate = getFieldsToValidate(currentStep)
-    const result = await methods.trigger(fieldsToValidate)
+
+    // Only validate current step fields
+    const result = await methods.trigger(fieldsToValidate, {
+      shouldFocus: true,
+    })
 
     const currentData = methods.getValues()
     saveEventToLocalStorage(currentData)
@@ -118,14 +123,20 @@ export default function CreateEventPage() {
         const nextStep = currentStep + 1
         setCurrentStep(nextStep)
         saveCurrentStepToLocalStorage(nextStep)
+        // Clear errors for next step fields
+        const nextStepFields = getFieldsToValidate(nextStep)
+        methods.clearErrors(nextStepFields)
       }
     } else {
       setFormError('Please fix the errors before proceeding.')
       toast.error('There are validation errors. Please check the form.')
     }
   }
-
   const handleStepChange = (step) => {
+    // Clear errors for fields not in the current step
+    const fieldsToClear = getFieldsToValidate(step - 1)
+    methods.clearErrors(fieldsToClear)
+
     const currentData = methods.getValues()
     saveEventToLocalStorage(currentData)
     dispatch(setEventData(currentData))
@@ -168,17 +179,17 @@ export default function CreateEventPage() {
         </h1>
         <DiscardEventDialog onDiscard={handleDiscard} />
       </div>
-      <div className='common-container font-sans'>
-        <div className='border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-white h-[600] sm:h-[500px] md:h-[500px] lg:h-[500px]  '>
+      {currentStep > 0 && (
+        <>
+          <StepNavigation
+            currentStep={currentStep}
+            setCurrentStep={handleStepChange}
+          />
+        </>
+      )}{' '}
+      <div className='common-container font-sans form-container'>
+        <div className='border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-[#D0DFDE]  '>
           {' '}
-          {currentStep > 0 && (
-            <>
-              <StepNavigation
-                currentStep={currentStep}
-                setCurrentStep={handleStepChange}
-              />
-            </>
-          )}{' '}
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
               {renderStep()}

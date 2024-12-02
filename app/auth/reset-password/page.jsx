@@ -1,6 +1,6 @@
 'use client'
 
-import ResetPassword from '@/components/auth/ResetPassword'
+import ResetPassword from '@/components/forms/auth/ResetPassword'
 
 function ResetPasswordPage() {
   return (

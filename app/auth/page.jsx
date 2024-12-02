@@ -1,11 +1,11 @@
 'use client'
 
-import SignInForm from '@/components/auth/SignInForm'
+import SignInForm from '@/components/forms/auth/SignInForm'
 import googleLogo from 'assets/icons/google.svg'
 import facebookLogo from 'assets/icons/Facebook.svg'
 import appleLogo from 'assets/icons/apple.svg'
 import { useState } from 'react'
-import SignUpForm from '@/components/auth/SignUpForm'
+import SignUpForm from '@/components/forms/auth/SignUpForm'
 import Image from 'next/image'
 
 function SignIn() {

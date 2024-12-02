@@ -10,6 +10,7 @@ export default function Step3Location() {
     formState: { errors },
   } = useFormContext()
   const isOffline = watch('isOffline')
+  console.log(errors)
 
   return (
     <div className='space-y-4'>
@@ -53,10 +54,17 @@ export default function Step3Location() {
         </>
       ) : (
         <div>
-          <Label htmlFor='mapLocation'>Online Event URL</Label>
-          <Input id='mapLocation' {...register('mapLocation')} />
-          {errors.mapLocation && (
-            <p className='text-red-500'>{errors.mapLocation.message}</p>
+          <Label htmlFor='eventUrl'>Online Event URL*</Label>
+          <Input
+            id='eventUrl'
+            {...register('eventUrl')}
+            placeholder='https://your-event-url.com'
+            aria-invalid={errors.eventUrl ? 'true' : 'false'}
+          />
+          {errors.eventUrl && (
+            <p className='text-red-500 text-sm mt-1'>
+              {errors.eventUrl.message}
+            </p>
           )}
         </div>
       )}

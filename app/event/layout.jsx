@@ -32,7 +32,7 @@ const MainLayout = ({ children }) => {
   return (
     <div>
       <Navbar className='sticky top-0 z-50 w-full' />
-      <main className='min-h-screen inset-0 bg-[radial-gradient(#838485_0.1px,transparent_1px)] [background-size:8px_8px]'>
+      <main className='min-h-screen '>
         <div>{children}</div>
       </main>
       <Footer />

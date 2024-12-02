@@ -6,7 +6,7 @@ export default function StepNavigation({ currentStep, setCurrentStep }) {
   const steps = [1, 2, 3, 4, 5]
 
   return (
-    <div className='flex items-center justify-center mb-6 px-4 sm:px-8 md:px-12 lg:px-20'>
+    <div className='flex items-center justify-center my-4 px-4 sm:px-8 md:px-12 lg:px-20'>
       {steps.map((step, idx) => (
         <React.Fragment key={step}>
           <div className='flex items-center'>

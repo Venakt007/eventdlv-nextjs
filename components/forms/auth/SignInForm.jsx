@@ -10,7 +10,7 @@ import ButtonBlack from '@/components/ui/ButtonBlack'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { signInSchema } from '@/utils/formSchema'
-import Loader3 from '../ui/Loader3'
+import Loader3 from '@/components/ui/Loader3'
 
 const SignInForm = () => {
   const router = useRouter()

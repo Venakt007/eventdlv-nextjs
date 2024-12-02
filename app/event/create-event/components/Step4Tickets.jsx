@@ -131,14 +131,19 @@ export default function Step4Tickets() {
                 <Label htmlFor='maxTicketsPerBooking'>Ticket Type</Label>
 
                 <Controller
+                  className='bg-white'
                   name={`ticketInfo.${index}.ticketType`}
                   control={control}
                   render={({ field }) => (
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <SelectTrigger>
+                    <Select
+                      onValueChange={field.onChange}
+                      value={field.value}
+                      className='bg-white'
+                    >
+                      <SelectTrigger className='bg-white'>
                         <SelectValue placeholder='Select ticket type' />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className='font-sans'>
                         <SelectItem value='Gold'>Gold</SelectItem>
                         <SelectItem value='Silver'>Silver</SelectItem>
                         <SelectItem value='Platinum'>Platinum</SelectItem>

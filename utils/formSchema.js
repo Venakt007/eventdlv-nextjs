@@ -60,7 +60,8 @@ export const eventSchema = z.object({
   isPaid: z.boolean(),
   contactPhone: z
     .string()
-    .max(15, 'Phone number must be 15 characters or less')
+    .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits')
+    .or(z.literal(''))
     .optional(),
   contactEmail: z
     .string()
@@ -96,6 +97,16 @@ export const eventSchema = z.object({
     })
     .optional(),
   mapLocation: z.string().optional(),
+  eventUrl: z
+    .string()
+    .url('Please enter a valid URL')
+    .refine(
+      (url) => url.startsWith('https://') || url.startsWith('http://'),
+      'URL must start with http:// or https://'
+    )
+    .refine((url) => url.length <= 2048, 'URL is too long')
+    .optional(),
+
   city: z.string().max(255, 'City must be 255 characters or less'),
   itemsToCarry: z.array(z.string()).optional(),
   arrangementDetails: z.array(z.string()).optional(),

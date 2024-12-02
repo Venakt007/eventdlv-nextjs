@@ -29,6 +29,8 @@ export const theme = {
       'accordion-up': 'accordion-up 0.2s ease-out',
     },
     colors: {
+      dark: '#121212',
+      primary: '#1da1f2',
       sidebar: {
         DEFAULT: 'hsl(var(--sidebar-background))',
         foreground: 'hsl(var(--sidebar-foreground))',
@@ -78,6 +80,12 @@ export const theme = {
         3: 'hsl(var(--chart-3))',
         4: 'hsl(var(--chart-4))',
         5: 'hsl(var(--chart-5))',
+      },
+    },
+    components: {
+      '.input': {
+        '@apply bg-white border border-gray-300 text-gray-700 rounded-md px-4 py-2 focus:outline-none focus:ring focus:ring-blue-500':
+          {},
       },
     },
     borderRadius: {

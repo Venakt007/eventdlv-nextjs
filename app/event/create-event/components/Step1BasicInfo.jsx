@@ -17,7 +17,7 @@ export default function Step1BasicInfo({ categories }) {
   } = useFormContext()
 
   return (
-    <div className='space-y-4 '>
+    <div className='space-y-4  '>
       <div>
         <Label htmlFor='title'>Event Title</Label>
         <Controller
@@ -35,13 +35,21 @@ export default function Step1BasicInfo({ categories }) {
           name='category'
           control={control}
           render={({ field }) => (
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
-              <SelectTrigger>
+            <Select
+              onValueChange={field.onChange}
+              className='bg-white'
+              defaultValue={field.value}
+            >
+              <SelectTrigger className='bg-white'>
                 <SelectValue placeholder='Select a category' />
               </SelectTrigger>
               <SelectContent>
                 {categories.map((category) => (
-                  <SelectItem key={category} value={category}>
+                  <SelectItem
+                    key={category}
+                    value={category}
+                    className='font-sans'
+                  >
                     {category}
                   </SelectItem>
                 ))}

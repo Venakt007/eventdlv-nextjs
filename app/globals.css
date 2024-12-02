@@ -10,6 +10,22 @@ body {
   background-color: #f3f3f3;
 }
 
+/* global.css */
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+  @apply bg-white border border-gray-300 text-gray-700 rounded-md px-4 py-2 focus:outline-none focus:ring focus:ring-blue-500;
+}
+
+.form-container label {
+  @apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+.form-container select {
+  @apply bg-white focus:ring-blue-500;
+}
+
 /* General Layout */
 .profile-layout {
   padding: 1rem 2.5rem;
