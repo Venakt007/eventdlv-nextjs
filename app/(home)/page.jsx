@@ -53,6 +53,14 @@ function Home() {
       </Head>
       <Hero />
       <div className='flex flex-col items-left font-sans px-4 py-4'>
+        <Sidebar title='Upcoming Events'>
+          {upcomingloading ? (
+            <p>Loading events...</p>
+          ) : (
+            <EventList events={upcomingEvents} />
+          )}
+        </Sidebar>
+
         <Sidebar title='Music Events'>
           {categoryloading ? (
             <p>Loading events...</p>
@@ -61,19 +69,11 @@ function Home() {
           )}
         </Sidebar>
 
-        <Sidebar title='Cheap Events'>
+        <Sidebar title='Event under 500'>
           {priceloading ? (
             <p>Loading events...</p>
           ) : (
             <EventList events={priceEvents} />
-          )}
-        </Sidebar>
-
-        <Sidebar title='Upcoming Events'>
-          {upcomingloading ? (
-            <p>Loading events...</p>
-          ) : (
-            <EventList events={upcomingEvents} />
           )}
         </Sidebar>
       </div>

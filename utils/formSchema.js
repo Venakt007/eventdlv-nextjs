@@ -45,5 +45,74 @@ export const signUpSchema = z
     message: "Passwords don't match",
     path: ['confirmPassword'],
   })
+
+export const eventSchema = z.object({
+  title: z
+    .string()
+    .min(1, 'Title is required')
+    .max(255, 'Title must be 255 characters or less'),
+  category: z.string().min(1, 'Category is required'),
+  description: z.string().min(1, 'Description is required'),
+  bannerImage: z.string().optional(),
+  eventStartDate: z.string().min(1, 'Start date is required'),
+  eventEndDate: z.string().min(1, 'End date is required'),
+  isOffline: z.boolean(),
+  isPaid: z.boolean(),
+  contactPhone: z
+    .string()
+    .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits')
+    .or(z.literal(''))
+    .optional(),
+  contactEmail: z
+    .string()
+    .email('Invalid email address')
+    .max(255, 'Email must be 255 characters or less')
+    .optional(),
+  totalTickets: z.number().min(0, 'Total tickets must be 0 or more'),
+  minTicketsPerBooking: z
+    .number()
+    .min(1, 'Minimum tickets per booking must be at least 1'),
+  maxTicketsPerBooking: z
+    .number()
+    .min(1, 'Maximum tickets per booking must be at least 1'),
+  saleStartDatetime: z.string().min(1, 'Sale start date is required'),
+  saleEndDatetime: z.string().min(1, 'Sale end date is required'),
+  ticketInfo: z
+    .array(
+      z.object({
+        ticketType: z.enum(['Gold', 'Silver', 'Platinum']),
+        totalQuantity: z.number().min(0, 'Total quantity must be 0 or more'),
+        price: z.number().min(0, 'Price must be 0 or more'),
+      })
+    )
+    .optional(),
+  eventVenue: z
+    .object({
+      name: z
+        .string()
+        .max(255, 'Venue name must be 255 characters or less')
+        .optional(),
+      streetLine1: z.string().optional(),
+      streetLine2: z.string().optional(),
+    })
+    .optional(),
+  mapLocation: z.string().optional(),
+  eventUrl: z
+    .string()
+    .url('Please enter a valid URL')
+    .refine(
+      (url) => url.startsWith('https://') || url.startsWith('http://'),
+      'URL must start with http:// or https://'
+    )
+    .refine((url) => url.length <= 2048, 'URL is too long')
+    .optional(),
+
+  city: z.string().max(255, 'City must be 255 characters or less'),
+  itemsToCarry: z.array(z.string()).optional(),
+  arrangementDetails: z.array(z.string()).optional(),
+  utilities: z.array(z.string()).optional(),
+})
+
+export const createEventFormResolver = zodResolver(eventSchema)
 export const signInFormResolver = zodResolver(signInSchema)
 export const signUpFormResolver = zodResolver(signUpSchema)

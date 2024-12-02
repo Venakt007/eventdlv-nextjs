@@ -1,4 +1,4 @@
-import VerifyOTP from '@/components/auth/VerifyOTP'
+import VerifyOTP from '@/components/forms/auth/VerifyOTP'
 
 function VerifyOTPPage() {
   return (

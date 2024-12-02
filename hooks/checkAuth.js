@@ -5,7 +5,7 @@ import { clearAuthMessage, fetchUserData } from '@/store/slices/authSlice'
 import { toast } from 'sonner'
 import Loader2 from '@/components/ui/Loader2'
 
-const withAuth = (WrappedComponent) => {
+const checkAuth = (WrappedComponent) => {
   return (props) => {
     const router = useRouter()
     const dispatch = useDispatch()
@@ -40,4 +40,4 @@ const withAuth = (WrappedComponent) => {
   }
 }
 
-export default withAuth
+export default checkAuth

@@ -4,7 +4,7 @@ import { FaArrowLeft } from 'react-icons/fa'
 import googleLogo from 'assets/icons/google.svg'
 import facebookLogo from 'assets/icons/Facebook.svg'
 import appleLogo from 'assets/icons/apple.svg'
-import SendOtpForm from '@/components/auth/SendOtpForm'
+import SendOtpForm from '@/components/forms/auth/SendOtpForm'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 
