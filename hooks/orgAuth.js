@@ -1,9 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { useDispatch, useSelector } from 'react-redux'
-import { clearAuthMessage, fetchUserData } from '@/store/slices/authSlice'
+import {
+  clearAuthMessage,
+  fetchUserData,
+  routingDone,
+} from '@/store/slices/authSlice'
 import { toast } from 'sonner'
 import Loader2 from '@/components/ui/Loader2'
 
@@ -11,9 +15,9 @@ const orgAuth = (Component) => {
   return (props) => {
     const router = useRouter()
     const dispatch = useDispatch()
-    const { isAuthenticated, globalMessage, currentLoading, user } =
+    const { isAuthenticated, isRouting, globalMessage, currentLoading, user } =
       useSelector((state) => state.auth)
-    const [isRouting, setIsRouting] = useState(true)
+    const istoast = useRef(false)
 
     // Fetch user data on component mount
     useEffect(() => {
@@ -42,31 +46,36 @@ const orgAuth = (Component) => {
           case 'normal':
             toast.info('Apply For Organizer Profile')
             router.push('/organiser/apply')
-            setIsRouting(false)
+            dispatch(routingDone())
+            istoast.current = true
             break
           case 'organiser':
-            setIsRouting(false)
+            dispatch(routingDone())
+            istoast.current = true
             break
           case 'orgInreview':
             router.push('/organiser/apply')
-            setIsRouting(false)
+            dispatch(routingDone())
+            istoast.current = true
             break
           case 'orgRejected':
             toast.warning('Organizer Application is Rejected')
             router.push('/')
-            setIsRouting(false)
+            dispatch(routingDone())
+            istoast.current = true
             break
           default:
-            setIsRouting(false)
+            dispatch(routingDone())
+            istoast.current = true
         }
       }
 
-      if (!currentLoading && user) {
+      if (!currentLoading && user && !istoast.current) {
         handleOrganizerRouting()
       }
     }, [user, router, currentLoading])
 
-    if (currentLoading || isRouting || (!currentLoading && !isAuthenticated)) {
+    if (currentLoading || !isRouting || (!currentLoading && !isAuthenticated)) {
       return (
         <div className='loader-container'>
           <Loader2 />

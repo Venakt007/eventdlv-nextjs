@@ -18,7 +18,7 @@ const Footer = () => {
               className='w-28 h-auto'
             />
           </Link>
-          <div className='text-center md:text-left space-y-2 mt-12 md:mt-28'>
+          <div className='text-center  space-y-2 mt-12 md:mt-28'>
             <p>Follow us on</p>
             <div className='flex justify-start md:justify-start space-x-4'>
               <a href='#'>

@@ -7,9 +7,12 @@ import OrganiserSidebar from '@/components/layout/sidebar/OrgSidebar'
 import orgAuth from '@/hooks/orgAuth'
 
 const OrganizerLayout = ({ children }) => {
-  const { user } = useSelector((state) => state.auth)
+  const { user, isRouting } = useSelector((state) => state.auth)
 
-  if (user.userType === 'normal' || user.userType === 'orgInreview') {
+  if (
+    (user.userType === 'normal' && isRouting == true) ||
+    (user.userType === 'orgInreview' && isRouting == true)
+  ) {
     return (
       <div>
         <Navbar className='sticky top-0 z-50 w-full' />

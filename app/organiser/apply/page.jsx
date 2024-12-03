@@ -86,7 +86,6 @@ const OrganiserApply = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
     console.log('Form Data:', formData)
-    // Perform form submission logic here
   }
 
   return (

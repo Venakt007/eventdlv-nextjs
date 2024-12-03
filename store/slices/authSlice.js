@@ -7,6 +7,7 @@ const initialState = {
   user: null,
   statusCode: null,
   isAuthenticated: false,
+  isRouting: false,
   loading: false,
   error: null,
   globalMessage: null,
@@ -136,6 +137,9 @@ const authSlice = createSlice({
       state.globalMessage = null
       state.error = null
       state.statusCode = null
+    },
+    routingDone: (state) => {
+      state.isRouting = true
     },
     logout: (state) => {
       state.user = null
@@ -279,5 +283,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { clearAuthMessage, logout } = authSlice.actions
+export const { clearAuthMessage, logout, routingDone } = authSlice.actions
 export default authSlice.reducer
