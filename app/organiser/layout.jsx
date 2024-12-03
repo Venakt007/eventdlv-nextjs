@@ -1,34 +1,18 @@
 'use client'
-import React, { useEffect, useRef } from 'react'
-import { toast } from 'sonner'
+import React from 'react'
 import { useSelector } from 'react-redux'
-import withAuth from '@/hooks/withAuth'
-import { useRouter } from 'next/navigation'
 import Navbar from '@/components/layout/navbar/navbar'
 import Footer from '@/components/layout/footer/footer'
-import Loader2 from '@/components/ui/Loader2'
 import OrganiserSidebar from '@/components/layout/sidebar/OrgSidebar'
+import orgAuth from '@/hooks/orgAuth'
 
 const OrganizerLayout = ({ children }) => {
-  const router = useRouter()
-  const toastShown = useRef(false) // Track whether the toast has been shown
+  const { user, isRouting } = useSelector((state) => state.auth)
 
-  const { user } = useSelector((state) => state.auth)
-  console.log(user)
-
-  useEffect(() => {
-    if (user.userType === 'normal' && !toastShown.current) {
-      toast.info('Apply For Organizer Profile')
-      toastShown.current = true // Mark toast as shown
-      router.push('/organiser/apply')
-    } else if (user.userType === 'organiser') {
-      router.push('/organiser/dashboard')
-    } else if (user.userType === 'undefined') {
-      router.push('/organiser/apply')
-    }
-  }, [user])
-
-  if (user.userType === 'normal') {
+  if (
+    (user.userType === 'normal' && isRouting == true) ||
+    (user.userType === 'orgInreview' && isRouting == true)
+  ) {
     return (
       <div>
         <Navbar className='sticky top-0 z-50 w-full' />
@@ -47,13 +31,9 @@ const OrganizerLayout = ({ children }) => {
         </div>
       </div>
     )
-  } else {
-    return (
-      <div className='loader-container'>
-        <Loader2 />
-      </div>
-    )
   }
+
+  return null
 }
 
-export default withAuth(OrganizerLayout)
+export default orgAuth(OrganizerLayout)
