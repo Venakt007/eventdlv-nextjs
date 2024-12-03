@@ -120,7 +120,7 @@ body {
 }
 
 .common-container {
-  @apply flex flex-col flex-1  gap-5 pt-3 pb-5 px-6 md:px-8 lg:px-14 custom-scrollbar;
+  @apply flex flex-col flex-1 gap-5 pt-3 pb-5 px-6 md:px-8 lg:px-14 custom-scrollbar;
 }
 
 /* All Users */
@@ -141,11 +141,29 @@ body {
 
 .group-container {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 20px;
-  padding-bottom: 20px;
   overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 40px;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #5c5c7b #dcdcde;
+}
+
+.group-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.group-container::-webkit-scrollbar-track {
+  background: #dcdcde;
+}
+
+.group-container::-webkit-scrollbar-thumb {
+  background: #5c5c7b;
+  border-radius: 10px;
+}
+
+.group-container::-webkit-scrollbar-thumb:hover {
+  background: #7878a3;
 }
 
 .group-component {
@@ -357,40 +375,78 @@ body {
 }
 
 .button-div {
-  display: inline;
-  padding-left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Space between buttons */
+  margin-left: 15px;
+  /* Add some margin from the "View All" button */
+}
+
+.left-button,
+.right-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid #4e4f51;
+  /* Subtle border color */
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .left-button {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  padding-right: 10px;
+  border-color: #4e4f51;
 }
 
 .left-button:hover {
-  background: lightgray;
-  border-radius: 50%;
+  background-color: #f3f3f3;
+  border-color: #000;
 }
 
 .right-button {
-  border-radius: 50%;
-  border: 2px solid black;
-  background: black;
-  cursor: pointer;
+  background-color: #4e4f51;
 }
 
 .right-button:hover {
-  border-radius: 50%;
-  background: gray;
-  border: 2px solid gray;
+  background-color: #4e4f51;
 }
 
-/* Media query for smaller screens */
-@media (max-width: 600px) {
+.left-button img,
+.right-button img {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.left-button:hover img {
+  transform: translateX(-3px);
+}
+
+.right-button:hover img {
+  transform: translateX(3px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .button-div {
+    gap: 5px;
+    margin-left: 10px;
+  }
+
+  .left-button,
+  .right-button {
+    width: 35px;
+    height: 35px;
+  }
+
   .left-button img,
   .right-button img {
-    width: 100%;
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -420,7 +476,8 @@ body {
   font-family: 'Koulen';
   line-height: 1;
   letter-spacing: 3px;
-  font-size: 96px; /* Default font size for large screens */
+  font-size: 96px;
+  /* Default font size for large screens */
 }
 
 /* Responsive font size for medium screens */
@@ -464,13 +521,15 @@ body {
 .hero-search-section {
   display: flex;
   align-items: center;
-  flex: 2; /* Make search section larger */
+  flex: 2;
+  /* Make search section larger */
 }
 
 .hero-location-section {
   display: flex;
   align-items: center;
-  flex: 1; /* Make location section smaller */
+  flex: 1;
+  /* Make location section smaller */
 }
 
 .hero-search-icon {
@@ -503,14 +562,18 @@ body {
 }
 
 .hero-location-icon {
-  color: green; /* Set location icon color to green */
-  font-size: 28px; /* Adjust size if needed */
+  color: green;
+  /* Set location icon color to green */
+  font-size: 28px;
+  /* Adjust size if needed */
   margin-right: 0.5rem;
 }
 
 .hero-dropdown-icon {
-  font-size: 20px; /* Adjust size for the dropdown icon */
-  color: #000; /* Color for the dropdown icon */
+  font-size: 20px;
+  /* Adjust size for the dropdown icon */
+  color: #000;
+  /* Color for the dropdown icon */
 }
 
 .hero-para {
@@ -527,38 +590,52 @@ body {
 }
 
 .hero-top-notch {
-  height: 5.5em; /* Base size for larger screens */
-  width: 5.5em; /* Base size for larger screens */
+  height: 5.5em;
+  /* Base size for larger screens */
+  width: 5.5em;
+  /* Base size for larger screens */
   background-color: #fb554c;
   border-radius: 50%;
   position: absolute;
-  left: 50%; /* Center it on larger screens */
+  left: 50%;
+  /* Center it on larger screens */
   top: -3.1em;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem; /* Use rem for scalability */
-  transform: translateX(-50%); /* Center using transform */
+  font-size: 2rem;
+  /* Use rem for scalability */
+  transform: translateX(-50%);
+  /* Center using transform */
 }
 
 /* Media query for smaller screens */
 @media (max-width: 640px) {
   .hero-top-notch {
-    height: 4em; /* Adjust height for smaller screens */
-    width: 4em; /* Adjust width for smaller screens */
-    font-size: 1.5rem; /* Smaller font size for mobile */
-    top: -2.5em; /* Adjust position for smaller screens */
+    height: 4em;
+    /* Adjust height for smaller screens */
+    width: 4em;
+    /* Adjust width for smaller screens */
+    font-size: 1.5rem;
+    /* Smaller font size for mobile */
+    top: -2.5em;
+    /* Adjust position for smaller screens */
   }
 }
 
 .hero-event-card {
-  width: 100%; /* Full width on small screens */
-  max-width: 320px; /* Limit maximum width on larger screens */
-  height: auto; /* Allow height to adjust based on content */
-  padding: 1rem; /* Adjust padding for smaller screens */
+  width: 100%;
+  /* Full width on small screens */
+  max-width: 320px;
+  /* Limit maximum width on larger screens */
+  height: auto;
+  /* Allow height to adjust based on content */
+  padding: 1rem;
+  /* Adjust padding for smaller screens */
   background-color: #f9f9f9;
-  border-radius: 1rem; /* Adjust border radius */
+  border-radius: 1rem;
+  /* Adjust border radius */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: left;
   position: relative;
@@ -566,30 +643,37 @@ body {
 }
 
 .hero-event-title {
-  font-size: 15px; /* Use rem for scalability */
+  font-size: 15px;
+  /* Use rem for scalability */
   font-weight: bold;
   margin: 0;
   color: #000;
 }
 
 .hero-event-date {
-  font-size: 1em; /* Keep this responsive */
+  font-size: 1em;
+  /* Keep this responsive */
   color: #ff5a5f;
   font-weight: bold;
-  margin-top: 0.5rem; /* Adjust margin */
+  margin-top: 0.5rem;
+  /* Adjust margin */
 }
 
 .hero-host-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap; /* Allow wrapping for smaller screens */
+  flex-wrap: wrap;
+  /* Allow wrapping for smaller screens */
 }
 
 .hero-host-image {
-  width: 40px; /* Adjust for mobile */
-  height: 40px; /* Adjust for mobile */
-  border-radius: 0.5rem; /* Smaller border radius */
+  width: 40px;
+  /* Adjust for mobile */
+  height: 40px;
+  /* Adjust for mobile */
+  border-radius: 0.5rem;
+  /* Smaller border radius */
 }
 
 .hero-host-name {
@@ -600,7 +684,8 @@ body {
 }
 
 .hero-host-title {
-  font-size: 0.8em; /* Adjust font size */
+  font-size: 0.8em;
+  /* Adjust font size */
   color: #7f7f7f;
   margin: 0;
 }
@@ -608,7 +693,8 @@ body {
 .hero-arrow {
   font-size: 1.5em;
   color: #ff5a5f;
-  margin-top: 1rem; /* Adjust margin for smaller screens */
+  margin-top: 1rem;
+  /* Adjust margin for smaller screens */
   cursor: pointer;
 }
 
@@ -621,7 +707,8 @@ body {
 }
 
 .hero-startup-btn {
-  padding: 0.5em 1em; /* Adjust padding for mobile */
+  padding: 0.5em 1em;
+  /* Adjust padding for mobile */
   outline: none;
   border: none;
   border-radius: 5em;
@@ -629,7 +716,8 @@ body {
 }
 
 .hero-startup-icon {
-  font-size: 1.2em; /* Adjust icon size */
+  font-size: 1.2em;
+  /* Adjust icon size */
   margin-right: 0.5rem;
   vertical-align: middle;
 }
@@ -637,22 +725,28 @@ body {
 /* Media query for larger screens */
 @media (min-width: 640px) {
   .hero-event-card {
-    padding: 2rem; /* Increase padding for larger screens */
+    padding: 2rem;
+    /* Increase padding for larger screens */
   }
 
   .hero-event-title {
-    font-size: 15px; /* Increase font size for larger screens */
+    font-size: 15px;
+    /* Increase font size for larger screens */
   }
 
   .hero-host-image {
-    width: 50px; /* Original size for larger screens */
-    height: 50px; /* Original size for larger screens */
+    width: 50px;
+    /* Original size for larger screens */
+    height: 50px;
+    /* Original size for larger screens */
   }
 
   .hero-host-title {
-    font-size: 1em; /* Original size for larger screens */
+    font-size: 1em;
+    /* Original size for larger screens */
   }
 }
+
 @layer base {
   :root {
     --sidebar-background: 0 0% 98%;
@@ -689,6 +783,7 @@ body {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
+
   .dark {
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -724,10 +819,12 @@ body {
     --chart-5: 340 75% 55%;
   }
 }
+
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
