@@ -1,22 +1,11 @@
 'use client'
-import React, { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { useSelector } from 'react-redux'
+import React from 'react'
 
 const Organiser = () => {
-  const router = useRouter()
-  const { user } = useSelector((state) => state.auth)
-
-  useEffect(() => {
-    if (user.userType !== 'organiser') {
-      router.push('/organiser/apply')
-    }
-  }, [user, router])
-
   return (
-    <>
-      <h2>Welcome Organiser</h2>
-    </>
+    <div className='container mx-auto p-6'>
+      <h2 className='text-2xl font-bold'>Welcome Organiser</h2>
+    </div>
   )
 }
 

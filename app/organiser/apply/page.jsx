@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   FaTwitter,
   FaInstagram,
@@ -9,8 +10,32 @@ import {
   FaYoutube,
   FaGlobe,
 } from 'react-icons/fa'
+import { useSelector } from 'react-redux'
+import Loader2 from '@/components/ui/Loader2'
 
-const OrganizerForm = () => {
+const OrganiserApply = () => {
+  const router = useRouter()
+  const { user } = useSelector((state) => state.auth)
+
+  useEffect(() => {
+    const handleRouting = () => {
+      if (user.userType === 'organiser') {
+        toast.info('You are Already a Organiser')
+        router.push('/organiser/dashboard')
+      }
+    }
+
+    handleRouting()
+  }, [user, router])
+
+  if (user.userType === 'Organiser') {
+    return (
+      <div className='loader-container'>
+        <Loader2 />
+      </div>
+    )
+  }
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -218,4 +243,4 @@ const OrganizerForm = () => {
   )
 }
 
-export default OrganizerForm
+export default OrganiserApply
