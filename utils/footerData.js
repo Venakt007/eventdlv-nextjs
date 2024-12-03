@@ -34,6 +34,6 @@ export const footerData = [
   },
   {
     title: 'Connect with Us',
-    items: ['Contact Support'],
+    items: ['Contact Support', 'Help Line', 'Chat with us'],
   },
 ]

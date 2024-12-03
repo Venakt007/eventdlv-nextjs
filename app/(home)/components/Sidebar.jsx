@@ -1,6 +1,8 @@
+'use client'
+
 import ButtonBlack from '@/components/ui/ButtonBlack'
 import Link from 'next/link'
-import React from 'react'
+import React, { useRef } from 'react'
 
 import Vector from 'assets/icons/Vector.svg'
 import leftbutton from 'assets/icons/chevron-left.svg'
@@ -8,16 +10,15 @@ import rightbutton from 'assets/icons/chevron-right.svg'
 import Image from 'next/image'
 
 const Sidebar = ({ title, children }) => {
+  const containerRef = useRef(null)
+
   const scrollContainer = (direction) => {
-    const container = document.getElementById('events-container2')
-    if (container) {
-      const scrollAmount = 50
-      container.scrollBy({
+    if (containerRef.current) {
+      const scrollAmount = 300 // Adjust scroll distance as needed
+      containerRef.current.scrollBy({
         left: direction === 'left' ? -scrollAmount : scrollAmount,
         behavior: 'smooth',
       })
-    } else {
-      console.error('Scroll container not found')
     }
   }
 
@@ -25,8 +26,12 @@ const Sidebar = ({ title, children }) => {
     <div className='common-container'>
       <h1 className='text-black text-4xl font-light'>{title}</h1>
       <div className='events-wrapper mb-10'>
-        <div id='events-container' className='group-container'>
-          <div>{children}</div>
+        <div
+          ref={containerRef}
+          id='events-container2' // Match the ID in your scrollContainer function
+          className='group-container'
+        >
+          {children}
         </div>
         <div className='button-container'>
           <Link href='/category/allevent'>
@@ -35,7 +40,7 @@ const Sidebar = ({ title, children }) => {
             </ButtonBlack>
           </Link>
 
-          <div className='button-div'>
+          <div className='button-div mt-2'>
             <button
               className='left-button'
               onClick={() => scrollContainer('left')}
@@ -46,7 +51,7 @@ const Sidebar = ({ title, children }) => {
               className='right-button'
               onClick={() => scrollContainer('right')}
             >
-              <Image src={rightbutton} alt='Scroll Left' />
+              <Image src={rightbutton} alt='Scroll Right' />
             </button>
           </div>
         </div>

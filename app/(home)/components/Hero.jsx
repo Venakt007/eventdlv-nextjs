@@ -15,8 +15,6 @@ import Image from 'next/image'
 export const Hero = () => {
   const user = useSelector((state) => state.auth.user)
 
-  console.log(user)
-
   const [searchTitle, setSearchTitle] = useState('')
   // const {
   //   data: eventData,

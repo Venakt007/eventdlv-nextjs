@@ -31,8 +31,6 @@ function Home() {
     error: upcomingerror,
   } = useGetAllPublisedEvent(defaultFilters)
 
-  console.log(upcomingEvents)
-
   return (
     <>
       <Head>
@@ -52,31 +50,29 @@ function Home() {
         <meta property='og:type' content='website' />
       </Head>
       <Hero />
-      <div className='flex flex-col items-left font-sans px-4 py-4'>
-        <Sidebar title='Upcoming Events'>
-          {upcomingloading ? (
-            <p>Loading events...</p>
-          ) : (
-            <EventList events={upcomingEvents} />
-          )}
-        </Sidebar>
+      <Sidebar title='Upcoming Events'>
+        {upcomingloading ? (
+          <p>Loading events...</p>
+        ) : (
+          <EventList events={upcomingEvents} />
+        )}
+      </Sidebar>
 
-        <Sidebar title='Music Events'>
-          {categoryloading ? (
-            <p>Loading events...</p>
-          ) : (
-            <EventList events={categoryEvents} />
-          )}
-        </Sidebar>
+      <Sidebar title='Music Events'>
+        {categoryloading ? (
+          <p>Loading events...</p>
+        ) : (
+          <EventList events={categoryEvents} />
+        )}
+      </Sidebar>
 
-        <Sidebar title='Event under 500'>
-          {priceloading ? (
-            <p>Loading events...</p>
-          ) : (
-            <EventList events={priceEvents} />
-          )}
-        </Sidebar>
-      </div>
+      <Sidebar title='Event under 500'>
+        {priceloading ? (
+          <p>Loading events...</p>
+        ) : (
+          <EventList events={priceEvents} />
+        )}
+      </Sidebar>
     </>
   )
 }

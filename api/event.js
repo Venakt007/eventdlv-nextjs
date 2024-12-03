@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/event'
 
-//-----------------------------Public Apis-------------------------------------
+//-----------------------Public Apis------------------------------
 
 // All Events (Published/not Disabled)
 export const getAllPublishedEvents = async (filters) => {
@@ -51,4 +51,6 @@ export const getEventByOrgId = async (organiserId) => {
   }
 }
 
-// --------------------------Secured API's---------------------------------
+// ---------------------Secured API's--------------------------
+
+// Create Event

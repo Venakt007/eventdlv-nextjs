@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 import { changePassword } from '@/api/auth'
 import { toast } from 'sonner'
-import ButtonBlack from '../ui/ButtonBlack'
+import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const ChangePasswordForm = () => {
   const [oldPassword, setOldPassword] = useState('')

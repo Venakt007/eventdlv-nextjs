@@ -31,7 +31,11 @@ const EventCard = ({ event }) => {
       className={`group-component bg-white rounded-lg shadow-md overflow-hidden`}
     >
       <Link href={`/${event._id}`}>
-        <Image className='w-full h-48 object-cover' src={profileIcon} />
+        <Image
+          className='w-full h-48 object-cover'
+          alt='EventDTL Icon'
+          src={profileIcon}
+        />
         <div className='px-4 font-semibold font-sans'>
           <div className='event-title'>{truncateText(event.title, 3)}</div>
           <div className='event-description'>
