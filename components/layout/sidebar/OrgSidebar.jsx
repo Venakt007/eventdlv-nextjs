@@ -17,8 +17,10 @@ import Link from 'next/link'
 const OrganiserSidebar = () => {
   const { user } = useSelector((state) => state.auth)
 
-  const imageUrl = user?.organiser.companyLogo || profilePicture
-  const organizerName = user?.organiser.companyName || 'Organizer Name'
+  console.log(user)
+
+  const imageUrl = user?.organiser.organiserLogo || profilePicture
+  const organizerName = user?.organiser.fullName || 'Organizer Name'
 
   const getLinkClass = (path) => {
     return location.pathname === path

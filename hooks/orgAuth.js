@@ -50,11 +50,12 @@ const orgAuth = (Component) => {
             istoast.current = true
             break
           case 'organiser':
+            router.push('/organiser/dashboard')
             dispatch(routingDone())
             istoast.current = true
             break
           case 'orgInreview':
-            router.push('/organiser/apply')
+            router.push('/organiser')
             dispatch(routingDone())
             istoast.current = true
             break

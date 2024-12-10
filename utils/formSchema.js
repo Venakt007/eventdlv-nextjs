@@ -113,6 +113,80 @@ export const eventSchema = z.object({
   utilities: z.array(z.string()).optional(),
 })
 
+export const organiserApplySchema = z.object({
+  fullName: z
+    .string()
+    .min(2, 'Organizer name must be at least 2 characters')
+    .max(100, 'Organizer name must be less than 100 characters'),
+  email: z.string().email('Invalid email address'),
+  phone: z
+    .string()
+    .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits')
+    .optional(),
+  address: z
+    .string()
+    .min(20, 'Address must be at least 20 characters')
+    .refine((value) => !value || value.length <= 255, {
+      message: 'Address must be less than 255 characters',
+    }),
+  bio: z
+    .string()
+    .min(10, 'Bio must be at least 10 characters')
+    .max(500, 'Bio must be less than 500 characters')
+    .optional(),
+  organiserLogo: z.instanceof(File).optional(),
+  socialLinks: z.object({
+    twitter: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('twitter.com')),
+        'Must be a valid Twitter URL'
+      ),
+    instagram: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('instagram.com')),
+        'Must be a valid Instagram URL'
+      ),
+    facebook: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('facebook.com')),
+        'Must be a valid Facebook URL'
+      ),
+    linkedin: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('linkedin.com')),
+        'Must be a valid LinkedIn URL'
+      ),
+    youtube: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('youtube.com')),
+        'Must be a valid YouTube URL'
+      ),
+    website: z
+      .string()
+      .optional()
+      .refine(
+        (url) => !url || url.startsWith('http'),
+        'Must be a valid Website URL'
+      ),
+  }),
+})
+
 export const createEventFormResolver = zodResolver(eventSchema)
 export const signInFormResolver = zodResolver(signInSchema)
 export const signUpFormResolver = zodResolver(signUpSchema)
+export const organiserApplyFormResolver = zodResolver(organiserApplySchema)

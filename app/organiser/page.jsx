@@ -6,17 +6,16 @@ import { useSelector } from 'react-redux'
 const Organiser = () => {
   const { user } = useSelector((state) => state.auth)
 
-  if (user.userType !== 'Organiser') {
+  if (!user) {
     return (
       <div className='loader-container'>
         <Loader2 />
       </div>
     )
   }
-
   return (
     <div className='container mx-auto p-6'>
-      <h2 className='text-2xl font-bold'>Welcome Organiser</h2>
+      <h2 className='text-2xl'>Your Application in Review </h2>
     </div>
   )
 }

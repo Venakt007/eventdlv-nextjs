@@ -37,8 +37,6 @@ const Navbar = () => {
   const toggleProfileMenu = (e) => {
     e.stopPropagation()
     if (isProfileMenuOpen == true) {
-      console.log(isProfileMenuOpen)
-
       setIsProfileMenuOpen(false)
     } else if (isProfileMenuOpen == false) {
       setIsProfileMenuOpen(true)

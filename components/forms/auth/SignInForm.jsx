@@ -29,6 +29,12 @@ const SignInForm = () => {
 
   useEffect(() => {
     if (message) {
+      console.log(statusCode)
+
+      if (statusCode === 400) {
+        toast.error(message)
+        dispatch(clearAuthMessage())
+      }
       if (statusCode === 200) {
         toast.success(message)
         dispatch(clearAuthMessage())
