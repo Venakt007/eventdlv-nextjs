@@ -13,8 +13,14 @@ import backgroundImage from 'assets/bg-images/cover1.png'
 const MainLayout = ({ children }) => {
   const dispatch = useDispatch()
   const router = useRouter()
+  const { user } = useSelector((state) => state.auth)
 
   const { globalMessage, statusCode } = useSelector((state) => state.auth)
+
+  if (user.userType === 'orgInreview') {
+    toast.info('Your Application is under review')
+    router.push('/organiser/dashboard/settings/application')
+  }
 
   useEffect(() => {
     if (globalMessage && statusCode === 202) {

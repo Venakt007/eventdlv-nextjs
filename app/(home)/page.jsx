@@ -11,6 +11,7 @@ import Sidebar from './components/Sidebar'
 import EventList from './components/EventList'
 import Head from 'next/head'
 import { Hero } from './components/Hero'
+import { Category } from './components/Category'
 
 function Home() {
   const {
@@ -50,6 +51,7 @@ function Home() {
         <meta property='og:type' content='website' />
       </Head>
       <Hero />
+      <Category />
       <Sidebar title='Upcoming Events'>
         {upcomingloading ? (
           <p>Loading events...</p>

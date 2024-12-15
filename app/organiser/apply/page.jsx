@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useForm } from 'react-hook-form'
+import { useSelector } from 'react-redux'
+import { toast } from 'sonner'
 import {
   FaTwitter,
   FaInstagram,
@@ -10,82 +13,110 @@ import {
   FaYoutube,
   FaGlobe,
 } from 'react-icons/fa'
-import { useSelector } from 'react-redux'
 import Loader2 from '@/components/ui/Loader2'
+import { organiserApplyFormResolver } from '@/utils/formSchema'
+import { useApplyOrganiser } from '@/api/react-query/queries'
+import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const OrganiserApply = () => {
   const router = useRouter()
   const { user } = useSelector((state) => state.auth)
+  const [preview, setPreview] = useState(null)
+
+  // Use the mutation hook
+  const applyOrganiserMutation = useApplyOrganiser()
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid },
+    setValue,
+    trigger,
+    reset,
+    clearErrors,
+  } = useForm({
+    resolver: organiserApplyFormResolver,
+    mode: 'onChange',
+    defaultValues: {
+      fullName: user?.fullName || '',
+      email: user?.email || '',
+      phone: '',
+      address: '',
+      bio: '',
+      organiserLogo: null,
+      socialLinks: {
+        twitter: '',
+        instagram: '',
+        facebook: '',
+        linkedin: '',
+        youtube: '',
+        website: '',
+      },
+    },
+  })
 
   useEffect(() => {
     const handleRouting = () => {
       if (user.userType === 'organiser') {
-        toast.info('You are Already a Organiser')
+        toast.info('You are Already an Organiser')
         router.push('/organiser/dashboard')
+      }
+      if (user.userType === 'orgInreview') {
+        toast.info('Your Application is under review')
+        router.push('/organiser/dashboard/settings/application')
       }
     }
 
     handleRouting()
   }, [user, router])
 
+  useEffect(() => {
+    if (applyOrganiserMutation.isSuccess) {
+      router.push('/organiser/dashboard/settings/application')
+      reset()
+    }
+  }, [applyOrganiserMutation.isSuccess, router, reset])
+
   if (user.userType === 'Organiser') {
     return (
-      <div className='loader-container'>
+      <div className='flex items-center justify-center min-h-screen'>
         <Loader2 />
       </div>
     )
   }
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    address: '',
-    bio: '',
-    profilePhoto: null,
-    socialLinks: {
-      twitter: '',
-      instagram: '',
-      facebook: '',
-      linkedin: '',
-      youtube: '',
-      website: '',
-    },
-  })
-
-  const [preview, setPreview] = useState(null)
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
-  const handleSocialLinkChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      socialLinks: {
-        ...prev.socialLinks,
-        [name]: value,
-      },
-    }))
-  }
-
   const handleImageChange = (e) => {
     const file = e.target.files[0]
-    setFormData((prev) => ({
-      ...prev,
-      profilePhoto: file,
-    }))
-    setPreview(URL.createObjectURL(file))
+    if (file) {
+      setValue('organiserLogo', file)
+      setPreview(URL.createObjectURL(file))
+      trigger('organiserLogo')
+    }
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    console.log('Form Data:', formData)
+  const onSubmit = async (data) => {
+    try {
+      const socialLinks = [
+        'twitter',
+        'instagram',
+        'facebook',
+        'linkedin',
+        'youtube',
+        'website',
+      ]
+      socialLinks.forEach((link) => {
+        if (!data.socialLinks[link]) {
+          clearErrors(`socialLinks.${link}`)
+        }
+      })
+
+      // Submit the form
+      const response = await applyOrganiserMutation.mutateAsync(data)
+
+      toast.success(response.message)
+    } catch (error) {
+      toast.error(error.message || 'Failed to submit organiser application')
+    }
   }
 
   return (
@@ -99,91 +130,107 @@ const OrganiserApply = () => {
       <p className='text-gray-600 mb-4'>
         You are not an organizer yet. Create an account to Publish Event.
       </p>
-      <div className='bg-white shadow-lg rounded-lg p-8 space-y-6'>
+      <div className='bg-white shadow-lg rounded-lg p-8 '>
         <form
           className='space-y-6 md:grid md:grid-cols-2 gap-8'
-          onSubmit={handleSubmit}
+          onSubmit={handleSubmit(onSubmit)}
         >
           {/* Left Section */}
           <div className='space-y-4'>
             <div>
-              <label className='block text-sm font-medium mb-1'>
-                Organizer Name:
-              </label>
               <input
                 type='text'
-                name='name'
-                value={formData.name}
-                onChange={handleInputChange}
-                className='w-full border border-gray-300 rounded p-3 focus:ring focus:ring-blue-200'
-                placeholder='Your name'
+                placeholder='Organizer Name'
+                {...register('fullName')}
+                onBlur={() => trigger('fullName')}
+                className='w-full p-3 border rounded-lg focus:outline-none'
               />
+              {errors.name && (
+                <p className='text-red-500 text-sm mt-1'>
+                  {errors.fullName.message}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className='block text-sm font-medium mb-1'>Email:</label>
               <input
                 type='email'
-                name='email'
-                value={formData.email}
-                onChange={handleInputChange}
-                className='w-full border border-gray-300 rounded p-3 focus:ring focus:ring-blue-200'
-                placeholder='Your email'
+                placeholder='Email'
+                {...register('email')}
+                onBlur={() => trigger('email')}
+                className='w-full p-3 border rounded-lg focus:outline-none'
               />
+              {errors.email && (
+                <p className='text-red-500 text-sm mt-1'>
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className='block text-sm font-medium mb-1'>Phone:</label>
               <input
                 type='tel'
-                name='phone'
-                value={formData.phone}
-                onChange={handleInputChange}
-                className='w-full border border-gray-300 rounded p-3 focus:ring focus:ring-blue-200'
-                placeholder='Your phone number'
+                placeholder='Phone Number'
+                {...register('phone')}
+                onBlur={() => trigger('phone')}
+                className='w-full p-3 border rounded-lg focus:outline-none'
               />
+              {errors.phone && (
+                <p className='text-red-500 text-sm mt-1'>
+                  {errors.phone.message}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className='block text-sm font-medium mb-1'>Address:</label>
               <input
                 type='text'
-                name='address'
-                value={formData.address}
-                onChange={handleInputChange}
-                className='w-full border border-gray-300 rounded p-3 focus:ring focus:ring-blue-200'
-                placeholder='Your address'
+                placeholder='Address'
+                {...register('address')}
+                onBlur={() => trigger('address')}
+                className='w-full p-3 border rounded-lg focus:outline-none'
               />
+              {errors.address && (
+                <p className='text-red-500 text-sm mt-1'>
+                  {errors.address.message}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className='block text-sm font-medium mb-1'>Bio:</label>
               <textarea
-                name='bio'
-                value={formData.bio}
-                onChange={handleInputChange}
-                className='w-full border border-gray-300 rounded p-3 focus:ring focus:ring-blue-200'
+                placeholder='Bio'
+                {...register('bio')}
+                onBlur={() => trigger('bio')}
+                className='w-full p-3 border rounded-lg focus:outline-none'
                 rows='4'
-                placeholder='Tell us about yourself'
               ></textarea>
+              {errors.bio && (
+                <p className='text-red-500 text-sm mt-1'>
+                  {errors.bio.message}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className='block text-sm font-medium mb-1'>
-                Profile Photo:
-              </label>
               <input
                 type='file'
-                className='w-full border border-gray-300 rounded p-2 focus:ring focus:ring-blue-200'
+                placeholder='Organiser Logo'
                 onChange={handleImageChange}
                 accept='image/*'
+                className='w-full p-3 border rounded-lg focus:outline-none'
               />
+              {errors.organiserLogo && (
+                <p className='text-red-500 text-sm mt-1'>
+                  {errors.organiserLogo.message}
+                </p>
+              )}
               {preview && (
                 <div className='mt-4'>
-                  <p className='text-sm font-medium'>Image Preview:</p>
+                  <p className='text-sm font-medium'>Logo Preview:</p>
                   <img
                     src={preview}
-                    alt='Profile Preview'
+                    alt='Logo Preview'
                     className='mt-2 h-32 w-32 rounded-lg object-cover'
                   />
                 </div>
@@ -192,49 +239,60 @@ const OrganiserApply = () => {
           </div>
 
           {/* Right Section - Social Media Links */}
-          <div className='space-y-5'>
-            <label className='block text-sm font-medium mb-1'>
-              Social Media Links:
-            </label>
+          <div className='space-y-4'>
+            <h2
+              className='text-2xl font-thin text-gray-700 mb-4'
+              style={{ fontFamily: 'Koulen' }}
+            >
+              Social Media (Optional)
+            </h2>
             {[
-              'twitter',
-              'instagram',
-              'facebook',
-              'linkedin',
-              'youtube',
-              'website',
-            ].map((platform) => (
-              <div key={platform} className='flex items-center'>
-                {React.createElement(
-                  {
-                    twitter: FaTwitter,
-                    instagram: FaInstagram,
-                    facebook: FaFacebook,
-                    linkedin: FaLinkedin,
-                    youtube: FaYoutube,
-                    website: FaGlobe,
-                  }[platform],
-                  { className: 'mr-2 text-blue-500' }
+              { key: 'twitter', Icon: FaTwitter },
+              { key: 'instagram', Icon: FaInstagram },
+              { key: 'facebook', Icon: FaFacebook },
+              { key: 'linkedin', Icon: FaLinkedin },
+              { key: 'youtube', Icon: FaYoutube },
+              { key: 'website', Icon: FaGlobe },
+            ].map(({ key, Icon }) => (
+              <div key={key} className='flex flex-col'>
+                <div className='flex items-center'>
+                  <Icon className='mr-2 text-blue-500' />
+                  <input
+                    type='text'
+                    placeholder={`${
+                      key.charAt(0).toUpperCase() + key.slice(1)
+                    } URL`}
+                    {...register(`socialLinks.${key}`)}
+                    onBlur={() => {
+                      const value = getValues(`socialLinks.${key}`)
+                      if (!value) {
+                        clearErrors(`socialLinks.${key}`)
+                      } else {
+                        trigger(`socialLinks.${key}`)
+                      }
+                    }}
+                    className='w-full p-3 border rounded-lg focus:outline-none'
+                  />
+                </div>
+                {errors.socialLinks?.[key] && (
+                  <p className='text-red-500 text-sm'>
+                    {errors.socialLinks[key].message}
+                  </p>
                 )}
-                <input
-                  type='text'
-                  name={platform}
-                  value={formData.socialLinks[platform]}
-                  onChange={handleSocialLinkChange}
-                  className='w-full border border-gray-300 rounded p-2'
-                  placeholder={
-                    platform.charAt(0).toUpperCase() + platform.slice(1)
-                  }
-                />
               </div>
             ))}
 
-            <button
+            <ButtonBlack
               type='submit'
-              className='w-full py-3 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600'
+              className={`w-full font-bold py-2 px-4 rounded ${
+                isValid
+                  ? 'bg-blue-500 hover:bg-blue-600 text-white'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
+              disabled={applyOrganiserMutation.isLoading}
             >
-              Apply
-            </button>
+              {applyOrganiserMutation.isLoading ? 'Submitting...' : 'Apply'}
+            </ButtonBlack>
           </div>
         </form>
       </div>

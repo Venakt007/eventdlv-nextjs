@@ -17,8 +17,10 @@ import Link from 'next/link'
 const OrganiserSidebar = () => {
   const { user } = useSelector((state) => state.auth)
 
-  const imageUrl = user?.organiser.companyLogo || profilePicture
-  const organizerName = user?.organiser.companyName || 'Organizer Name'
+  console.log(user)
+
+  const imageUrl = user?.organiser.organiserLogo || profilePicture
+  const organizerName = user?.organiser.fullName || 'Organizer Name'
 
   const getLinkClass = (path) => {
     return location.pathname === path
@@ -48,7 +50,10 @@ const OrganiserSidebar = () => {
       </div>
 
       <nav className='flex flex-col flex-grow'>
-        <Link href='dashboard' className={getLinkClass('/organizer/dashboard')}>
+        <Link
+          href='/organiser/dashboard/overview'
+          className={getLinkClass('/organizer/dashboard')}
+        >
           <FaHome className=' w-5 h-5 md:mr-2' />
           <span className='hidden md:inline'>Dashboard</span>
         </Link>

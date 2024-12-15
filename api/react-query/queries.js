@@ -1,7 +1,24 @@
 import { useQuery } from '@tanstack/react-query'
-import { getAllPublishedEvents, getEventById } from '../event'
+import { createEvent, getAllPublishedEvents, getEventById } from '../event'
+import { useMutation } from '@tanstack/react-query'
+import { applyOrganiser } from '../organiser'
+import { toast } from 'sonner'
 
 //------------------Event Routes Start------------------//
+
+// Create Event
+export const useCreateEvent = () => {
+  return useMutation({
+    mutationFn: (data) => createEvent(data),
+    onSuccess: (data) => {
+      console.log('Event created successfully', data)
+    },
+    onError: (error) => {
+      toast.error(error.message)
+      console.error('Error creating Event:', error)
+    },
+  })
+}
 
 // Get All Published Events
 export const useGetAllPublisedEvent = (filters) => {
@@ -32,3 +49,21 @@ export const useGetEventById = (id) => {
 }
 
 //------------------Event Routes End------------------//
+
+//------------------Organiser Routes Start----------------//
+
+export const useApplyOrganiser = () => {
+  return useMutation({
+    mutationFn: async (data) => {
+      return await applyOrganiser(data)
+    },
+    onSuccess: (response) => {
+      console.log(response)
+    },
+    onError: (error) => {
+      console.error('Organiser application error:', error)
+    },
+  })
+}
+
+//------------------Organiser Routes End------------------//

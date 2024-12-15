@@ -45,15 +45,31 @@ export const signUpSchema = z
     message: "Passwords don't match",
     path: ['confirmPassword'],
   })
+export const ACCEPTED_IMAGE_TYPES = ['jpeg', 'jpg', 'png', 'webp']
+export const MAX_FILE_SIZE = 1024 * 1024 * 5
 
 export const eventSchema = z.object({
   title: z
     .string()
-    .min(1, 'Title is required')
-    .max(255, 'Title must be 255 characters or less'),
-  category: z.string().min(1, 'Category is required'),
-  description: z.string().min(1, 'Description is required'),
-  bannerImage: z.string().optional(),
+    .min(1, 'Title is required.')
+    .min(5, 'Title must be at least 5 characters long.')
+    .max(100, 'Title must be at most 100 characters long.'),
+  category: z.string().min(1, 'Category is required.'),
+  description: z
+    .string()
+    .min(1, 'Description is required.')
+    .min(20, 'Description must be at least 20 characters long.')
+    .max(1000, 'Description must be at most 1000 characters long.'),
+  hashtags: z.array(z.string()).optional(),
+  bannerImage: z
+    .any()
+    .refine((files) => {
+      return files?.[0]?.size <= MAX_FILE_SIZE
+    }, `Max image size is 5MB.`)
+    .refine(
+      (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
+      'Only .jpg, .jpeg, .png and .webp formats are supported.'
+    ),
   eventStartDate: z.string().min(1, 'Start date is required'),
   eventEndDate: z.string().min(1, 'End date is required'),
   isOffline: z.boolean(),
@@ -61,42 +77,38 @@ export const eventSchema = z.object({
   contactPhone: z
     .string()
     .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits')
-    .or(z.literal(''))
-    .optional(),
+    .or(z.literal('')),
   contactEmail: z
     .string()
     .email('Invalid email address')
-    .max(255, 'Email must be 255 characters or less')
-    .optional(),
+    .max(255, 'Email must be 255 characters or less'),
   totalTickets: z.number().min(0, 'Total tickets must be 0 or more'),
   minTicketsPerBooking: z
     .number()
-    .min(1, 'Minimum tickets per booking must be at least 1'),
+    .min(1, 'Minimum tickets per booking must be at least 1')
+    .default(1),
   maxTicketsPerBooking: z
     .number()
     .min(1, 'Maximum tickets per booking must be at least 1'),
   saleStartDatetime: z.string().min(1, 'Sale start date is required'),
   saleEndDatetime: z.string().min(1, 'Sale end date is required'),
-  ticketInfo: z
-    .array(
-      z.object({
-        ticketType: z.enum(['Gold', 'Silver', 'Platinum']),
-        totalQuantity: z.number().min(0, 'Total quantity must be 0 or more'),
-        price: z.number().min(0, 'Price must be 0 or more'),
-      })
-    )
-    .optional(),
-  eventVenue: z
-    .object({
-      name: z
-        .string()
-        .max(255, 'Venue name must be 255 characters or less')
-        .optional(),
-      streetLine1: z.string().optional(),
-      streetLine2: z.string().optional(),
+  ticketInfo: z.array(
+    z.object({
+      ticketType: z.enum(['Gold', 'Silver', 'Platinum']),
+      totalQuantity: z.number().min(0, 'Total quantity must be 0 or more'),
+      price: z.number().min(0, 'Price must be 0 or more'),
     })
-    .optional(),
+  ),
+  eventVenue: z.object({
+    name: z
+      .string()
+      .min(5, 'venue is required.')
+      .max(255, 'Venue name must be 255 characters or less'),
+    streetLine1: z.string().min(5, 'street Line 1 is required.'),
+    streetLine2: z.string().min(5, 'street Line 2 is required.'),
+  }),
   mapLocation: z.string().optional(),
+  city: z.string().min(5, 'City is required.'),
   eventUrl: z
     .string()
     .url('Please enter a valid URL')
@@ -104,15 +116,87 @@ export const eventSchema = z.object({
       (url) => url.startsWith('https://') || url.startsWith('http://'),
       'URL must start with http:// or https://'
     )
-    .refine((url) => url.length <= 2048, 'URL is too long')
-    .optional(),
-
+    .refine((url) => url.length <= 2048, 'URL is too long'),
   city: z.string().max(255, 'City must be 255 characters or less'),
   itemsToCarry: z.array(z.string()).optional(),
   arrangementDetails: z.array(z.string()).optional(),
   utilities: z.array(z.string()).optional(),
 })
 
+export const organiserApplySchema = z.object({
+  fullName: z
+    .string()
+    .min(2, 'Organizer name must be at least 2 characters')
+    .max(100, 'Organizer name must be less than 100 characters'),
+  email: z.string().email('Invalid email address'),
+  phone: z
+    .string()
+    .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits')
+    .optional(),
+  address: z
+    .string()
+    .min(20, 'Address must be at least 20 characters')
+    .refine((value) => !value || value.length <= 255, {
+      message: 'Address must be less than 255 characters',
+    }),
+  bio: z
+    .string()
+    .min(10, 'Bio must be at least 10 characters')
+    .max(500, 'Bio must be less than 500 characters')
+    .optional(),
+  organiserLogo: z.instanceof(File).optional(),
+  socialLinks: z.object({
+    twitter: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('twitter.com')),
+        'Must be a valid Twitter URL'
+      ),
+    instagram: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('instagram.com')),
+        'Must be a valid Instagram URL'
+      ),
+    facebook: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('facebook.com')),
+        'Must be a valid Facebook URL'
+      ),
+    linkedin: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('linkedin.com')),
+        'Must be a valid LinkedIn URL'
+      ),
+    youtube: z
+      .string()
+      .optional()
+      .refine(
+        (url) =>
+          !url || (url.startsWith('http') && url.includes('youtube.com')),
+        'Must be a valid YouTube URL'
+      ),
+    website: z
+      .string()
+      .optional()
+      .refine(
+        (url) => !url || url.startsWith('http'),
+        'Must be a valid Website URL'
+      ),
+  }),
+})
+
 export const createEventFormResolver = zodResolver(eventSchema)
 export const signInFormResolver = zodResolver(signInSchema)
 export const signUpFormResolver = zodResolver(signUpSchema)
+export const organiserApplyFormResolver = zodResolver(organiserApplySchema)

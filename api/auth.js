@@ -143,6 +143,7 @@ export const changePassword = async ({ oldPassword, newPassword }) => {
 export const changeAvtar = async ({ file }) => {
   const formData = new FormData()
   formData.append('avatar', file)
+  console.log(file)
 
   const config = {
     headers: {

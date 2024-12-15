@@ -156,8 +156,6 @@ const authSlice = createSlice({
         state.message = null
       })
       .addCase(loginUser.fulfilled, (state, action) => {
-        console.log(action.payload)
-
         state.loading = false
         state.user = action.payload.data.user
         state.message = action.payload.message || 'Login successful'

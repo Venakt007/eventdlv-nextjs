@@ -37,8 +37,6 @@ const Navbar = () => {
   const toggleProfileMenu = (e) => {
     e.stopPropagation()
     if (isProfileMenuOpen == true) {
-      console.log(isProfileMenuOpen)
-
       setIsProfileMenuOpen(false)
     } else if (isProfileMenuOpen == false) {
       setIsProfileMenuOpen(true)
@@ -95,7 +93,7 @@ const Navbar = () => {
         {isAuthenticated && (
           <>
             <Link href='/user/create-event' onClick={handleLinkClick}>
-              <button className='flex items-center space-x-1 mr-4 border-2 border-white rounded-full px-3 md:py-2 py-2'>
+              <button className='flex items-center space-x-1 mr-4 border-2 border-white rounded-full px-3 md:py-2 py-2 shadow-inner-outer'>
                 <Image
                   src={createEventIcon}
                   alt='Create Event'
@@ -193,7 +191,7 @@ const Navbar = () => {
         <div className='hidden md:flex items-center space-x-2'>
           <div className='flex items-center space-x-6'>
             <Link href='/event/create-event' onClick={handleLinkClick}>
-              <button className='flex items-center space-x-2 border-2 border-white rounded-full px-4 md:py-2 py-2'>
+              <button className='flex items-center space-x-2 border-2 border-white rounded-full px-4 md:py-2 py-2 shadow-inner-outer'>
                 <Image
                   src={createEventIcon}
                   alt='Create Event'

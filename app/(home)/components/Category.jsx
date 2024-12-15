@@ -1,5 +1,18 @@
+'use client'
+
 import React from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
+import Image from 'next/image'
+
+// Manual imports for all category images
+import FoodAndDrinkIcon from 'assets/category/foodanddrink.svg'
+import AdventureIcon from 'assets/category/Adventure.svg'
+import MusicIcon from 'assets/category/Music.svg'
+import ArtsIcon from 'assets/category/Arts.svg'
+import SportsIcon from 'assets/category/Sports.svg'
+import ComedyIcon from 'assets/category/Workshop.svg'
+import EntertainmentIcon from 'assets/category/Adventure.svg'
+import BusinessIcon from 'assets/category/Business.svg'
 
 const categoryStyles = {
   'food-and-drink': 'h-30 text-2xl lg:h-50 lg:text-2xl',
@@ -14,17 +27,45 @@ const categoryStyles = {
 
 const categories = [
   {
-    name: 'FOOD & Drink',
-    image: '/food and drink.svg',
+    name: 'FOOD&Drink',
+    image: FoodAndDrinkIcon,
     style: 'food-and-drink',
   },
-  { name: 'ADVENTURE', image: '/Adventure.svg', style: 'adventure' },
-  { name: 'Music', image: '/Music.svg', style: 'music' },
-  { name: 'ARTS', image: '/Arts.svg', style: 'arts' },
-  { name: 'SPORTS', image: '/Sports.svg', style: 'sports' },
-  { name: 'COMEDY', image: '/Workshop.svg', style: 'comedy' },
-  { name: 'PLAY', image: '/Adventure.svg', style: 'entertainment' },
-  { name: 'BUSINESS', image: '/Business.svg', style: 'business' },
+  {
+    name: 'ADVENTURE',
+    image: AdventureIcon,
+    style: 'adventure',
+  },
+  {
+    name: 'Music',
+    image: MusicIcon,
+    style: 'music',
+  },
+  {
+    name: 'ARTS',
+    image: ArtsIcon,
+    style: 'arts',
+  },
+  {
+    name: 'SPORTS',
+    image: SportsIcon,
+    style: 'sports',
+  },
+  {
+    name: 'COMEDY',
+    image: ComedyIcon,
+    style: 'comedy',
+  },
+  {
+    name: 'PLAY',
+    image: EntertainmentIcon,
+    style: 'entertainment',
+  },
+  {
+    name: 'BUSINESS',
+    image: BusinessIcon,
+    style: 'business',
+  },
 ]
 
 export const Category = () => {
@@ -37,14 +78,16 @@ export const Category = () => {
         {categories.map((category) => (
           <Link
             key={category.name}
-            to={`/category/${category.name}`}
+            href={`/category/${category.name}`}
             className={`flex flex-row items-center bg-white p-4 rounded-3xl shadow-lg transition-transform hover:scale-105 ${
               categoryStyles[category.style]
             }`}
           >
-            <img
+            <Image
               src={category.image}
               alt={category.name}
+              width={80}
+              height={80}
               className='w-12 h-12 lg:w-20 lg:h-20 mr-4'
             />
             <div>
@@ -61,7 +104,7 @@ export const Category = () => {
         {categories.map((category) => (
           <Link
             key={category.name}
-            to={`/category/${category.name}`}
+            href={`/category/${category.name}`}
             className={`flex items-center bg-white p-4 rounded-3xl shadow-lg transition-transform hover:scale-105 ${
               categoryStyles[category.style]
             }`}
@@ -71,10 +114,12 @@ export const Category = () => {
               {category.name}
               <span className='text-orange-500'>"</span>
             </p>
-            <img
+            <Image
               src={category.image}
               alt={category.name}
-              className='w-10 h-10 mr-2' // Add margin to space out the image and name
+              width={40}
+              height={40}
+              className='w-10 h-10 mr-2'
             />
           </Link>
         ))}
