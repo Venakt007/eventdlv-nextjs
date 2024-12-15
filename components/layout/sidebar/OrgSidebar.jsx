@@ -50,7 +50,10 @@ const OrganiserSidebar = () => {
       </div>
 
       <nav className='flex flex-col flex-grow'>
-        <Link href='dashboard' className={getLinkClass('/organizer/dashboard')}>
+        <Link
+          href='/organiser/dashboard/overview'
+          className={getLinkClass('/organizer/dashboard')}
+        >
           <FaHome className=' w-5 h-5 md:mr-2' />
           <span className='hidden md:inline'>Dashboard</span>
         </Link>

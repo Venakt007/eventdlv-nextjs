@@ -1,4 +1,6 @@
 import axios from 'axios'
+import { handleApiCall } from './apiUtils'
+import { base64ToFile, transformEventData } from '@/utils/shared'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/event'
 
@@ -22,7 +24,8 @@ export const getEventById = async (id) => {
     const response = await axios.get(`${API_URL}/eventById/${id}`, {
       withCredentials: true,
     })
-    return response.data.data.event
+
+    return response.data.data
   } catch (error) {
     console.error(error)
     throw error
@@ -53,4 +56,45 @@ export const getEventByOrgId = async (organiserId) => {
 
 // ---------------------Secured API's--------------------------
 
-// Create Event
+// CreateEvent
+export const createEvent = async (data) => {
+  const transformedData = transformEventData(data)
+
+  const formData = new FormData()
+  Object.keys(transformedData).forEach((key) => {
+    if (Array.isArray(transformedData[key])) {
+      transformedData[key].forEach((value, index) => {
+        formData.append(`${key}[${index}]`, JSON.stringify(value))
+      })
+    } else if (
+      typeof transformedData[key] === 'object' &&
+      transformedData[key] !== null
+    ) {
+      formData.append(key, JSON.stringify(transformedData[key]))
+    } else {
+      formData.append(key, transformedData[key])
+    }
+  })
+
+  const storedImage = localStorage.getItem('bannerImage')
+  if (!storedImage) {
+    alert('No image in local storage!')
+    return
+  }
+  const imageFile = base64ToFile(storedImage, 'uploaded-image.png')
+  formData.append('bannerImage', imageFile)
+
+  const config = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  }
+
+  return await handleApiCall(async () => {
+    const response = await axios.post(`${API_URL}/createEvent`, formData, {
+      withCredentials: true,
+      ...config,
+    })
+    return response.data
+  })
+}

@@ -21,6 +21,7 @@ export default function Step4Tickets() {
     name: 'ticketInfo',
   })
   const isPaid = watch('isPaid')
+  const isOnline = watch('isOnline')
 
   return (
     <div className='space-y-4'>
@@ -51,6 +52,7 @@ export default function Step4Tickets() {
         <Controller
           name='minTicketsPerBooking'
           control={control}
+          defaultValue={1}
           render={({ field }) => (
             <Input
               type='number'
@@ -88,7 +90,7 @@ export default function Step4Tickets() {
           </p>
         )}
       </div>
-      {isPaid && (
+      {isPaid && !isOnline && (
         <>
           <div>
             <Label htmlFor='saleStartDatetime'>Sale Start Date</Label>

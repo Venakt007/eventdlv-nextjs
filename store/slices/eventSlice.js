@@ -4,7 +4,7 @@ const initialState = {
   title: '',
   category: '',
   description: '',
-  bannerImage: '',
+  bannerImage: [],
   eventStartDate: '',
   eventEndDate: '',
   isOffline: false,

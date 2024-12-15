@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useDispatch, useSelector } from 'react-redux'
 import { clearAuthMessage, fetchUserData } from '@/store/slices/authSlice'
-import { toast } from 'sonner'
 import Loader2 from '@/components/ui/Loader2'
 
 const checkAuth = (WrappedComponent) => {

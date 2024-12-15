@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
-import { useSelector, useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { toast } from 'sonner'
 import {
   FaTwitter,
@@ -19,7 +19,6 @@ import { useApplyOrganiser } from '@/api/react-query/queries'
 import ButtonBlack from '@/components/ui/ButtonBlack'
 
 const OrganiserApply = () => {
-  const dispatch = useDispatch()
   const router = useRouter()
   const { user } = useSelector((state) => state.auth)
   const [preview, setPreview] = useState(null)
@@ -62,6 +61,10 @@ const OrganiserApply = () => {
         toast.info('You are Already an Organiser')
         router.push('/organiser/dashboard')
       }
+      if (user.userType === 'orgInreview') {
+        toast.info('Your Application is under review')
+        router.push('/organiser/dashboard/settings/application')
+      }
     }
 
     handleRouting()
@@ -69,15 +72,14 @@ const OrganiserApply = () => {
 
   useEffect(() => {
     if (applyOrganiserMutation.isSuccess) {
-      toast.success('Organiser application submitted successfully')
+      router.push('/organiser/dashboard/settings/application')
       reset()
-      router.push('/organiser/dashboard')
     }
   }, [applyOrganiserMutation.isSuccess, router, reset])
 
   if (user.userType === 'Organiser') {
     return (
-      <div className='loader-container'>
+      <div className='flex items-center justify-center min-h-screen'>
         <Loader2 />
       </div>
     )
@@ -109,7 +111,9 @@ const OrganiserApply = () => {
       })
 
       // Submit the form
-      await applyOrganiserMutation.mutateAsync(data)
+      const response = await applyOrganiserMutation.mutateAsync(data)
+
+      toast.success(response.message)
     } catch (error) {
       toast.error(error.message || 'Failed to submit organiser application')
     }

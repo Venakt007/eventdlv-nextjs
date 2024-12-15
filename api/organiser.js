@@ -18,7 +18,6 @@ export const applyOrganiser = async (data) => {
           platform: platform.charAt(0).toUpperCase() + platform.slice(1),
           url,
         }))
-
       formData.append('socialLinks', JSON.stringify(socialLinksArray))
     } else {
       formData.append(key, data[key])

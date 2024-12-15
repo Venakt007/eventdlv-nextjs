@@ -33,6 +33,6 @@ export const handleApiCall = async (apiFunction, ...args) => {
         throw refreshError
       }
     }
-    throw error
+    throw error.response.data
   }
 }

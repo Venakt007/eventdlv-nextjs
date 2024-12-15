@@ -6,13 +6,17 @@ import Footer from '@/components/layout/footer/footer'
 import OrganiserSidebar from '@/components/layout/sidebar/OrgSidebar'
 import orgAuth from '@/hooks/orgAuth'
 
-const OrganizerLayout = ({ children }) => {
+const OrganizerLayout = ({ children, centerContent = false }) => {
   const { user, isRouting } = useSelector((state) => state.auth)
 
-  if (
-    (user.userType === 'normal' && isRouting == true) ||
-    (user.userType === 'orgInreview' && isRouting == true)
-  ) {
+  if (!user) {
+    return (
+      <div className='flex items-center justify-center min-h-screen'>
+        <Loader2 />
+      </div>
+    )
+  }
+  if (user.userType === 'normal' && isRouting == true) {
     return (
       <div>
         <Navbar className='sticky top-0 z-50 w-full' />
@@ -22,11 +26,18 @@ const OrganizerLayout = ({ children }) => {
         <Footer />
       </div>
     )
-  } else if (user.userType === 'organiser') {
+  } else if (
+    user.userType === 'organiser' ||
+    (user.userType === 'orgInreview' && isRouting == true)
+  ) {
     return (
       <div className='flex min-h-screen'>
         <OrganiserSidebar />
-        <div className='flex flex-1 h-full px-5 py-5'>
+        <div
+          className={`flex flex-1 min-h-screen px-5 py-5 ${
+            user.userType === 'orgInreview' ? 'justify-center items-top' : ''
+          }`}
+        >
           <div>{children}</div>
         </div>
       </div>
@@ -35,5 +46,4 @@ const OrganizerLayout = ({ children }) => {
 
   return null
 }
-
 export default orgAuth(OrganizerLayout)

@@ -1,17 +1,17 @@
 'use client'
 import Loader2 from '@/components/ui/Loader2'
+import { useRouter } from 'next/navigation'
 import React from 'react'
 import { useSelector } from 'react-redux'
+import { toast } from 'sonner'
 
 const OrganiserDashboard = () => {
   const { user } = useSelector((state) => state.auth)
+  const router = useRouter()
 
   if (user.userType !== 'organiser') {
-    return (
-      <div className='flex items-center justify-center min-h-screen'>
-        <Loader2 />
-      </div>
-    )
+    toast.info('You are not an organiser.')
+    router.push('/organiser/dashboard/settings/application')
   }
 
   return (

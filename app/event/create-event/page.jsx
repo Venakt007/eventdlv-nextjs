@@ -24,6 +24,8 @@ import { toast } from 'sonner'
 import EventTypeQuestions from './components/EventTypeQuestions'
 import DiscardEventDialog from './components/DiscardEventDialog'
 import { useRouter } from 'next/navigation'
+import { useCreateEvent } from '@/api/react-query/queries'
+import Step6Preview from './components/Step6Preview'
 
 const categories = ['Conference', 'Seminar', 'Workshop', 'Other']
 
@@ -33,17 +35,19 @@ export default function CreateEventPage() {
   const dispatch = useDispatch()
   const eventData = useSelector((state) => state.event)
   const router = useRouter()
+  const createEvent = useCreateEvent()
 
   const methods = useForm({
     resolver: zodResolver(eventSchema),
     defaultValues: eventData,
-    mode: 'onTouched',
+    mode: 'onChange',
     reValidateMode: 'onBlur',
   })
-
   useEffect(() => {
     const savedEvent = getEventFromLocalStorage()
     const savedStep = getCurrentStepFromLocalStorage()
+    const savedBannerImage = localStorage.getItem('eventBannerImage')
+
     if (savedEvent) {
       dispatch(setEventData(savedEvent))
       methods.reset(savedEvent)
@@ -51,33 +55,44 @@ export default function CreateEventPage() {
     if (savedStep) {
       setCurrentStep(savedStep)
     }
-  }, [dispatch, methods, currentStep])
+
+    if (savedBannerImage) {
+      methods.setValue('bannerImage', savedBannerImage)
+    }
+  }, [dispatch, methods])
 
   const onSubmit = async (data) => {
-    console.log('Form submitted:', data)
-    // Here you would typically send the data to your API
-    // For example:
-    // await createEvent(data)
-    clearEventFromLocalStorage()
-    dispatch(clearEventData())
-    toast.success('Event created successfully!')
-    // Redirect to success page or show success message
+    try {
+      const savedEvent = getEventFromLocalStorage()
+      const response = await createEvent.mutateAsync(savedEvent)
+
+      // Clear local storage
+      clearEventFromLocalStorage()
+      dispatch(clearEventData())
+
+      toast.success(response.message)
+      router.push(`/event/event-success?eventId=${response.data._id}`)
+    } catch (error) {
+      console.log(error)
+      toast.error('Failed to create event')
+    }
   }
 
   const handleDiscard = () => {
     clearEventFromLocalStorage()
+    localStorage.removeItem('eventBannerImage')
     dispatch(clearEventData())
     methods.reset({})
     setCurrentStep(0)
     toast.success('Event discarded successfully!')
-    router.push('/') // Redirect to home page or wherever you want
+    router.push('/')
   }
 
   const getFieldsToValidate = (step) => {
     const isPaid = methods.getValues('isPaid')
     switch (step) {
       case 1:
-        return ['title', 'category', 'description']
+        return ['title', 'category', 'description', 'hashtags']
       case 2:
         return [
           'eventStartDate',
@@ -108,22 +123,27 @@ export default function CreateEventPage() {
   const handleSaveAndNext = async () => {
     setFormError(null)
     const fieldsToValidate = getFieldsToValidate(currentStep)
-
-    // Only validate current step fields
     const result = await methods.trigger(fieldsToValidate, {
       shouldFocus: true,
     })
-
     const currentData = methods.getValues()
-    saveEventToLocalStorage(currentData)
-    dispatch(setEventData(currentData))
+
+    if (currentStep === 1) {
+      // Save bannerImage directly into currentData
+      const bannerImage = localStorage.getItem('bannerImage')
+      if (bannerImage) {
+        currentData.bannerImage = bannerImage
+      }
+    }
+
+    saveEventToLocalStorage(currentData) // Save the entire current data to localStorage
+    dispatch(setEventData(currentData)) // Update the Redux store
 
     if (result) {
-      if (currentStep < 5) {
+      if (currentStep < 6) {
         const nextStep = currentStep + 1
         setCurrentStep(nextStep)
         saveCurrentStepToLocalStorage(nextStep)
-        // Clear errors for next step fields
         const nextStepFields = getFieldsToValidate(nextStep)
         methods.clearErrors(nextStepFields)
       }
@@ -132,8 +152,8 @@ export default function CreateEventPage() {
       toast.error('There are validation errors. Please check the form.')
     }
   }
+
   const handleStepChange = (step) => {
-    // Clear errors for fields not in the current step
     const fieldsToClear = getFieldsToValidate(step - 1)
     methods.clearErrors(fieldsToClear)
 
@@ -149,7 +169,7 @@ export default function CreateEventPage() {
       case 0:
         return <EventTypeQuestions onComplete={() => setCurrentStep(1)} />
       case 1:
-        return <Step1BasicInfo categories={categories} />
+        return <Step1BasicInfo categories={categories} /> // Updated Step1BasicInfo
       case 2:
         return <Step2EventDetails />
       case 3:
@@ -158,6 +178,8 @@ export default function CreateEventPage() {
         return <Step4Tickets />
       case 5:
         return <Step5AdditionalInfo />
+      case 6:
+        return <Step6Preview />
       default:
         return null
     }
@@ -203,7 +225,7 @@ export default function CreateEventPage() {
                       Previous
                     </Button>
                   )}
-                  {currentStep < 5 ? (
+                  {currentStep < 6 ? (
                     <Button type='button' onClick={handleSaveAndNext}>
                       Save and Next
                     </Button>
