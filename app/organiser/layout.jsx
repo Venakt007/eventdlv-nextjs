@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux'
 import Navbar from '@/components/layout/navbar/navbar'
 import Footer from '@/components/layout/footer/footer'
 import OrganiserSidebar from '@/components/layout/sidebar/OrgSidebar'
-import orgAuth from '@/hooks/orgAuth'
+import checkOrg from '@/hooks/checkOrg'
 
 const OrganizerLayout = ({ children, centerContent = false }) => {
   const { user, isRouting } = useSelector((state) => state.auth)
@@ -46,4 +46,4 @@ const OrganizerLayout = ({ children, centerContent = false }) => {
 
   return null
 }
-export default orgAuth(OrganizerLayout)
+export default checkOrg(OrganizerLayout)

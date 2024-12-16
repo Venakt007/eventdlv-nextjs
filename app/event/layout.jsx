@@ -2,7 +2,7 @@
 
 import Navbar from '@/components/layout/navbar/navbar'
 import Footer from '@/components/layout/footer/footer'
-import orgAuth from '@/hooks/orgAuth'
+import withOrg from '@/hooks/withOrg'
 
 const MainLayout = ({ children }) => {
   return (
@@ -16,4 +16,4 @@ const MainLayout = ({ children }) => {
   )
 }
 
-export default orgAuth(MainLayout)
+export default withOrg(MainLayout)

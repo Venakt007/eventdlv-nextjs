@@ -11,9 +11,8 @@ export const base64ToFile = (base64String, fileName) => {
   return new File([u8arr], fileName, { type: mime })
 }
 
+// Trasnform event data for API
 export const transformEventData = (data) => {
-  console.log(data)
-
   return {
     title: data.title || 'Untitled Event',
     description: data.description || 'No description provided.',

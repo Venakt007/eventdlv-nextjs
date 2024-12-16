@@ -11,11 +11,11 @@ import {
 import { toast } from 'sonner'
 import Loader2 from '@/components/ui/Loader2'
 
-const orgAuth = (Component) => {
+const withOrg = (Component) => {
   return (props) => {
     const router = useRouter()
     const dispatch = useDispatch()
-    const { isAuthenticated, isRouting, globalMessage, currentLoading, user } =
+    const { isAuthenticated, globalMessage, currentLoading, user } =
       useSelector((state) => state.auth)
     const istoast = useRef(false)
 
@@ -46,27 +46,22 @@ const orgAuth = (Component) => {
           case 'normal':
             toast.info('Apply For Organizer Profile')
             router.push('/organiser/apply')
-            dispatch(routingDone())
             istoast.current = true
             break
           case 'organiser':
-            router.push('/organiser/dashboard/overview')
-            dispatch(routingDone())
+            router.push('/event/create-event')
             istoast.current = true
             break
           case 'orgInreview':
             router.push('/organiser/dashboard/settings/application')
-            dispatch(routingDone())
             istoast.current = true
             break
           case 'orgRejected':
             toast.warning('Organizer Application is Rejected')
             router.push('/')
-            dispatch(routingDone())
             istoast.current = true
             break
           default:
-            dispatch(routingDone())
             istoast.current = true
         }
       }
@@ -76,7 +71,7 @@ const orgAuth = (Component) => {
       }
     }, [user, router, currentLoading])
 
-    if (currentLoading || !isRouting || (!currentLoading && !isAuthenticated)) {
+    if (currentLoading || (!currentLoading && !isAuthenticated)) {
       return (
         <div className='loader-container'>
           <Loader2 />
@@ -88,4 +83,4 @@ const orgAuth = (Component) => {
   }
 }
 
-export default orgAuth
+export default withOrg
