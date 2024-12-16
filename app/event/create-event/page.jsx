@@ -43,6 +43,10 @@ export default function CreateEventPage() {
     mode: 'onChange',
     reValidateMode: 'onBlur',
   })
+  const isPaid = methods.getValues('isPaid')
+  const isOffline = methods.getValues('isOffline')
+
+  // Load event data from localStorage if available
   useEffect(() => {
     const savedEvent = getEventFromLocalStorage()
     const savedStep = getCurrentStepFromLocalStorage()
@@ -61,12 +65,12 @@ export default function CreateEventPage() {
     }
   }, [dispatch, methods])
 
+  // Submit the form data
   const onSubmit = async (data) => {
     try {
       const savedEvent = getEventFromLocalStorage()
       const response = await createEvent.mutateAsync(savedEvent)
 
-      // Clear local storage
       clearEventFromLocalStorage()
       dispatch(clearEventData())
 
@@ -78,18 +82,19 @@ export default function CreateEventPage() {
     }
   }
 
+  //  Function to handle discarding the event
   const handleDiscard = () => {
     clearEventFromLocalStorage()
     localStorage.removeItem('eventBannerImage')
     dispatch(clearEventData())
     methods.reset({})
     setCurrentStep(0)
-    toast.success('Event discarded successfully!')
+    toast.info('Event discarded!')
     router.push('/')
   }
 
+  // Function to get fields to validate based on the current step
   const getFieldsToValidate = (step) => {
-    const isPaid = methods.getValues('isPaid')
     switch (step) {
       case 1:
         return ['title', 'category', 'description', 'hashtags']
@@ -101,7 +106,9 @@ export default function CreateEventPage() {
           'contactEmail',
         ]
       case 3:
-        return ['city', 'eventVenue', 'mapLocation']
+        return isOffline
+          ? ['city', 'eventVenue', 'mapLocation']
+          : ['eventUrl', 'city']
       case 4:
         return isPaid
           ? [
@@ -114,12 +121,15 @@ export default function CreateEventPage() {
             ]
           : ['totalTickets', 'minTicketsPerBooking', 'maxTicketsPerBooking']
       case 5:
-        return ['itemsToCarry', 'arrangementDetails', 'utilities']
+        return isOffline
+          ? ['itemsToCarry', 'arrangementDetails', 'utilities']
+          : []
       default:
         return []
     }
   }
 
+  //  Function to check if all fields in the current step are valid
   const handleSaveAndNext = async () => {
     setFormError(null)
     const fieldsToValidate = getFieldsToValidate(currentStep)
@@ -153,6 +163,7 @@ export default function CreateEventPage() {
     }
   }
 
+  //  Helper function to save event data to localStorage
   const handleStepChange = (step) => {
     const fieldsToClear = getFieldsToValidate(step - 1)
     methods.clearErrors(fieldsToClear)
@@ -160,6 +171,7 @@ export default function CreateEventPage() {
     const currentData = methods.getValues()
     saveEventToLocalStorage(currentData)
     dispatch(setEventData(currentData))
+
     setCurrentStep(step)
     saveCurrentStepToLocalStorage(step)
   }
@@ -177,7 +189,7 @@ export default function CreateEventPage() {
       case 4:
         return <Step4Tickets />
       case 5:
-        return <Step5AdditionalInfo />
+        return isOffline ? <Step5AdditionalInfo /> : <Step6Preview />
       case 6:
         return <Step6Preview />
       default:
@@ -202,13 +214,13 @@ export default function CreateEventPage() {
         <DiscardEventDialog onDiscard={handleDiscard} />
       </div>
       {currentStep > 0 && (
-        <>
-          <StepNavigation
-            currentStep={currentStep}
-            setCurrentStep={handleStepChange}
-          />
-        </>
-      )}{' '}
+        <StepNavigation
+          currentStep={currentStep}
+          setCurrentStep={handleStepChange}
+          isOffline={isOffline}
+        />
+      )}
+
       <div className='common-container font-sans form-container'>
         <div className='border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-[#D0DFDE]  '>
           {' '}
@@ -225,7 +237,7 @@ export default function CreateEventPage() {
                       Previous
                     </Button>
                   )}
-                  {currentStep < 6 ? (
+                  {currentStep < (isOffline ? 6 : 5) ? (
                     <Button type='button' onClick={handleSaveAndNext}>
                       Save and Next
                     </Button>

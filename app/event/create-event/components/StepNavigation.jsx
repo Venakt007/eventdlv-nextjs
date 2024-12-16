@@ -1,10 +1,14 @@
 import React from 'react'
 
-export default function StepNavigation({ currentStep, setCurrentStep }) {
-  const steps = [1, 2, 3, 4, 5, 6]
+export default function StepNavigation({
+  currentStep,
+  setCurrentStep,
+  isOffline,
+}) {
+  const steps = isOffline ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5]
 
   const handleStepClick = (step) => {
-    setCurrentStep(step) // Update the current step when clicked
+    setCurrentStep(step)
   }
 
   return (
@@ -19,8 +23,8 @@ export default function StepNavigation({ currentStep, setCurrentStep }) {
                   : currentStep > step
                   ? 'bg-[#96B9B5] text-white'
                   : 'text-gray-500 border-gray-500'
-              } cursor-pointer`} // Added cursor-pointer here
-              onClick={() => handleStepClick(step)} // Add onClick handler
+              } cursor-pointer`}
+              onClick={() => handleStepClick(step)}
             >
               {currentStep > step ? '✓' : step}
             </div>
