@@ -15,19 +15,19 @@ import EntertainmentIcon from 'assets/category/Adventure.svg'
 import BusinessIcon from 'assets/category/Business.svg'
 
 const categoryStyles = {
-  'food-and-drink': 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  adventure: 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  entertainment: 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  music: 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  arts: 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  sports: 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  comedy: 'h-30 text-2xl lg:h-50 lg:text-2xl',
-  business: 'h-30 text-2xl lg:h-50 lg:text-2xl',
+  'food-and-drink': 'h-30 text-xl lg:h-50 lg:text-2xl',
+  adventure: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  entertainment: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  music: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  arts: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  sports: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  comedy: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  business: 'h-30 text-xl lg:h-50 lg:text-2xl',
 }
 
 const categories = [
   {
-    name: 'FOOD&Drink',
+    name: 'FOOD',
     image: FoodAndDrinkIcon,
     style: 'food-and-drink',
   },
