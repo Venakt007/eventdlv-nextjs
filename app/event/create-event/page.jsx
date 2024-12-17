@@ -71,11 +71,11 @@ export default function CreateEventPage() {
       const savedEvent = getEventFromLocalStorage()
       const response = await createEvent.mutateAsync(savedEvent)
 
-      clearEventFromLocalStorage()
-      dispatch(clearEventData())
+      // clearEventFromLocalStorage()
+      // dispatch(clearEventData())
 
       toast.success(response.message)
-      router.push(`/event/event-success?eventId=${response.data._id}`)
+      // router.push(`/event/event-success?eventId=${response.data._id}`)
     } catch (error) {
       console.log(error)
       toast.error('Failed to create event')

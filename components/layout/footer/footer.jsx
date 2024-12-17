@@ -39,9 +39,9 @@ const Footer = () => {
         {footerData.map((column, index) => (
           <div
             key={index}
-            className='flex flex-col p-2 md:w-1/5 w-1/2 md:last:pr-6 '
+            className='flex flex-col md:pl-10 md:w-1/5 w-1/2 md:last:pr-6 '
           >
-            <h3 className='font-semibold text-lg mb-2'>{column.title}</h3>
+            <h3 className='font-bold text-lg mb-2'>{column.title}</h3>
             <ul className='space-y-3'>
               {column.items.map((item, idx) => (
                 <li key={idx}>{item}</li>

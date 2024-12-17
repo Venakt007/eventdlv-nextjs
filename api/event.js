@@ -59,13 +59,18 @@ export const getEventByOrgId = async (organiserId) => {
 // CreateEvent
 export const createEvent = async (data) => {
   const transformedData = transformEventData(data)
-
   const formData = new FormData()
   Object.keys(transformedData).forEach((key) => {
     if (Array.isArray(transformedData[key])) {
-      transformedData[key].forEach((value, index) => {
-        formData.append(`${key}[${index}]`, JSON.stringify(value))
-      })
+      if (
+        transformedData[key] === 'arrangementDetails' ||
+        transformedData[key] === 'itemsToCarry' ||
+        transformedData[key] === 'utilities'
+      ) {
+        formData.append(key, transformedData[key])
+      } else {
+        formData.append(key, JSON.stringify(transformedData[key]))
+      }
     } else if (
       typeof transformedData[key] === 'object' &&
       transformedData[key] !== null

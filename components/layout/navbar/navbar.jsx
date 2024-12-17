@@ -92,7 +92,7 @@ const Navbar = () => {
       <div className='md:hidden flex items-center' ref={menuRef}>
         {isAuthenticated && (
           <>
-            <Link href='/user/create-event' onClick={handleLinkClick}>
+            <Link href='/event/create-event' onClick={handleLinkClick}>
               <button className='flex items-center space-x-1 mr-4 border-2 border-white rounded-full px-3 md:py-2 py-2 shadow-inner-outer'>
                 <Image
                   src={createEventIcon}

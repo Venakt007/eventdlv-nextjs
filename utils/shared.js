@@ -60,3 +60,36 @@ export const transformEventData = (data) => {
       : [],
   }
 }
+
+let usedColors = []
+
+export const getRandomColorClass = () => {
+  const colors = [
+    'text-red-500',
+    'text-blue-500',
+    'text-green-500',
+    'text-yellow-500',
+    'text-purple-500',
+    'text-pink-500',
+    'text-indigo-500',
+    'text-teal-500',
+    'text-orange-500',
+    'text-gray-500',
+    'text-lime-500',
+    'text-cyan-500',
+  ]
+
+  if (usedColors.length === colors.length) {
+    usedColors = []
+  }
+
+  let randomColor
+  do {
+    const randomIndex = Math.floor(Math.random() * colors.length)
+    randomColor = colors[randomIndex]
+  } while (usedColors.includes(randomColor))
+
+  usedColors.push(randomColor)
+
+  return randomColor
+}
