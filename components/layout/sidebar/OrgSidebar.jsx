@@ -17,8 +17,6 @@ import Link from 'next/link'
 const OrganiserSidebar = () => {
   const { user } = useSelector((state) => state.auth)
 
-  console.log(user)
-
   const imageUrl = user?.organiser.organiserLogo || profilePicture
   const organizerName = user?.organiser.fullName || 'Organizer Name'
 
@@ -66,7 +64,7 @@ const OrganiserSidebar = () => {
           <span className='hidden md:inline'>Tickets</span>
         </Link>
         <Link
-          href='org-events'
+          href='/organiser/dashboard/events'
           className={getLinkClass('/organizer/org-events')}
         >
           <FaCalendarAlt className=' w-5 h-5 md:mr-2' />

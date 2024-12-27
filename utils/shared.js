@@ -41,7 +41,9 @@ export const transformEventData = (data) => {
       : null,
     ticketInfo: data.ticketInfo ? JSON.stringify(data.ticketInfo) : '[]',
     eventVenue: data.eventVenue,
-    mapLocation: data.mapLocation || '',
+    mapLocation:
+      `https://maps.google.com?q=${encodeURIComponent(data.eventVenue.name)}` ||
+      '',
     city: data.city || '',
     itemsToCarry: Array.isArray(data.itemsToCarry)
       ? data.itemsToCarry

@@ -103,3 +103,13 @@ export const createEvent = async (data) => {
     return response.data
   })
 }
+
+// Get All Events By Organiser ID
+export const getAllEventById = async (id) => {
+  return await handleApiCall(async () => {
+    const response = await axios.get(`${API_URL}/orgEvents/${id}`, {
+      withCredentials: true,
+    })
+    return response.data
+  })
+}

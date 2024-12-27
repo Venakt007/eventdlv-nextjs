@@ -1,7 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { createEvent, getAllPublishedEvents, getEventById } from '../event'
+import {
+  createEvent,
+  getAllEventById,
+  getAllPublishedEvents,
+  getEventById,
+} from '../event'
 import { useMutation } from '@tanstack/react-query'
-import { applyOrganiser } from '../organiser'
+import { applyOrganise } from '../organiser'
 import { toast } from 'sonner'
 
 //------------------Event Routes Start------------------//
@@ -34,6 +39,7 @@ export const useGetAllPublisedEvent = (filters) => {
   })
 }
 
+// Event By ID
 export const useGetEventById = (id) => {
   return useQuery({
     queryKey: ['eventbyid', id],
@@ -62,6 +68,21 @@ export const useApplyOrganiser = () => {
     },
     onError: (error) => {
       console.error('Organiser application error:', error)
+    },
+  })
+}
+
+// Get All Events By Organiser ID
+export const useGetAllEventByOrgId = (id) => {
+  return useQuery({
+    queryKey: ['eventbyorgid', id],
+    queryFn: () => getAllEventById(id),
+    enabled: !!id,
+    onSuccess: (data) => {
+      console.log('All Events fetched successfully:', data)
+    },
+    onError: (error) => {
+      console.error('Error fetching Events:', error)
     },
   })
 }
