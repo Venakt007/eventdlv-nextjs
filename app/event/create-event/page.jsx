@@ -40,7 +40,7 @@ export default function CreateEventPage() {
   const methods = useForm({
     resolver: zodResolver(eventSchema),
     defaultValues: eventData,
-    mode: 'onChange',
+    mode: 'onTouched',
     reValidateMode: 'onBlur',
   })
   const isPaid = methods.getValues('isPaid')
@@ -50,7 +50,7 @@ export default function CreateEventPage() {
   useEffect(() => {
     const savedEvent = getEventFromLocalStorage()
     const savedStep = getCurrentStepFromLocalStorage()
-    const savedBannerImage = localStorage.getItem('eventBannerImage')
+    const savedBannerImage = localStorage.getItem('bannerImage')
 
     if (savedEvent) {
       dispatch(setEventData(savedEvent))
@@ -61,31 +61,32 @@ export default function CreateEventPage() {
     }
 
     if (savedBannerImage) {
-      methods.setValue('bannerImage', savedBannerImage)
+      methods.setValue('bannerImage', [
+        { url: savedBannerImage, type: 'image' },
+      ])
     }
   }, [dispatch, methods])
 
   // Submit the form data
   const onSubmit = async (data) => {
+    console.log(data)
+
     try {
       const savedEvent = getEventFromLocalStorage()
       const response = await createEvent.mutateAsync(savedEvent)
-
-      // clearEventFromLocalStorage()
-      // dispatch(clearEventData())
-
       toast.success(response.message)
-      // router.push(`/event/event-success?eventId=${response.data._id}`)
+      router.push(`/event/event-success?eventId=${response.data._id}`)
+      dispatch(clearEventData())
     } catch (error) {
-      console.log(error)
+      console.error(error)
       toast.error('Failed to create event')
     }
   }
 
-  //  Function to handle discarding the event
+  // Function to handle discarding the event
   const handleDiscard = () => {
     clearEventFromLocalStorage()
-    localStorage.removeItem('eventBannerImage')
+    localStorage.removeItem('bannerImage')
     dispatch(clearEventData())
     methods.reset({})
     setCurrentStep(0)
@@ -97,7 +98,7 @@ export default function CreateEventPage() {
   const getFieldsToValidate = (step) => {
     switch (step) {
       case 1:
-        return ['title', 'category', 'description', 'hashtags']
+        return ['bannerImage', 'title', 'category', 'description', 'hashtags']
       case 2:
         return [
           'eventStartDate',
@@ -129,27 +130,18 @@ export default function CreateEventPage() {
     }
   }
 
-  //  Function to check if all fields in the current step are valid
+  // Function to check if all fields in the current step are valid
   const handleSaveAndNext = async () => {
     setFormError(null)
     const fieldsToValidate = getFieldsToValidate(currentStep)
-    const result = await methods.trigger(fieldsToValidate, {
-      shouldFocus: true,
-    })
+
+    const result = await methods.trigger(fieldsToValidate)
     const currentData = methods.getValues()
 
-    if (currentStep === 1) {
-      // Save bannerImage directly into currentData
-      const bannerImage = localStorage.getItem('bannerImage')
-      if (bannerImage) {
-        currentData.bannerImage = bannerImage
-      }
-    }
-
-    saveEventToLocalStorage(currentData) // Save the entire current data to localStorage
-    dispatch(setEventData(currentData)) // Update the Redux store
-
     if (result) {
+      saveEventToLocalStorage(currentData)
+      dispatch(setEventData(currentData))
+
       if (currentStep < 6) {
         const nextStep = currentStep + 1
         setCurrentStep(nextStep)
@@ -163,7 +155,7 @@ export default function CreateEventPage() {
     }
   }
 
-  //  Helper function to save event data to localStorage
+  // Helper function to save event data to localStorage
   const handleStepChange = (step) => {
     const fieldsToClear = getFieldsToValidate(step - 1)
     methods.clearErrors(fieldsToClear)
@@ -181,7 +173,7 @@ export default function CreateEventPage() {
       case 0:
         return <EventTypeQuestions onComplete={() => setCurrentStep(1)} />
       case 1:
-        return <Step1BasicInfo categories={categories} /> // Updated Step1BasicInfo
+        return <Step1BasicInfo categories={categories} />
       case 2:
         return <Step2EventDetails />
       case 3:
@@ -199,14 +191,14 @@ export default function CreateEventPage() {
 
   return (
     <>
-      <div className='bg-[#d0f5f0]  inset-0 bg-[radial-gradient(#838485_0.5px,transparent_1px)] [background-size:16px_16px] h-[100px] flex items-center'>
+      <div className='bg-[#d0f5f0] inset-0 bg-[radial-gradient(#838485_0.5px,transparent_1px)] [background-size:16px_16px] h-[100px] flex items-center'>
         <h1
           className='text-4xl bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-violet-500 font-thin px-4 sm:px-10 md:px-20 py-6 relative inline-block'
           style={{
             textDecoration: 'underline',
-            textDecorationColor: '#EBBD5B', // Underline color
-            textDecorationThickness: '3px', // Adjust thickness
-            textUnderlineOffset: '4px', // Offset to ensure it has space
+            textDecorationColor: '#EBBD5B',
+            textDecorationThickness: '3px',
+            textUnderlineOffset: '4px',
           }}
         >
           Create Event
@@ -222,8 +214,7 @@ export default function CreateEventPage() {
       )}
 
       <div className='common-container font-sans form-container'>
-        <div className='border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-[#D0DFDE]  '>
-          {' '}
+        <div className='border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-[#D0DFDE]'>
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
               {renderStep()}

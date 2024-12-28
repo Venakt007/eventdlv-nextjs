@@ -25,7 +25,6 @@ const EventCard = ({ event }) => {
     dateIcon,
     currencyIcon,
   }
-  console.log(event)
 
   const getEventPrice = () => {
     // Check if the event is paid

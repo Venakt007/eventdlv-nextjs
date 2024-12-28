@@ -96,6 +96,25 @@ export default function Step6Preview() {
                 )}
               </ul>
             </div>
+            <div>
+              <h3 className='text-lg sm:text-xl'>Utilities</h3>
+              <ul className='list-none mt-2'>
+                {formData?.utilities?.length ? (
+                  formData.utilities.map((item, index) => (
+                    <li key={index} className='flex items-center'>
+                      <Image
+                        src={providingIcon}
+                        alt='Providing Icon'
+                        className='mr-2 w-5 h-5'
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))
+                ) : (
+                  <li>No Utilities provided.</li>
+                )}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -148,7 +167,7 @@ export default function Step6Preview() {
                   className='mr-2 w-6 h-6'
                 />
                 <span className='text-2xl font-normal'>
-                  ₹{formData?.ticketInfo?.[0]?.price || 'N/A'}
+                  {formData?.ticketInfo?.[0]?.price || 'Free'}
                 </span>
               </div>
               <button className='bg-orange-500 text-white p-2 sm:p-3 rounded-lg'>

@@ -21,6 +21,8 @@ const OrgEvent = () => {
     error,
   } = useGetAllEventByOrgId(user?.organiser?._id)
 
+  console.log(eventsData)
+
   if (isLoading) {
     return (
       <div className='flex items-center justify-center min-h-screen'>
