@@ -58,6 +58,8 @@ export const getEventByOrgId = async (organiserId) => {
 
 // CreateEvent
 export const createEvent = async (data) => {
+  console.log(data)
+
   const transformedData = transformEventData(data)
   const formData = new FormData()
   Object.keys(transformedData).forEach((key) => {
@@ -99,6 +101,16 @@ export const createEvent = async (data) => {
     const response = await axios.post(`${API_URL}/createEvent`, formData, {
       withCredentials: true,
       ...config,
+    })
+    return response.data
+  })
+}
+
+// Get All Events By Organiser ID
+export const getAllEventById = async (id) => {
+  return await handleApiCall(async () => {
+    const response = await axios.get(`${API_URL}/orgEvents/${id}`, {
+      withCredentials: true,
     })
     return response.data
   })

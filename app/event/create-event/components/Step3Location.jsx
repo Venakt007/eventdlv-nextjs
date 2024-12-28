@@ -15,7 +15,7 @@ export default function Step3Location() {
       {isOffline ? (
         <>
           <div>
-            <Label htmlFor='eventVenue.name'>Venue Name</Label>
+            <Label htmlFor='eventVenue.name'>Venue Name *</Label>
             <Input id='eventVenue.name' {...register('eventVenue.name')} />
             {errors.eventVenue?.name && (
               <p className='text-red-500'>{errors.eventVenue.name.message}</p>
@@ -23,7 +23,7 @@ export default function Step3Location() {
           </div>
           <div>
             <Label htmlFor='eventVenue.streetLine1'>
-              Street Address Line 1
+              Street Address Line 1 *
             </Label>
             <Input
               id='eventVenue.streetLine1'
@@ -37,7 +37,7 @@ export default function Step3Location() {
           </div>
           <div>
             <Label htmlFor='eventVenue.streetLine2'>
-              Street Address Line 2
+              Street Address Line 2 *
             </Label>
             <Input
               id='eventVenue.streetLine2'
@@ -52,7 +52,7 @@ export default function Step3Location() {
         </>
       ) : (
         <div>
-          <Label htmlFor='eventUrl'>Online Event URL*</Label>
+          <Label htmlFor='eventUrl'>Online Event URL *</Label>
           <Input
             id='eventUrl'
             {...register('eventUrl')}
@@ -67,7 +67,7 @@ export default function Step3Location() {
         </div>
       )}
       <div>
-        <Label htmlFor='city'>City</Label>
+        <Label htmlFor='city'>City *</Label>
         <Input id='city' {...register('city')} />
         {errors.city && <p className='text-red-500'>{errors.city.message}</p>}
       </div>

@@ -65,7 +65,7 @@ const EventDetails = ({ params }) => {
     )
   }
 
-  console.log(eventData)
+  console.log(eventData.mapLocation)
 
   if (!eventData) {
     return (
@@ -573,7 +573,7 @@ const EventDetails = ({ params }) => {
                   )}
                 </ul>
               </div>
-              <GoogleMap locationLink={maplocation} />
+              <GoogleMap locationLink={eventData.mapLocation} />
             </div>
           </div>
         </div>

@@ -51,33 +51,104 @@ export const MAX_FILE_SIZE = 1024 * 1024 * 5
 export const eventSchema = z.object({
   title: z
     .string()
-    .min(1, 'Title is required.')
-    .min(5, 'Title must be at least 5 characters long.')
-    .max(100, 'Title must be at most 100 characters long.'),
-  category: z.string().min(1, 'Category is required.'),
+    .optional()
+    .transform((val) => val || '')
+    .refine((val) => val.length >= 5, {
+      message: 'Title must be at least 5 characters long.',
+    })
+    .refine((val) => val.length <= 100, {
+      message: 'Title must be at most 100 characters long.',
+    }),
+
+  category: z
+    .string()
+    .min(1, 'Category is required')
+    .transform((val) => val || ''),
+
   description: z
     .string()
-    .min(1, 'Description is required.')
-    .min(20, 'Description must be at least 20 characters long.')
-    .max(1000, 'Description must be at most 1000 characters long.'),
-  hashtags: z.array(z.string()).optional(),
+    .optional()
+    .transform((val) => val || '')
+    .refine((val) => val.length >= 20, {
+      message: 'Description must be at least 20 characters long.',
+    })
+    .refine((val) => val.length <= 1000, {
+      message: 'Description must be at most 1000 characters long.',
+    }),
+
+  hashtags: z
+    .array(z.string())
+    .optional()
+    .refine((tags) => tags && tags.length >= 1, {
+      message: 'At least 1 hashtag is required',
+    })
+    .refine((tags) => tags && tags.length <= 5, {
+      message: 'Maximum of 5 hashtags allowed',
+    })
+    .refine((tags) => tags && tags.every((tag) => tag.length <= 20), {
+      message: 'Each hashtag must be 20 characters or less',
+    })
+    .refine((tags) => tags && new Set(tags).size === tags.length, {
+      message: 'Duplicate hashtags are not allowed',
+    }),
   bannerImage: z
-    .any()
-    .refine((files) => {
-      return files?.[0]?.size <= MAX_FILE_SIZE
-    }, `Max image size is 5MB.`)
+    .array(
+      z.object({
+        url: z.string().url('Invalid image URL'),
+        type: z.enum(['image', 'video']),
+      })
+    )
+    .nonempty('Banner image is required'),
+  eventStartDate: z
+    .string()
+    .min(1, 'Start date is required')
     .refine(
-      (files) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
-      'Only .jpg, .jpeg, .png and .webp formats are supported.'
+      (val) => {
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+        const selectedDate = new Date(val)
+        selectedDate.setHours(0, 0, 0, 0)
+        return selectedDate >= today
+      },
+      { message: 'Start date must be today or a future date' }
     ),
-  eventStartDate: z.string().min(1, 'Start date is required'),
-  eventEndDate: z.string().min(1, 'End date is required'),
+
+  eventEndDate: z
+    .string()
+    .min(1, 'End date is required')
+    .refine(
+      (val, ctx) => {
+        // Defensive checks
+        if (!ctx || !ctx.parent) return true
+
+        const startDate = ctx.parent.eventStartDate
+        if (!startDate) return true
+
+        const parsedStartDate = new Date(startDate)
+        const parsedEndDate = new Date(val)
+
+        // Check if dates are valid
+        if (
+          isNaN(parsedStartDate.getTime()) ||
+          isNaN(parsedEndDate.getTime())
+        ) {
+          return false
+        }
+
+        parsedStartDate.setHours(0, 0, 0, 0)
+        parsedEndDate.setHours(0, 0, 0, 0)
+
+        return parsedEndDate >= parsedStartDate
+      },
+      { message: 'End date must be on or after the start date' }
+    ),
+
   isOffline: z.boolean(),
   isPaid: z.boolean(),
   contactPhone: z
     .string()
-    .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits')
-    .or(z.literal('')),
+    .min(1, 'Contact phone is required')
+    .regex(/^[0-9]{10}$/, 'Phone number must be 10 digits'),
   contactEmail: z
     .string()
     .email('Invalid email address')
@@ -108,7 +179,10 @@ export const eventSchema = z.object({
     streetLine2: z.string().min(5, 'street Line 2 is required.'),
   }),
   mapLocation: z.string().optional(),
-  city: z.string().min(5, 'City is required.'),
+  city: z
+    .string()
+    .min(1, 'City is required ')
+    .max(255, 'City must be 255 characters or less'),
   eventUrl: z
     .string()
     .url('Please enter a valid URL')
@@ -117,7 +191,6 @@ export const eventSchema = z.object({
       'URL must start with http:// or https://'
     )
     .refine((url) => url.length <= 2048, 'URL is too long'),
-  city: z.string().max(255, 'City must be 255 characters or less'),
   itemsToCarry: z.array(z.string()).optional(),
   arrangementDetails: z.array(z.string()).optional(),
   utilities: z.array(z.string()).optional(),

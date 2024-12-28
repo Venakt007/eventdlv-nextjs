@@ -4,11 +4,13 @@ import React from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useGetEventById } from '@/api/react-query/queries'
 import Loader2 from '@/components/ui/Loader2'
+import { clearEventFromLocalStorage } from '@/store/LocalStorage'
 
 const EventSuccessPage = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const eventId = searchParams.get('eventId')
+  clearEventFromLocalStorage()
 
   const { data: eventData, isLoading, error } = useGetEventById(eventId)
 

@@ -14,17 +14,18 @@ import { FaCamera, FaVideo, FaTrashAlt } from 'react-icons/fa'
 import { GoUpload } from 'react-icons/go'
 import { toast } from 'sonner'
 
-const MAX_FILE_SIZE = 2 * 1024 * 1024
+const MAX_FILE_SIZE = 2 * 1024 * 1024 // 2MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const ACCEPTED_VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/ogg']
 
 export default function Step1BasicInfo({ categories }) {
   const {
     control,
-    register,
-    formState: { errors, touchedFields },
+    formState: { errors },
     setValue,
-    getValues,
+    trigger,
+    watch,
+    clearErrors,
   } = useFormContext()
 
   const {
@@ -36,24 +37,32 @@ export default function Step1BasicInfo({ categories }) {
     name: 'bannerImage',
   })
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
+  // Watch field values
+  const watchedTitle = watch('title')
+  const watchedDescription = watch('description')
 
+  const validateFile = (file) => {
+    if (!file) return 'Banner image is required.'
+
+    // Check file size
+    if (file.size > MAX_FILE_SIZE) {
+      return 'File size exceeds the maximum limit of 2MB.'
+    }
+
+    // Check file type
     const isImage = ACCEPTED_IMAGE_TYPES.includes(file.type)
     const isVideo = ACCEPTED_VIDEO_TYPES.includes(file.type)
 
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error('File size exceeds the maximum limit of 2MB.')
-      return
+    if (!isImage && !isVideo) {
+      return 'Invalid file type. Only JPEG, PNG, WebP, MP4, WebM, or OGG formats are supported.'
     }
 
-    if (!isImage && !isVideo) {
-      toast.error(
-        'Invalid file type. Please select an image (JPEG, PNG, WebP) or video (MP4, WebM, OGG).'
-      )
-      return
-    }
+    return true
+  }
+
+  const handleFileChange = (onChange) => (e) => {
+    const file = e.target.files?.[0]
+    const validationResult = validateFile(file)
 
     if (file) {
       const reader = new FileReader()
@@ -65,77 +74,121 @@ export default function Step1BasicInfo({ categories }) {
       reader.readAsDataURL(file)
     }
 
-    const fileURL = URL.createObjectURL(file)
-    const newMedia = {
-      url: fileURL,
+    if (validationResult === true) {
+      // Clear previous media
+      removeMedia(0)
+
+      // Create file object for form
+      const fileObject = {
+        file,
+        type: ACCEPTED_IMAGE_TYPES.includes(file.type) ? 'image' : 'video',
+        url: URL.createObjectURL(file),
+      }
+
+      onChange(fileObject)
+      setValue('bannerImage', [fileObject])
+      trigger('bannerImage')
+    } else {
+      // Show error toast
+      toast.error(validationResult)
+
+      // Clear the file input
+      e.target.value = ''
+
+      // Reset the field
+      onChange(null)
+      setValue('bannerImage', [])
     }
-
-    appendMedia(newMedia)
-    setValue('bannerImage', [newMedia])
-  }
-
-  const handleRemoveMedia = (id) => {
-    removeMedia(0)
-    localStorage.removeItem('bannerImage')
-    setValue('bannerImage', [])
   }
 
   return (
     <div className='space-y-4'>
       <div className='border rounded-lg p-6 text-center bg-white'>
-        <div className='flex flex-col items-center justify-center border-dashed border-2 border-gray-300 rounded-lg h-80 w-full'>
-          {bannerImage.length === 0 ? (
-            <>
-              <div className='flex items-center justify-center space-x-4'>
-                <FaCamera size={45} className='text-gray-500' />
-                <FaVideo size={50} className='text-gray-500' />
-              </div>
-              <p className='mt-4 text-gray-800'>Drag and drop a file</p>
-              <p className='text-gray-400 text-sm sm:text-sm lg:text-lg'>
-                Drag and drop or select an image or video file.
-              </p>
-              <label
-                htmlFor='file-upload'
-                className='mt-4 p-5 cursor-pointer text-gray-700 rounded-lg border-gray-700 border-2 flex items-center justify-center space-x-2'
-              >
-                <span className='flex items-center'>
-                  <GoUpload size={30} className='text-gray-500 mr-2' />
-                  Upload Media
-                </span>
-                <input
-                  id='file-upload'
-                  type='file'
-                  onChange={handleFileChange}
-                  accept='image/jpeg,image/png,image/webp,video/mp4,video/webm,video/ogg'
-                  style={{ display: 'none' }}
-                />
-              </label>
-            </>
-          ) : (
-            <div className='relative h-full w-full'>
-              {bannerImage[0].type === 'video' ? (
-                <video
-                  src={bannerImage[0].url}
-                  controls
-                  className='h-full w-full object-cover rounded-lg'
-                />
+        <Controller
+          name='bannerImage'
+          control={control}
+          render={({ field: { value, onChange } }) => (
+            <div
+              className={`
+                flex flex-col items-center justify-center 
+                border-dashed border-2 rounded-lg h-80 w-full
+                ${errors.bannerImage ? 'border-red-500' : 'border-gray-300'}
+              `}
+            >
+              {!value || value.length === 0 ? (
+                <>
+                  <div className='flex items-center justify-center space-x-4'>
+                    <FaCamera size={45} className='text-gray-500' />
+                    <FaVideo size={50} className='text-gray-500' />
+                  </div>
+                  <p className='mt-4 text-gray-800'>Drag and drop a file</p>
+                  <p className='text-gray-400 text-sm sm:text-sm lg:text-lg'>
+                    Drag and drop or select an image or video file.
+                  </p>
+                  <label
+                    htmlFor='file-upload'
+                    className='mt-4 p-5 cursor-pointer text-gray-700 rounded-lg border-gray-700 border-2 flex items-center justify-center space-x-2'
+                  >
+                    <span className='flex items-center'>
+                      <GoUpload size={30} className='text-gray-500 mr-2' />
+                      Upload Media
+                    </span>
+                    <input
+                      id='file-upload'
+                      type='file'
+                      onChange={handleFileChange(onChange)}
+                      accept='image/jpeg,image/png,image/webp,video/mp4,video/webm,video/ogg'
+                      style={{ display: 'none' }}
+                    />
+                  </label>
+                </>
               ) : (
-                <img
-                  src={bannerImage[0].url}
-                  alt='Uploaded Preview'
-                  className='h-full w-full object-cover rounded-lg'
-                />
+                <div className='relative h-full w-full'>
+                  {value[0].type === 'video' ? (
+                    <video
+                      src={value[0].url}
+                      controls
+                      className='h-full w-full object-cover rounded-lg'
+                    />
+                  ) : (
+                    <img
+                      src={value[0].url}
+                      alt='Uploaded Preview'
+                      className='h-full w-full object-cover rounded-lg'
+                    />
+                  )}
+                  <button
+                    type='button'
+                    onClick={() => {
+                      onChange(null)
+                      setValue('bannerImage', [])
+                    }}
+                    className='absolute top-2 right-2 bg-gray-700 text-white p-2 rounded-full shadow-lg hover:bg-red-500 border-white border-2'
+                  >
+                    <FaTrashAlt />
+                  </button>
+                </div>
               )}
-              <button
-                onClick={() => handleRemoveMedia(bannerImage[0].id)}
-                className='absolute top-2 right-2 bg-gray-700 text-white p-2 rounded-full shadow-lg hover:bg-red-500 border-white border-2'
-              >
-                <FaTrashAlt />
-              </button>
             </div>
           )}
-        </div>{' '}
-        {touchedFields.bannerImage && errors.bannerImage && (
+          rules={{
+            validate: {
+              required: (value) =>
+                (value && value.length > 0) || 'Banner image is required.',
+              fileType: (value) => {
+                if (!value || value.length === 0)
+                  return 'Banner image is required.'
+                const file = value[0].file
+                return (
+                  validateFile(file) === true || 'Invalid file type or size.'
+                )
+              },
+            },
+          }}
+        />
+
+        {/* Display errors */}
+        {errors.bannerImage && (
           <p className='text-red-500 text-sm mt-1'>
             {errors.bannerImage.message}
           </p>
@@ -143,28 +196,54 @@ export default function Step1BasicInfo({ categories }) {
       </div>
 
       <div>
-        <Label htmlFor='title'>Event Title</Label>
+        <Label htmlFor='title'>Event Title *</Label>
         <Controller
           name='title'
           control={control}
-          render={({ field }) => <Input id='title' {...field} />}
+          render={({ field }) => (
+            <div className='relative'>
+              <Input
+                id='title'
+                {...field}
+                onChange={(e) => {
+                  field.onChange(e)
+                  // Clear errors if input becomes valid
+                  if (e.target.value.length >= 5) {
+                    clearErrors('title')
+                  }
+                }}
+                className={errors.title ? 'border-red-500' : ''}
+              />
+              {/* Character count */}
+              <span className='absolute right-2 bottom-2 text-xs text-gray-500'>
+                {field.value?.length || 0}/100
+              </span>
+            </div>
+          )}
         />
-        {touchedFields.title && errors.title && (
+        {errors.title && (
           <p className='text-red-500 text-sm mt-1'>{errors.title.message}</p>
         )}
       </div>
       <div>
-        <Label htmlFor='category'>Category</Label>
+        <Label htmlFor='category'>Category *</Label>
         <Controller
           name='category'
           control={control}
           render={({ field }) => (
             <Select
-              onValueChange={field.onChange}
-              className='bg-white'
-              defaultValue={field.value}
+              onValueChange={(value) => {
+                field.onChange(value)
+                // Clear errors when a valid selection is made
+                clearErrors('category')
+              }}
+              value={field.value}
             >
-              <SelectTrigger className='bg-white'>
+              <SelectTrigger
+                className={`bg-white ${
+                  errors.category ? 'border-red-500' : ''
+                }`}
+              >
                 <SelectValue placeholder='Select a category' />
               </SelectTrigger>
               <SelectContent>
@@ -181,71 +260,123 @@ export default function Step1BasicInfo({ categories }) {
             </Select>
           )}
         />
-        {touchedFields.category && errors.category && (
+        {errors.category && (
           <p className='text-red-500 text-sm mt-1'>{errors.category.message}</p>
         )}
       </div>
       <div>
-        <Label htmlFor='description'>Description</Label>
+        <Label htmlFor='description'>Description *</Label>
         <Controller
           name='description'
           control={control}
-          render={({ field }) => <Textarea id='description' {...field} />}
+          render={({ field }) => (
+            <div className='relative'>
+              <Textarea
+                id='description'
+                {...field}
+                onChange={(e) => {
+                  field.onChange(e)
+                  // Clear errors if input becomes valid
+                  if (e.target.value.length >= 20) {
+                    clearErrors('description')
+                  }
+                }}
+                className={errors.description ? 'border-red-500' : ''}
+              />
+              {/* Character count */}
+              <span className='absolute right-2 bottom-2 text-xs text-gray-500'>
+                {field.value?.length || 0}/1000
+              </span>
+            </div>
+          )}
         />
-        {touchedFields.description && errors.description && (
+        {errors.description && (
           <p className='text-red-500 text-sm mt-1'>
             {errors.description.message}
           </p>
         )}
       </div>
 
-      <EventForm />
+      <EventHashtags />
     </div>
   )
 }
 
-const EventForm = () => {
-  const { control } = useFormContext()
+const EventHashtags = () => {
+  const {
+    control,
+    watch,
+    formState: { errors },
+  } = useFormContext()
+
   const {
     fields: eventHashtags,
     append: appendTag,
     remove: removeTag,
   } = useFieldArray({
     control,
-    name: 'eventHashtags',
+    name: 'hashtags',
   })
 
-  // Handle input for adding new hashtags
+  // Watch hashtags for dynamic rendering
+  const watchedHashtags = watch('hashtags')
+
   const handleHashtagInput = (e) => {
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault()
       const value = e.target.value.trim()
-      if (value && !eventHashtags.some((tag) => tag.value === value)) {
-        appendTag({ value }) // Append as an object
-        e.target.value = '' // Clear input
+
+      // Basic validation before adding
+      if (value) {
+        // Remove # if user adds it
+        const cleanedTag = value.replace(/^#/, '')
+
+        // Check for duplicates
+        if (!watchedHashtags?.includes(cleanedTag)) {
+          // Limit hashtags to a reasonable number (e.g., 5)
+          if (watchedHashtags?.length >= 5) {
+            toast.error('Maximum of 5 hashtags allowed')
+            return
+          }
+
+          appendTag(cleanedTag)
+          e.target.value = '' // Clear input
+        } else {
+          toast.error('This hashtag already exists')
+        }
       }
     }
   }
 
-  // Select predefined hashtags
   const selectPredefinedHashtag = (tag) => {
-    if (!eventHashtags.some((field) => field.value === tag)) {
-      appendTag({ value: tag }) // Append as an object
+    // Remove # if present
+    const cleanedTag = tag.replace(/^#/, '')
+
+    if (!watchedHashtags?.includes(cleanedTag)) {
+      // Check hashtag limit
+      if (watchedHashtags?.length >= 5) {
+        toast.error('Maximum of 5 hashtags allowed')
+        return
+      }
+
+      appendTag(cleanedTag)
+    } else {
+      toast.error('This hashtag already exists')
     }
   }
 
   return (
     <div>
-      <label className='block mb-2'>Hashtags:</label>
+      <label className='block mb-2'>Hashtags *</label>
 
       {/* Display Current Hashtags */}
       <div className='flex flex-wrap'>
-        {eventHashtags.map((field, idx) => (
+        {watchedHashtags?.map((tag, idx) => (
           <div
-            key={field.id || idx} // Add fallback key in case `id` isn't available
+            key={idx}
             className='bg-green-200 px-2 py-1 rounded-full mr-2 mb-2 flex items-center'
           >
-            #{field.value}
+            #{tag}
             <button
               type='button'
               onClick={() => removeTag(idx)}
@@ -258,12 +389,20 @@ const EventForm = () => {
       </div>
 
       {/* Input for Adding New Hashtag */}
-      <input
-        type='text'
-        placeholder='Add new hashtag'
-        className='border p-2 w-full mb-3'
-        onKeyDown={handleHashtagInput}
-      />
+      <div className='relative'>
+        <input
+          type='text'
+          placeholder='Add new hashtag'
+          className={`
+            border p-2 w-full mb-3
+            ${errors.hashtags ? 'border-red-500' : 'border-gray-300'}
+          `}
+          onKeyDown={handleHashtagInput}
+        />
+        {errors.hashtags && (
+          <p className='text-red-500 text-sm mb-1'>{errors.hashtags.message}</p>
+        )}
+      </div>
 
       {/* Predefined Hashtags */}
       <div className='flex flex-wrap mb-3'>
@@ -277,6 +416,13 @@ const EventForm = () => {
           </div>
         ))}
       </div>
+
+      {/* Optional: Show total hashtags */}
+      {watchedHashtags && (
+        <p className='text-xs text-gray-500'>
+          {watchedHashtags.length}/5 hashtags
+        </p>
+      )}
     </div>
   )
 }

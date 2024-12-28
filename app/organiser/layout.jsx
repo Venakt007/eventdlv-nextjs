@@ -34,8 +34,8 @@ const OrganizerLayout = ({ children, centerContent = false }) => {
       <div className='flex min-h-screen'>
         <OrganiserSidebar />
         <div
-          className={`flex flex-1 min-h-screen px-5 py-5 ${
-            user.userType === 'orgInreview' ? 'justify-center items-top' : ''
+          className={`main-content ${
+            user.userType === 'orgInreview' ? '' : ''
           }`}
         >
           <div>{children}</div>

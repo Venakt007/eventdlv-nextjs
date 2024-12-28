@@ -10,7 +10,7 @@ export const getEventFromLocalStorage = () => {
 export const clearEventFromLocalStorage = () => {
   localStorage.removeItem('eventData')
   localStorage.removeItem('currentStep')
-  localStorage.removeItem('eventBannerImage')
+  localStorage.removeItem('bannerImage')
 }
 
 export const saveCurrentStepToLocalStorage = (step) => {

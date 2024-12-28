@@ -26,6 +26,30 @@ const EventCard = ({ event }) => {
     currencyIcon,
   }
 
+  const getEventPrice = () => {
+    // Check if the event is paid
+    if (event.isPaid) {
+      // Check price range first
+      if (
+        event.priceRange &&
+        (event.priceRange.min > 0 || event.priceRange.max > 0)
+      ) {
+        return `${event.priceRange.min.toFixed(2)}`
+      }
+
+      // Check ticket info if available
+      if (event.ticketInfo && event.ticketInfo.length > 0) {
+        return `${event.ticketInfo[0].price || 'Free'}`
+      }
+
+      // Fallback for paid events
+      return 'Paid Event'
+    }
+
+    // If not a paid event
+    return 'Free'
+  }
+
   return (
     <div
       className={`group-component bg-white rounded-lg shadow-md overflow-hidden`}
@@ -75,7 +99,7 @@ const EventCard = ({ event }) => {
             alt='Currency Icon'
             className='mr-1'
           />
-          <span>{event.ticketInfo[0].price}</span>
+          <span>{getEventPrice()}</span>
         </div>
         <div className='event-group-icons flex items-center space-x-2'>
           <div className='cursor-pointer transition-transform duration-300 hover:scale-110 rounded-full '>
