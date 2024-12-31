@@ -24,6 +24,8 @@ export const handleApiCall = async (apiFunction, ...args) => {
   try {
     return await apiFunction(...args)
   } catch (error) {
+    console.log(error)
+
     if (error.response?.status === 401) {
       try {
         await refreshToken()
@@ -33,6 +35,6 @@ export const handleApiCall = async (apiFunction, ...args) => {
         throw refreshError
       }
     }
-    throw error.response.data
+    throw error
   }
 }

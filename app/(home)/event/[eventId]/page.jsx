@@ -7,7 +7,6 @@ import { useRouter } from 'next/navigation'
 import { format } from 'date-fns'
 import { toast } from 'sonner'
 import Link from 'next/link'
-import Loader2 from '@/components/ui/Loader2'
 
 import {
   FaInstagram,
@@ -30,6 +29,7 @@ import GoogleMap from '@/components/shared/GoogleMap'
 import { getRandomColorClass } from '@/utils/shared'
 import { CldImage } from 'next-cloudinary'
 import Image from 'next/image'
+import { EventSkeleton } from '@/components/shared/EventSkeleton'
 
 const EventDetails = ({ params }) => {
   const { eventId } = use(params)
@@ -51,9 +51,9 @@ const EventDetails = ({ params }) => {
 
   if (isLoading) {
     return (
-      <div className='flex justify-center items-center h-screen'>
-        <Loader2 />
-      </div>
+      <>
+        <EventSkeleton />
+      </>
     )
   }
 
@@ -64,8 +64,6 @@ const EventDetails = ({ params }) => {
       </div>
     )
   }
-
-  console.log(eventData.mapLocation)
 
   if (!eventData) {
     return (
@@ -96,9 +94,19 @@ const EventDetails = ({ params }) => {
     setIsExpanded(!isExpanded)
   }
 
-  const dateValue = new Date(eventStartDate)
-  if (isNaN(dateValue.getTime())) {
-    return <span>Invalid date</span>
+  const formatSafeDate = (dateString) => {
+    try {
+      const dateValue = new Date(dateString)
+
+      if (isNaN(dateValue.getTime())) {
+        return null
+      }
+
+      return format(dateValue, 'EEEE, MMM d, yyyy h:mm a')
+    } catch (err) {
+      console.error('Error formatting date:', err)
+      return null
+    }
   }
 
   const handleBooking = () => {
@@ -299,14 +307,18 @@ const EventDetails = ({ params }) => {
                 />
                 <h3 className='text-lg sm:text-base'>{eventData.category}</h3>
               </div>
-              <div className='flex items-center mb-2 sm:mb-2 text-gray-500'>
-                <Image
-                  src={dateIcon}
-                  alt='Date and Time'
-                  className='ml-2 mr-3 sm:mr-2 w-4 h-4'
-                />
-                <span> {format(dateValue, 'EEEE, MMM d, yyyy h:mm a')}</span>
-              </div>
+
+              {formatSafeDate(eventStartDate) && (
+                <div className='flex items-center mb-2 sm:mb-2 text-gray-500'>
+                  <Image
+                    src={dateIcon}
+                    alt='Date and Time'
+                    className='ml-2 mr-3 sm:mr-2 w-4 h-4'
+                  />
+                  <span>{formatSafeDate(eventStartDate)}</span>
+                </div>
+              )}
+
               <div className='flex items-center mb-2 sm:mb-2 text-gray-500'>
                 <Image
                   src={locationIcon}

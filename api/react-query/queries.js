@@ -1,12 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import {
-  createEvent,
-  getAllEventById,
-  getAllPublishedEvents,
-  getEventById,
-} from '../event'
+import { createEvent, getAllPublishedEvents } from '../event'
 import { useMutation } from '@tanstack/react-query'
-import { applyOrganise, applyOrganiser } from '../organiser'
+import { applyOrganiser, getAllEventByOrgId } from '../organiser'
 import { toast } from 'sonner'
 
 //------------------Event Routes Start------------------//
@@ -76,7 +71,7 @@ export const useApplyOrganiser = () => {
 export const useGetAllEventByOrgId = (id) => {
   return useQuery({
     queryKey: ['eventbyorgid', id],
-    queryFn: () => getAllEventById(id),
+    queryFn: () => getAllEventByOrgId(id),
     enabled: !!id,
     onSuccess: (data) => {
       console.log('All Events fetched successfully:', data)

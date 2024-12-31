@@ -43,17 +43,6 @@ export const getEventByTag = async (hashtag) => {
   }
 }
 
-// Get Event By OrganiserId
-export const getEventByOrgId = async (organiserId) => {
-  try {
-    const response = await axios.get(`${API_URL}/orgEvents/${organiserId}`)
-    return response.data
-  } catch (error) {
-    console.error(error)
-    throw error
-  }
-}
-
 // ---------------------Secured API's--------------------------
 
 // CreateEvent
@@ -100,16 +89,6 @@ export const createEvent = async (data) => {
     const response = await axios.post(`${API_URL}/createEvent`, formData, {
       withCredentials: true,
       ...config,
-    })
-    return response.data
-  })
-}
-
-// Get All Events By Organiser ID
-export const getAllEventById = async (id) => {
-  return await handleApiCall(async () => {
-    const response = await axios.get(`${API_URL}/orgEvents/${id}`, {
-      withCredentials: true,
     })
     return response.data
   })
