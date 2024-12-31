@@ -6,7 +6,7 @@ import {
   getEventById,
 } from '../event'
 import { useMutation } from '@tanstack/react-query'
-import { applyOrganise } from '../organiser'
+import { applyOrganise, applyOrganiser } from '../organiser'
 import { toast } from 'sonner'
 
 //------------------Event Routes Start------------------//

@@ -26,8 +26,22 @@ export const transformEventData = (data) => {
     isOffline: data.isOffline ?? true,
     contactPhone: data.contactPhone || '',
     contactEmail: data.contactEmail || '',
-    hashtags: Array.isArray(data.eventHashtags)
-      ? data.eventHashtags.map((hashtag) => hashtag.value.trim())
+    hashtags: Array.isArray(data.hashtags)
+      ? [
+          ...new Set(
+            data.hashtags.map((tag) =>
+              tag.toLowerCase().replace(/^#/, '').trim()
+            )
+          ),
+        ]
+      : typeof data.hashtags === 'string'
+      ? [
+          ...new Set(
+            data.hashtags
+              .split(',')
+              .map((tag) => tag.toLowerCase().replace(/^#/, '').trim())
+          ),
+        ]
       : [],
     isPaid: data.isPaid ?? false,
     totalTickets: data.totalTickets || 0,
