@@ -26,6 +26,7 @@ import DiscardEventDialog from './components/DiscardEventDialog'
 import { useRouter } from 'next/navigation'
 import { useCreateEvent } from '@/api/react-query/queries'
 import Step6Preview from './components/Step6Preview'
+import Loader4 from '@/components/ui/Loading4'
 
 const categories = ['Conference', 'Seminar', 'Workshop', 'Other']
 
@@ -76,7 +77,7 @@ export default function CreateEventPage() {
       const response = await createEvent.mutateAsync(savedEvent)
       toast.success(response.message)
       router.push(`/event/event-success?eventId=${response.data._id}`)
-      dispatch(clearEventData())
+      // dispatch(clearEventData())
     } catch (error) {
       console.error(error)
       toast.error('Failed to create event')
@@ -89,7 +90,6 @@ export default function CreateEventPage() {
     localStorage.removeItem('bannerImage')
     dispatch(clearEventData())
     methods.reset({})
-    setCurrentStep(0)
     toast.info('Event discarded!')
     router.push('/')
   }
@@ -100,12 +100,7 @@ export default function CreateEventPage() {
       case 1:
         return ['bannerImage', 'title', 'category', 'description', 'hashtags']
       case 2:
-        return [
-          'eventStartDate',
-          'eventEndDate',
-          'contactPhone',
-          'contactEmail',
-        ]
+        return ['eventDates', 'contactPhone', 'contactEmail']
       case 3:
         return isOffline
           ? ['city', 'eventVenue', 'mapLocation']
@@ -116,8 +111,7 @@ export default function CreateEventPage() {
               'totalTickets',
               'minTicketsPerBooking',
               'maxTicketsPerBooking',
-              'saleStartDatetime',
-              'saleEndDatetime',
+              'salesDatetime',
               'ticketInfo',
             ]
           : ['totalTickets', 'minTicketsPerBooking', 'maxTicketsPerBooking']
@@ -233,8 +227,19 @@ export default function CreateEventPage() {
                       Save and Next
                     </Button>
                   ) : (
-                    <Button type='submit' onClick={onSubmit}>
-                      Create Event
+                    <Button
+                      type='submit'
+                      onClick={onSubmit}
+                      disabled={createEvent.isLoading}
+                    >
+                      {createEvent.isLoading ? (
+                        <div className='flex items-center'>
+                          <Loader4 className='mr-2' />
+                          Creating Event...
+                        </div>
+                      ) : (
+                        'Create Event'
+                      )}
                     </Button>
                   )}
                 </div>

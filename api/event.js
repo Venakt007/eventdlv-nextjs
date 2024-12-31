@@ -58,9 +58,8 @@ export const getEventByOrgId = async (organiserId) => {
 
 // CreateEvent
 export const createEvent = async (data) => {
-  console.log(data)
-
   const transformedData = transformEventData(data)
+
   const formData = new FormData()
   Object.keys(transformedData).forEach((key) => {
     if (Array.isArray(transformedData[key])) {

@@ -26,7 +26,7 @@ export default function Step4Tickets() {
   return (
     <div className='space-y-4'>
       <div>
-        <Label htmlFor='totalTickets'>Total Tickets</Label>
+        <Label htmlFor='totalTickets'>Total Tickets *</Label>
         <Controller
           name='totalTickets'
           control={control}
@@ -47,19 +47,25 @@ export default function Step4Tickets() {
       </div>
       <div>
         <Label htmlFor='minTicketsPerBooking'>
-          Minimum Tickets Per Booking
+          Minimum Tickets Per Booking *
         </Label>
         <Controller
           name='minTicketsPerBooking'
           control={control}
-          defaultValue={1}
           render={({ field }) => (
-            <Input
-              type='number'
-              id='minTicketsPerBooking'
-              {...field}
-              onChange={(e) => field.onChange(parseInt(e.target.value))}
-            />
+            <div>
+              <Input
+                type='number'
+                id='minTicketsPerBooking'
+                {...field}
+                onChange={(e) => field.onChange(parseInt(e.target.value))}
+              />
+              {watch('totalTickets') && (
+                <p className='text-xs text-gray-500 mt-1'>
+                  Must be between 1 and {watch('totalTickets')} tickets
+                </p>
+              )}
+            </div>
           )}
         />
         {errors.minTicketsPerBooking && (
@@ -70,7 +76,7 @@ export default function Step4Tickets() {
       </div>
       <div>
         <Label htmlFor='maxTicketsPerBooking'>
-          Maximum Tickets Per Booking
+          Maximum Tickets Per Booking *
         </Label>
         <Controller
           name='maxTicketsPerBooking'
@@ -93,36 +99,48 @@ export default function Step4Tickets() {
       {isPaid && !isOnline && (
         <>
           <div>
-            <Label htmlFor='saleStartDatetime'>Sale Start Date</Label>
+            <Label htmlFor='salesDatetime.saleStartDatetime'>
+              Sale Start Date *
+            </Label>
             <Controller
-              name='saleStartDatetime'
+              name='salesDatetime.saleStartDatetime'
               control={control}
+              defaultValue=''
               render={({ field }) => (
                 <Input
                   type='datetime-local'
-                  id='saleStartDatetime'
+                  id='salesDatetime.saleStartDatetime'
                   {...field}
+                  value={field.value || ''}
                 />
               )}
             />
-            {errors.saleStartDatetime && (
+            {errors.salesDatetime?.saleStartDatetime && (
               <p className='text-red-500 text-sm mt-1'>
-                {errors.saleStartDatetime.message}
+                {errors.salesDatetime.saleStartDatetime.message}
               </p>
             )}
           </div>
           <div>
-            <Label htmlFor='saleEndDatetime'>Sale End Date</Label>
+            <Label htmlFor='salesDatetime.saleEndDatetime'>
+              Sale End Date *
+            </Label>
             <Controller
-              name='saleEndDatetime'
+              name='salesDatetime.saleEndDatetime'
               control={control}
+              defaultValue=''
               render={({ field }) => (
-                <Input type='datetime-local' id='saleEndDatetime' {...field} />
+                <Input
+                  type='datetime-local'
+                  id='salesDatetime.saleEndDatetime'
+                  {...field}
+                  value={field.value || ''}
+                />
               )}
             />
-            {errors.saleEndDatetime && (
+            {errors.salesDatetime?.saleEndDatetime && (
               <p className='text-red-500 text-sm mt-1'>
-                {errors.saleEndDatetime.message}
+                {errors.salesDatetime.saleEndDatetime.message}
               </p>
             )}
           </div>
@@ -130,22 +148,19 @@ export default function Step4Tickets() {
             <h3 className='text-lg font-semibold mb-2'>Ticket Types</h3>
             {fields.map((field, index) => (
               <div key={field.id} className='space-y-2 mb-4 p-4 border rounded'>
-                <Label htmlFor='maxTicketsPerBooking'>Ticket Type</Label>
-
+                <Label>Ticket Type</Label>
                 <Controller
-                  className='bg-white'
                   name={`ticketInfo.${index}.ticketType`}
                   control={control}
-                  render={({ field }) => (
+                  render={({ field: selectField }) => (
                     <Select
-                      onValueChange={field.onChange}
-                      value={field.value}
-                      className='bg-white'
+                      onValueChange={selectField.onChange}
+                      value={selectField.value}
                     >
-                      <SelectTrigger className='bg-white'>
+                      <SelectTrigger>
                         <SelectValue placeholder='Select ticket type' />
                       </SelectTrigger>
-                      <SelectContent className='font-sans'>
+                      <SelectContent>
                         <SelectItem value='Gold'>Gold</SelectItem>
                         <SelectItem value='Silver'>Silver</SelectItem>
                         <SelectItem value='Platinum'>Platinum</SelectItem>
@@ -158,16 +173,19 @@ export default function Step4Tickets() {
                     {errors.ticketInfo[index].ticketType.message}
                   </p>
                 )}
-                <Label htmlFor='maxTicketsPerBooking'>Total Quantity</Label>
+
+                <Label>Total Quantity</Label>
                 <Controller
                   name={`ticketInfo.${index}.totalQuantity`}
                   control={control}
-                  render={({ field }) => (
+                  render={({ field: quantityField }) => (
                     <Input
                       type='number'
                       placeholder='Total Quantity'
-                      {...field}
-                      onChange={(e) => field.onChange(parseInt(e.target.value))}
+                      {...quantityField}
+                      onChange={(e) =>
+                        quantityField.onChange(parseInt(e.target.value))
+                      }
                     />
                   )}
                 />
@@ -176,17 +194,18 @@ export default function Step4Tickets() {
                     {errors.ticketInfo[index].totalQuantity.message}
                   </p>
                 )}
-                <Label htmlFor='maxTicketsPerBooking'>Total Price</Label>
+
+                <Label>Total Price</Label>
                 <Controller
                   name={`ticketInfo.${index}.price`}
                   control={control}
-                  render={({ field }) => (
+                  render={({ field: priceField }) => (
                     <Input
                       type='number'
                       placeholder='Price'
-                      {...field}
+                      {...priceField}
                       onChange={(e) =>
-                        field.onChange(parseFloat(e.target.value))
+                        priceField.onChange(parseFloat(e.target.value))
                       }
                     />
                   )}
@@ -206,6 +225,7 @@ export default function Step4Tickets() {
                 </Button>
               </div>
             ))}
+
             <Button
               type='button'
               onClick={() =>
@@ -214,6 +234,12 @@ export default function Step4Tickets() {
             >
               Add Ticket Type
             </Button>
+
+            {errors.ticketInfo && (
+              <p className='text-red-500 text-sm mt-1'>
+                {errors.ticketInfo.message}
+              </p>
+            )}
           </div>
         </>
       )}
