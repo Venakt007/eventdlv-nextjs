@@ -4,23 +4,29 @@ import { useSelector } from 'react-redux'
 import { IoSearch } from 'react-icons/io5'
 import { FaLongArrowAltRight, FaBell } from 'react-icons/fa'
 import { MdGroups } from 'react-icons/md'
-// import MetroCityDropdown from '../../../Utils/MetroCityDropdown'
 import backgroundImage from 'assets/bg-images/cover1.png'
 import hostImage from 'assets/illustrations/pablo-stanley.svg'
 import Image from 'next/image'
-// import { useFetchEventBySearch } from '../../../Services/react-query/queries'
-// import { Link } from 'react-router-dom' // Import Link from react-router-dom
-// import { format } from 'date-fns'
+
+import Link from 'next/link'
+import { format } from 'date-fns'
+import MetroCityDropdown from '@/components/shared/MetroCityDropdown'
+import { useSearchEvents } from '@/api/react-query/queries'
 
 export const Hero = () => {
   const user = useSelector((state) => state.auth.user)
 
   const [searchTitle, setSearchTitle] = useState('')
-  // const {
-  //   data: eventData,
-  //   isLoading,
-  //   isError,
-  // } = useFetchEventBySearch(searchTitle)
+
+  const searchByTitle = {
+    title: searchTitle,
+  }
+
+  const {
+    data: eventData,
+    isLoading: isLoading,
+    error: isError,
+  } = useSearchEvents(searchByTitle)
 
   const handleSearchChange = (e) => {
     setSearchTitle(e.target.value)
@@ -33,6 +39,20 @@ export const Hero = () => {
     backgroundRepeat: 'no-repeat',
   }
 
+  const formatSafeDate = (dateString) => {
+    try {
+      const dateValue = new Date(dateString)
+
+      if (isNaN(dateValue.getTime())) {
+        return null
+      }
+
+      return format(dateValue, 'EEEE, MMM d, yyyy h:mm a')
+    } catch (err) {
+      console.error('Error formatting date:', err)
+      return null
+    }
+  }
   return (
     <div className='common-container'>
       <div className='hero-top'>
@@ -74,7 +94,7 @@ export const Hero = () => {
               <span className='hero-location-icon'>
                 {/* Replace with your location icon */}
               </span>
-              {/* <MetroCityDropdown /> */}
+              <MetroCityDropdown />
               <span className='hero-dropdown-icon'>
                 {/* Replace with your dropdown icon */}
               </span>
@@ -82,39 +102,36 @@ export const Hero = () => {
           </div>
 
           {/* Display search results */}
-          {/* {isLoading && <p>Loading events...</p>}
+          {isLoading && <p>Loading events...</p>}
           {isError && <p>Error fetching events.</p>}
-          {eventData && eventData.length > 0 && (
+          {eventData && eventData.data.events.length > 0 && (
             <div className='relative'>
               <div
                 className='absolute mt-2 w-full bg-white shadow-lg rounded-lg z-50 font-sans custom-scrollbar'
                 style={{ maxHeight: '300px', overflowY: 'scroll' }}
               >
-                {eventData.map((event) => (
+                {eventData.data.events.map((event) => (
                   <Link
                     key={event._id}
-                    to={`/events/${event._id}`}
+                    href={`/events/${event._id}`}
                     className='block text-inherit'
                   >
                     <div className='flex items-center bg-gray-100 p-3 rounded-lg hover:bg-[#E7EFEE] transition-colors duration-300 cursor-pointer'>
                       <img
-                        src={event.imageurl}
+                        src={event.bannerImage}
                         alt={event.title}
                         className='w-12 h-12 rounded-full object-cover' // Circular image
                       />
                       <div className='ml-4'>
                         <h3 className='text-lg font-semibold'>{event.title}</h3>
-                        <div className='text-xs text-gray-400'>
+                        {/* <div className='text-xs text-gray-400'>
                           <span>Dignitary: </span>
                           <span className='font-medium'>
                             {event.dignitaryName}
                           </span>
-                        </div>
+                        </div> */}
                         <p className='text-sm text-gray-500'>
-                          {format(
-                            new Date(event.dateandtime),
-                            'EEEE, MMM d, yyyy h:mm a'
-                          )}
+                          {formatSafeDate(event.eventStartDate)}
                         </p>
                       </div>
                     </div>
@@ -122,7 +139,7 @@ export const Hero = () => {
                 ))}
               </div>
             </div>
-          )} */}
+          )}
 
           <p className='hero-para'>
             Create and book events, both online and offline.

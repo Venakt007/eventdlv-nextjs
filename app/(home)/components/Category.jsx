@@ -17,7 +17,7 @@ import BusinessIcon from 'assets/category/Business.svg'
 const categoryStyles = {
   'food-and-drink': 'h-30 text-xl lg:h-50 lg:text-2xl',
   adventure: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  entertainment: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  seminar: 'h-30 text-xl lg:h-50 lg:text-2xl',
   music: 'h-30 text-xl lg:h-50 lg:text-2xl',
   arts: 'h-30 text-xl lg:h-50 lg:text-2xl',
   sports: 'h-30 text-xl lg:h-50 lg:text-2xl',
@@ -57,9 +57,9 @@ const categories = [
     style: 'comedy',
   },
   {
-    name: 'PLAY',
+    name: 'Seminar',
     image: EntertainmentIcon,
-    style: 'entertainment',
+    style: 'seminar',
   },
   {
     name: 'BUSINESS',
@@ -70,7 +70,7 @@ const categories = [
 
 export const Category = () => {
   return (
-    <div className='py-8 px-6 lg:py-8 lg:px-12 bg-white'>
+    <div className='common-container'>
       <h1 className='text-black text-4xl font-light mb-6'>Category</h1>
 
       {/* Large screen: 4 categories per row */}
@@ -109,7 +109,7 @@ export const Category = () => {
               categoryStyles[category.style]
             }`}
           >
-            <p className='font-medium text-center flex-grow'>
+            <p className='koulen-font font-medium text-center flex-grow '>
               <span className='text-orange-500'>"</span>
               {category.name}
               <span className='text-orange-500'>"</span>

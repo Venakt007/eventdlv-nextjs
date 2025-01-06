@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import {
   createEvent,
-  getAllEventById,
   getAllPublishedEvents,
   getEventById,
+  likeEvent,
 } from '../event'
 import { useMutation } from '@tanstack/react-query'
-import { applyOrganise, applyOrganiser } from '../organiser'
+import { applyOrganiser, getAllEventByOrgId } from '../organiser'
 import { toast } from 'sonner'
 
 //------------------Event Routes Start------------------//
@@ -39,6 +39,33 @@ export const useGetAllPublisedEvent = (filters) => {
   })
 }
 
+// Get Search Events
+export const useSearchEvents = (filterParams) => {
+  return useQuery({
+    queryKey: ['publishedEvents', filterParams],
+    queryFn: () => {
+      if (
+        !filterParams ||
+        !filterParams.title ||
+        filterParams.title.trim().length === 0
+      ) {
+        return Promise.resolve([])
+      }
+      return getAllPublishedEvents(filterParams)
+    },
+    enabled:
+      !!filterParams &&
+      !!filterParams.title &&
+      filterParams.title.trim().length > 0,
+    onSuccess: (data) => {
+      console.log('Published events fetched successfully:', data)
+    },
+    onError: (error) => {
+      console.error('Error fetching published events:', error)
+    },
+  })
+}
+
 // Event By ID
 export const useGetEventById = (id) => {
   return useQuery({
@@ -50,6 +77,19 @@ export const useGetEventById = (id) => {
     },
     onError: (error) => {
       console.error('Error fetching Event:', error)
+    },
+  })
+}
+
+// Use Like Event *******{Secured}*******
+export const useLikeEvent = () => {
+  return useMutation({
+    mutationFn: (eventId) => likeEvent(eventId),
+    onSuccess: (data) => {
+      console.log('Event liked successfully:', data)
+    },
+    onError: (error) => {
+      console.error('Error liking Event:', error)
     },
   })
 }
@@ -76,7 +116,7 @@ export const useApplyOrganiser = () => {
 export const useGetAllEventByOrgId = (id) => {
   return useQuery({
     queryKey: ['eventbyorgid', id],
-    queryFn: () => getAllEventById(id),
+    queryFn: () => getAllEventByOrgId(id),
     enabled: !!id,
     onSuccess: (data) => {
       console.log('All Events fetched successfully:', data)

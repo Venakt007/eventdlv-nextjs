@@ -1,7 +1,7 @@
 import axios from 'axios'
+import { handleApiCall } from './apiUtils'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/user'
-import { handleApiCall } from './apiUtils'
 
 // Login
 export const login = async (email, password) => {

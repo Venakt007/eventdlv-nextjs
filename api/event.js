@@ -9,22 +9,18 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/event'
 // All Events (Published/not Disabled)
 export const getAllPublishedEvents = async (filters) => {
   const queryParams = new URLSearchParams(filters).toString()
-  const response = await axios.get(
-    `${API_URL}/allPublisedEvents?${queryParams}`,
-    {
-      withCredentials: true,
-    }
-  )
+  const response = await axios.get(`${API_URL}/getevents?${queryParams}`, {
+    withCredentials: true,
+  })
   return response.data
 }
 
 // Get Event By Id
 export const getEventById = async (id) => {
   try {
-    const response = await axios.get(`${API_URL}/eventById/${id}`, {
+    const response = await axios.get(`${API_URL}/getevents?id=${id}`, {
       withCredentials: true,
     })
-
     return response.data.data
   } catch (error) {
     console.error(error)
@@ -36,17 +32,6 @@ export const getEventById = async (id) => {
 export const getEventByTag = async (hashtag) => {
   try {
     const response = await axios.get(`${API_URL}/hashtag/${hashtag}`)
-    return response.data
-  } catch (error) {
-    console.error(error)
-    throw error
-  }
-}
-
-// Get Event By OrganiserId
-export const getEventByOrgId = async (organiserId) => {
-  try {
-    const response = await axios.get(`${API_URL}/orgEvents/${organiserId}`)
     return response.data
   } catch (error) {
     console.error(error)
@@ -105,12 +90,16 @@ export const createEvent = async (data) => {
   })
 }
 
-// Get All Events By Organiser ID
-export const getAllEventById = async (id) => {
+// Like an event
+export const likeEvent = async (eventId) => {
   return await handleApiCall(async () => {
-    const response = await axios.get(`${API_URL}/orgEvents/${id}`, {
-      withCredentials: true,
-    })
+    const response = await axios.put(
+      `${API_URL}/like/${eventId}`,
+      {},
+      {
+        withCredentials: true,
+      }
+    )
     return response.data
   })
 }

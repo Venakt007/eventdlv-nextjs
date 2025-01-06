@@ -12,6 +12,7 @@ import EventList from './components/EventList'
 import Head from 'next/head'
 import { Hero } from './components/Hero'
 import { Category } from './components/Category'
+import { CardSkeleton } from '@/components/shared/CardSkeleton'
 
 function Home() {
   const {
@@ -54,7 +55,7 @@ function Home() {
       <Category />
       <Sidebar title='Upcoming Events'>
         {upcomingloading ? (
-          <p>Loading events...</p>
+          <CardSkeleton count={6} />
         ) : (
           <EventList events={upcomingEvents} />
         )}
@@ -62,7 +63,7 @@ function Home() {
 
       <Sidebar title='Music Events'>
         {categoryloading ? (
-          <p>Loading events...</p>
+          <CardSkeleton count={6} />
         ) : (
           <EventList events={categoryEvents} />
         )}
@@ -70,7 +71,7 @@ function Home() {
 
       <Sidebar title='Event under 500'>
         {priceloading ? (
-          <p>Loading events...</p>
+          <CardSkeleton count={6} />
         ) : (
           <EventList events={priceEvents} />
         )}

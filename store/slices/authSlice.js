@@ -146,6 +146,9 @@ const authSlice = createSlice({
       state.isAuthenticated = false
       state.pendingVerificationEmail = null
     },
+    updateLikedEvents: (state, action) => {
+      state.user.likedEvent = action.payload
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -281,5 +284,6 @@ const authSlice = createSlice({
   },
 })
 
-export const { clearAuthMessage, logout, routingDone } = authSlice.actions
+export const { clearAuthMessage, logout, routingDone, updateLikedEvents } =
+  authSlice.actions
 export default authSlice.reducer

@@ -24,6 +24,8 @@ export const handleApiCall = async (apiFunction, ...args) => {
   try {
     return await apiFunction(...args)
   } catch (error) {
+    console.log(error)
+
     if (error.response?.status === 401) {
       try {
         await refreshToken()
@@ -33,6 +35,21 @@ export const handleApiCall = async (apiFunction, ...args) => {
         throw refreshError
       }
     }
-    throw error.response.data
+    throw error
+  }
+}
+
+// locationService
+export const getLocationByCoords = async (lat, lon) => {
+  const url = `https://api.opencagedata.com/geocode/v1/json?q=${lat}%2C${lon}&key=eb88828eefe7485a9547b3fa0da61537`
+
+  try {
+    const response = await axios.get(url)
+    const city = response.data.results[0].components.city
+
+    return city
+  } catch (error) {
+    console.error('Error fetching location:', error)
+    throw error
   }
 }
