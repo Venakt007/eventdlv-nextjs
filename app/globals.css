@@ -531,10 +531,36 @@ body {
   flex: 1;
   /* Make location section smaller */
 }
+.hero-search-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
 
 .hero-search-icon {
   font-size: 28px;
   margin-right: 1rem;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 130%;
+  background-color: white;
+  border: 1px solid #ccc;
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdown-item {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
 }
 
 .hero-input {

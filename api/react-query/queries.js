@@ -1,5 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { createEvent, getAllPublishedEvents } from '../event'
+import {
+  createEvent,
+  getAllPublishedEvents,
+  getEventById,
+  likeEvent,
+} from '../event'
 import { useMutation } from '@tanstack/react-query'
 import { applyOrganiser, getAllEventByOrgId } from '../organiser'
 import { toast } from 'sonner'
@@ -34,6 +39,33 @@ export const useGetAllPublisedEvent = (filters) => {
   })
 }
 
+// Get Search Events
+export const useSearchEvents = (filterParams) => {
+  return useQuery({
+    queryKey: ['publishedEvents', filterParams],
+    queryFn: () => {
+      if (
+        !filterParams ||
+        !filterParams.title ||
+        filterParams.title.trim().length === 0
+      ) {
+        return Promise.resolve([])
+      }
+      return getAllPublishedEvents(filterParams)
+    },
+    enabled:
+      !!filterParams &&
+      !!filterParams.title &&
+      filterParams.title.trim().length > 0,
+    onSuccess: (data) => {
+      console.log('Published events fetched successfully:', data)
+    },
+    onError: (error) => {
+      console.error('Error fetching published events:', error)
+    },
+  })
+}
+
 // Event By ID
 export const useGetEventById = (id) => {
   return useQuery({
@@ -45,6 +77,19 @@ export const useGetEventById = (id) => {
     },
     onError: (error) => {
       console.error('Error fetching Event:', error)
+    },
+  })
+}
+
+// Use Like Event *******{Secured}*******
+export const useLikeEvent = () => {
+  return useMutation({
+    mutationFn: (eventId) => likeEvent(eventId),
+    onSuccess: (data) => {
+      console.log('Event liked successfully:', data)
+    },
+    onError: (error) => {
+      console.error('Error liking Event:', error)
     },
   })
 }

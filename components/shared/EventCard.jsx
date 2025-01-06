@@ -11,8 +11,16 @@ import { PiHeartFill } from 'react-icons/pi'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CldImage } from 'next-cloudinary'
+import { useLikeEvent } from '@/api/react-query/queries'
+import { useSelector, useDispatch } from 'react-redux'
+import { toast } from 'sonner'
+import { updateLikedEvents } from '@/store/slices/authSlice'
 
 const EventCard = ({ event }) => {
+  const user = useSelector((state) => state.auth.user)
+  const dispatch = useDispatch()
+  const likeMutation = useLikeEvent()
+
   // Safely truncate text
   const truncateText = (text, wordLimit) => {
     if (!text || typeof text !== 'string') return ''
@@ -25,15 +33,10 @@ const EventCard = ({ event }) => {
   // Safely format date
   const formatEventDate = (dateString) => {
     try {
-      // Parse the date and check if it's valid
       const parsedDate = parseISO(dateString)
-
-      // If date is invalid, return a default string
       if (!isValid(parsedDate)) {
         return 'Date Not Available'
       }
-
-      // Format the valid date
       return format(parsedDate, 'EEEE, MMM d, yyyy h:mm a')
     } catch (error) {
       console.error('Date formatting error:', error)
@@ -93,6 +96,30 @@ const EventCard = ({ event }) => {
     return event?.bannerImage || profileIcon
   }
 
+  const isLiked =
+    user && user.likedEvent ? user.likedEvent.includes(event._id) : false
+
+  const handleLikeEvent = async () => {
+    try {
+      const response = await likeMutation.mutateAsync(event._id)
+      toast.success(response.message)
+
+      if (isLiked) {
+        dispatch(
+          updateLikedEvents(user.likedEvent.filter((id) => id !== event._id))
+        )
+      } else {
+        dispatch(updateLikedEvents([...user.likedEvent, event._id]))
+      }
+    } catch (error) {
+      console.error('Error liking event:', error)
+      toast.error(
+        error.response.data.message ||
+          'Failed to like the event. Please try again.'
+      )
+    }
+  }
+
   return (
     <div
       className={`group-component bg-white rounded-lg shadow-md overflow-hidden`}
@@ -146,8 +173,16 @@ const EventCard = ({ event }) => {
           <span>{getEventPrice()}</span>
         </div>
         <div className='event-group-icons flex items-center space-x-2'>
-          <div className='cursor-pointer transition-transform duration-300 hover:scale-110 rounded-full '>
-            <PiHeartFill className='text-gray-500' size={35} />
+          <div
+            className='cursor-pointer transition-transform duration-300 hover:scale-110 rounded-full'
+            onClick={handleLikeEvent}
+          >
+            <PiHeartFill
+              className={`${isLiked ? 'text-red-500' : 'text-gray-500'} ${
+                likeMutation.isLoading ? 'animate-pulse' : ''
+              }`}
+              size={35}
+            />
           </div>
 
           <Image

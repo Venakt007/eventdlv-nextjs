@@ -60,7 +60,7 @@ const EventDetails = ({ params }) => {
   if (error) {
     return (
       <div className='flex justify-center items-center h-screen'>
-        <p className='text-red-600 text-xl'>Event Not Found: {error.message}</p>
+        <p className='text-center text-xl mt-10'>No events found.</p>
       </div>
     )
   }
@@ -87,6 +87,8 @@ const EventDetails = ({ params }) => {
     city,
     maplocation,
   } = eventData
+
+  console.log(eventData)
 
   const words = description?.split(' ')
 
@@ -331,12 +333,20 @@ const EventDetails = ({ params }) => {
               </div>
               <div className='flex items-center justify-between'>
                 <div className='flex items-center'>
-                  <Image
-                    src={currencyIcon}
-                    alt='Price'
-                    className='mr-2 w-6 h-6'
-                  />
-                  <span className='text-2xl font-normal'>{ticketprice}</span>
+                  {eventData.isPaid ? (
+                    <>
+                      <Image
+                        src={currencyIcon}
+                        alt='Price'
+                        className='mr-2 w-6 h-6'
+                      />
+                      <span className='text-2xl font-normal'>
+                        {ticketprice}
+                      </span>
+                    </>
+                  ) : (
+                    <span className='text-2xl font-normal'>Free</span>
+                  )}
                 </div>
                 {isUpcoming ? (
                   <button
