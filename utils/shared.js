@@ -1,6 +1,6 @@
 // Convert Base64 to File
 export const base64ToFile = (base64String, fileName) => {
-  const arr = base64String.split(',')
+  const arr = base64String.split(",")
   const mime = arr[0].match(/:(.*?);/)[1]
   const bstr = atob(arr[1])
   let n = bstr.length
@@ -14,32 +14,32 @@ export const base64ToFile = (base64String, fileName) => {
 // Trasnform event data for API
 export const transformEventData = (data) => {
   return {
-    title: data.title || 'Untitled Event',
-    description: data.description || 'No description provided.',
-    category: data.category || 'general',
-    eventStartDate: data.eventStartDate
-      ? new Date(data.eventStartDate).toISOString()
+    title: data.title || "Untitled Event",
+    description: data.description || "No description provided.",
+    category: data.category || "general",
+    eventStartDate: data.eventDates.startDate
+      ? new Date(data.eventDates.startDate).toISOString()
       : null,
-    eventEndDate: data.eventEndDate
-      ? new Date(data.eventEndDate).toISOString()
+    eventEndDate: data.eventDates.endDate
+      ? new Date(data.eventDates.endDate).toISOString()
       : null,
     isOffline: data.isOffline ?? true,
-    contactPhone: data.contactPhone || '',
-    contactEmail: data.contactEmail || '',
+    contactPhone: data.contactPhone || "",
+    contactEmail: data.contactEmail || "",
     hashtags: Array.isArray(data.hashtags)
       ? [
           ...new Set(
             data.hashtags.map((tag) =>
-              tag.toLowerCase().replace(/^#/, '').trim()
+              tag.toLowerCase().replace(/^#/, "").trim()
             )
           ),
         ]
-      : typeof data.hashtags === 'string'
+      : typeof data.hashtags === "string"
       ? [
           ...new Set(
             data.hashtags
-              .split(',')
-              .map((tag) => tag.toLowerCase().replace(/^#/, '').trim())
+              .split(",")
+              .map((tag) => tag.toLowerCase().replace(/^#/, "").trim())
           ),
         ]
       : [],
@@ -47,32 +47,32 @@ export const transformEventData = (data) => {
     totalTickets: data.totalTickets || 0,
     minTicketsPerBooking: data.minTicketsPerBooking || 1,
     maxTicketsPerBooking: data.maxTicketsPerBooking || 10,
-    saleStartDatetime: data.saleStartDatetime
-      ? new Date(data.saleStartDatetime).toISOString()
+    saleStartDatetime: data.salesDatetime.saleStartDatetime
+      ? new Date(data.salesDatetime.saleStartDatetime).toISOString()
       : null,
-    saleEndDatetime: data.saleEndDatetime
-      ? new Date(data.saleEndDatetime).toISOString()
+    saleEndDatetime: data.salesDatetime.saleEndDatetime
+      ? new Date(data.salesDatetime.saleEndDatetime).toISOString()
       : null,
-    ticketInfo: data.ticketInfo ? JSON.stringify(data.ticketInfo) : '[]',
+    ticketInfo: data.ticketInfo ? JSON.stringify(data.ticketInfo) : "[]",
     eventVenue: data.eventVenue,
-    mapLocation:
-      `https://maps.google.com?q=${encodeURIComponent(data.eventVenue.name)}` ||
-      '',
-    city: data.city || '',
+    mapLocation: data.mapLocation
+      ? data.mapLocation
+      : `https://maps.google.com?q=${encodeURIComponent(data.eventVenue.name)}`,
+    city: data.city || "",
     itemsToCarry: Array.isArray(data.itemsToCarry)
       ? data.itemsToCarry
-      : typeof data.itemsToCarry === 'string'
-      ? data.itemsToCarry.split(',').map((item) => item.trim())
+      : typeof data.itemsToCarry === "string"
+      ? data.itemsToCarry.split(",").map((item) => item.trim())
       : [],
     arrangementDetails: Array.isArray(data.arrangementDetails)
       ? data.arrangementDetails
-      : typeof data.arrangementDetails === 'string'
-      ? data.arrangementDetails.split(',').map((detail) => detail.trim())
+      : typeof data.arrangementDetails === "string"
+      ? data.arrangementDetails.split(",").map((detail) => detail.trim())
       : [],
     utilities: Array.isArray(data.utilities)
       ? data.utilities
-      : typeof data.utilities === 'string'
-      ? data.utilities.split(',').map((utility) => utility.trim())
+      : typeof data.utilities === "string"
+      ? data.utilities.split(",").map((utility) => utility.trim())
       : [],
   }
 }
@@ -81,18 +81,18 @@ let usedColors = []
 
 export const getRandomColorClass = () => {
   const colors = [
-    'text-red-500',
-    'text-blue-500',
-    'text-green-500',
-    'text-yellow-500',
-    'text-purple-500',
-    'text-pink-500',
-    'text-indigo-500',
-    'text-teal-500',
-    'text-orange-500',
-    'text-gray-500',
-    'text-lime-500',
-    'text-cyan-500',
+    "text-red-500",
+    "text-blue-500",
+    "text-green-500",
+    "text-yellow-500",
+    "text-purple-500",
+    "text-pink-500",
+    "text-indigo-500",
+    "text-teal-500",
+    "text-orange-500",
+    "text-gray-500",
+    "text-lime-500",
+    "text-cyan-500",
   ]
 
   if (usedColors.length === colors.length) {

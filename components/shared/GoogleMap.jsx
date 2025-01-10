@@ -1,21 +1,27 @@
 // GoogleMap.js
-import React from 'react'
+import React from "react"
 
-const GoogleMap = ({ locationLink }) => {
+const GoogleMap = ({ location }) => {
   return (
-    <div className=''>
-      <iframe
-        src={locationLink}
-        width='1200'
-        height='800'
-        style={{ border: 0 }}
-        allowFullScreen
-        loading='lazy'
-        referrerPolicy='no-referrer-when-downgrade'
-        className='w-full h-full'
-        title='Google Map'
-      ></iframe>
-    </div>
+    <>
+      {location ? (
+        <div
+          className="relative w-full h-0"
+          style={{ paddingBottom: "56.25%" }}
+        >
+          {" "}
+          {/* 16:9 Aspect Ratio */}
+          <iframe
+            className="absolute top-0 left-0 w-full h-full"
+            src={location}
+            allowFullScreen
+            title="Map Preview"
+          ></iframe>
+        </div>
+      ) : (
+        <p>No location available to display the map.</p>
+      )}
+    </>
   )
 }
 

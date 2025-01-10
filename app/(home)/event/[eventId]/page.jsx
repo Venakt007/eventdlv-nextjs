@@ -1,12 +1,12 @@
-'use client'
-import React, { useEffect, useState } from 'react'
-import { use } from 'react'
-import Head from 'next/head'
-import { useGetEventById } from '@/api/react-query/queries'
-import { useRouter } from 'next/navigation'
-import { format } from 'date-fns'
-import { toast } from 'sonner'
-import Link from 'next/link'
+"use client"
+import React, { useEffect, useState } from "react"
+import { use } from "react"
+import Head from "next/head"
+import { useGetEventById } from "@/api/react-query/queries"
+import { useRouter } from "next/navigation"
+import { format } from "date-fns"
+import { toast } from "sonner"
+import Link from "next/link"
 
 import {
   FaInstagram,
@@ -14,22 +14,22 @@ import {
   FaGlobe,
   FaCheck,
   FaInfoCircle,
-} from 'react-icons/fa'
-import { FiChevronDown, FiChevronUp } from 'react-icons/fi'
-import locationIcon from 'assets/icons/location1.svg'
-import dateIcon from 'assets/icons/calender1.svg'
-import currencyIcon from 'assets/icons/currency.svg'
-import shareIcon from 'assets/icons/share.svg'
-import ageIcon from 'assets/icons/age.svg'
-import languageIcon from 'assets/icons/language.svg'
-import carryIcon from 'assets/icons/carry.svg'
-import providingIcon from 'assets/icons/providing.svg'
-import categoryIcon from 'assets/icons/category.svg'
-import GoogleMap from '@/components/shared/GoogleMap'
-import { getRandomColorClass } from '@/utils/shared'
-import { CldImage } from 'next-cloudinary'
-import Image from 'next/image'
-import { EventSkeleton } from '@/components/shared/EventSkeleton'
+} from "react-icons/fa"
+import { FiChevronDown, FiChevronUp } from "react-icons/fi"
+import locationIcon from "assets/icons/location1.svg"
+import dateIcon from "assets/icons/calender1.svg"
+import currencyIcon from "assets/icons/currency.svg"
+import shareIcon from "assets/icons/share.svg"
+import ageIcon from "assets/icons/age.svg"
+import languageIcon from "assets/icons/language.svg"
+import carryIcon from "assets/icons/carry.svg"
+import providingIcon from "assets/icons/providing.svg"
+import categoryIcon from "assets/icons/category.svg"
+import GoogleMap from "@/components/shared/GoogleMap"
+import { getRandomColorClass } from "@/utils/shared"
+import { CldImage } from "next-cloudinary"
+import Image from "next/image"
+import { EventSkeleton } from "@/components/shared/EventSkeleton"
 
 const EventDetails = ({ params }) => {
   const { eventId } = use(params)
@@ -59,16 +59,16 @@ const EventDetails = ({ params }) => {
 
   if (error) {
     return (
-      <div className='flex justify-center items-center h-screen'>
-        <p className='text-center text-xl mt-10'>No events found.</p>
+      <div className="flex justify-center items-center h-screen">
+        <p className="text-center text-xl mt-10">No events found.</p>
       </div>
     )
   }
 
   if (!eventData) {
     return (
-      <div className='flex justify-center items-center h-screen'>
-        <p className='text-red-600 text-xl'>Event Not Found</p>
+      <div className="flex justify-center items-center h-screen">
+        <p className="text-red-600 text-xl">Event Not Found</p>
       </div>
     )
   }
@@ -90,7 +90,7 @@ const EventDetails = ({ params }) => {
 
   console.log(eventData)
 
-  const words = description?.split(' ')
+  const words = description?.split(" ")
 
   const toggleExpansion = () => {
     setIsExpanded(!isExpanded)
@@ -104,9 +104,9 @@ const EventDetails = ({ params }) => {
         return null
       }
 
-      return format(dateValue, 'EEEE, MMM d, yyyy h:mm a')
+      return format(dateValue, "EEEE, MMM d, yyyy h:mm a")
     } catch (err) {
-      console.error('Error formatting date:', err)
+      console.error("Error formatting date:", err)
       return null
     }
   }
@@ -116,7 +116,7 @@ const EventDetails = ({ params }) => {
       router.push(`/user/booking/${eventData._id}`)
     } else {
       toast.info(`This event's booking is not live.`, {
-        description: 'Please contact the organiser for further details.',
+        description: "Please contact the organiser for further details.",
       })
     }
   }
@@ -124,81 +124,81 @@ const EventDetails = ({ params }) => {
   return (
     <>
       <Head>
-        <title>{eventData.title || 'Event Details'}</title>
+        <title>{eventData.title || "Event Details"}</title>
         <meta
-          name='description'
+          name="description"
           content={
-            (<title>{eventData.title || 'Event Details'}</title>).description ||
-            'Discover events near you!'
+            (<title>{eventData.title || "Event Details"}</title>).description ||
+            "Discover events near you!"
           }
         />
         <meta
-          property='og:title'
+          property="og:title"
           content={
-            (<title>{eventData.title || 'Event Details'}</title>).title ||
-            'Event Details'
+            (<title>{eventData.title || "Event Details"}</title>).title ||
+            "Event Details"
           }
         />
         <meta
-          property='og:description'
+          property="og:description"
           content={
-            (<title>{eventData.title || 'Event Details'}</title>).description ||
-            'Discover events near you!'
+            (<title>{eventData.title || "Event Details"}</title>).description ||
+            "Discover events near you!"
           }
         />
-        <meta property='og:type' content='website' />
+        <meta property="og:type" content="website" />
         <meta
-          property='og:url'
+          property="og:url"
           content={`https://eventdtl.in/event/${
-            (<title>{eventData.title || 'Event Details'}</title>)._id || ''
+            (<title>{eventData.title || "Event Details"}</title>)._id || ""
           }`}
         />
       </Head>
 
-      <div className='p-4 sm:p-6 lg:p-10 bg-white min-h-screen font-sans font-semibold'>
-        <div className='flex flex-col lg:flex-row bg-white'>
+      <div className="p-4 sm:p-6 lg:p-10 bg-white min-h-screen font-sans font-semibold">
+        <div className="flex flex-col lg:flex-row bg-white">
           {/* Left Section */}
-          <div className='lg:w-3/5 lg:pr-10 mb-1'>
-            <div className='relative'>
+          <div className="lg:w-3/5 lg:pr-10 mb-1">
+            <div className="relative">
               <CldImage
-                className='w-full rounded-2xl sm:rounded-3xl'
-                width='1080'
-                height='1080'
+                className="w-full rounded-2xl sm:rounded-3xl"
+                width="1080"
+                height="1080"
                 src={eventData?.bannerImage || profileIcon}
                 alt={eventData?.bannerImage || profileIcon}
-                style={{ filter: 'brightness(0.8)' }} // Black overlay
+                style={{ filter: "brightness(0.8)" }} // Black overlay
               />
             </div>
-            <h3 className='font-semibold text-gray-800 mt-2 sm:mt-4'>About</h3>
+            <h3 className="font-semibold text-gray-800 mt-2 sm:mt-4">About</h3>
 
-            <p className='mt-1 sm:mt-1 text-gray-500'>
+            <p className="mt-1 sm:mt-1 text-gray-500">
               {/* Show truncated text if not expanded */}
               {isExpanded
                 ? description
-                : `${words.slice(0, wordLimit).join(' ')}...`}
+                : `${words.slice(0, wordLimit).join(" ")}...`}
             </p>
 
             {/* Toggle button */}
             {words.length > wordLimit && (
               <button
                 onClick={toggleExpansion}
-                className='flex items-center mt-2 text-gray-800 hover:no-underline'
+                className="flex items-center mt-2 text-gray-800 hover:no-underline"
               >
                 {isExpanded ? (
                   <>
                     <span>Read less</span>
-                    <FiChevronUp className='ml-2' />
+                    <FiChevronUp className="ml-2" />
                   </>
                 ) : (
                   <>
                     <span>Read more</span>
-                    <FiChevronDown className='ml-2' />
+                    <FiChevronDown className="ml-2" />
                   </>
                 )}
               </button>
             )}
 
-            <div className='flex flex-wrap mt-4'>
+            <div className="flex flex-wrap mt-4">
               {hashtagIds &&
                 hashtagIds.length > 0 &&
                 hashtagIds.map((hashtag, index) => (
@@ -210,25 +210,25 @@ const EventDetails = ({ params }) => {
                   </span>
                 ))}
             </div>
-            <div className='mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-3 gap-4'>
+            <div className="mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Utilities Section */}
-              <div className='hidden md:flex flex-col'>
-                <h3 className='text-sm sm:text-sm flex items-center'>
+              <div className="hidden md:flex flex-col">
+                <h3 className="text-sm sm:text-sm flex items-center">
                   <Image
                     src={providingIcon} // Icon for Utilities
-                    alt='Utilities Icon'
-                    className='mr-2 w-5 h-5'
+                    alt="Utilities Icon"
+                    className="mr-2 w-5 h-5"
                   />
                   Utilities
                 </h3>
-                <ul className='list-none mt-2'>
+                <ul className="list-none mt-2">
                   {utilities && utilities.length > 0 ? (
                     utilities.map((item, index) => (
                       <li
                         key={index}
-                        className='flex items-center text-gray-500 text-sm sm:text-sm'
+                        className="flex items-center text-gray-500 text-sm sm:text-sm"
                       >
-                        <FaCheck className='mr-2 w-4 h-4 text-green-500' />
+                        <FaCheck className="mr-2 w-4 h-4 text-green-500" />
                         <span>{item}</span>
                       </li>
                     ))
@@ -239,23 +239,23 @@ const EventDetails = ({ params }) => {
               </div>
 
               {/* Things to Carry Section */}
-              <div className='hidden md:flex flex-col'>
-                <h3 className='text-sm sm:text-sm flex items-center'>
+              <div className="hidden md:flex flex-col">
+                <h3 className="text-sm sm:text-sm flex items-center">
                   <Image
                     src={carryIcon} // Icon for Things to Carry
-                    alt='Carry Icon'
-                    className='mr-2 w-5 h-5'
+                    alt="Carry Icon"
+                    className="mr-2 w-5 h-5"
                   />
                   Things to Carry
                 </h3>
-                <ul className='list-none mt-2'>
+                <ul className="list-none mt-2">
                   {things_to_carry && things_to_carry.length > 0 ? (
                     things_to_carry.map((item, index) => (
                       <li
                         key={index}
-                        className='flex items-center text-gray-500 text-sm sm:text-sm'
+                        className="flex items-center text-gray-500 text-sm sm:text-sm"
                       >
-                        <FaCheck className='mr-2 w-4 h-4 text-green-500' />
+                        <FaCheck className="mr-2 w-4 h-4 text-green-500" />
                         <span>{item}</span>
                       </li>
                     ))
@@ -266,23 +266,23 @@ const EventDetails = ({ params }) => {
               </div>
 
               {/* Food Arrangements Section */}
-              <div className='hidden md:flex flex-col'>
-                <h3 className='text-sm sm:text-sm flex items-center'>
+              <div className="hidden md:flex flex-col">
+                <h3 className="text-sm sm:text-sm flex items-center">
                   <Image
                     src={providingIcon} // Icon for Food Arrangements
-                    alt='Providing Icon'
-                    className='mr-2 w-5 h-5'
+                    alt="Providing Icon"
+                    className="mr-2 w-5 h-5"
                   />
                   Food Arrangements
                 </h3>
-                <ul className='list-none mt-2'>
+                <ul className="list-none mt-2">
                   {food_arrangements && food_arrangements.length > 0 ? (
                     food_arrangements.map((item, index) => (
                       <li
                         key={index}
-                        className='flex items-center text-gray-500 text-sm sm:text-sm'
+                        className="flex items-center text-gray-500 text-sm sm:text-sm"
                       >
-                        <FaCheck className='mr-2 w-4 h-4 text-green-500' />
+                        <FaCheck className="mr-2 w-4 h-4 text-green-500" />
                         <span>{item}</span>
                       </li>
                     ))
@@ -292,71 +292,74 @@ const EventDetails = ({ params }) => {
                 </ul>
               </div>
             </div>
+            <div className="hidden md:flex flex-col">
+              <GoogleMap location={eventData.mapLocation} />
+            </div>
           </div>
 
           {/* Right Section */}
-          <div className='lg:w-2/5 lg:pl-10'>
+          <div className="lg:w-2/5 lg:pl-10">
             {/* Event Details Section */}
-            <div className='bg-white border  border-gray-300 p-4 sm:p-6 rounded-lg mb-2 sm:mb-2'>
-              <h1 className='text-2xl mb-2 sm:text-2xl lg:text-3xl font-normal'>
+            <div className="bg-white border  border-gray-300 p-4 sm:p-6 rounded-lg mb-2 sm:mb-2">
+              <h1 className="text-2xl mb-2 sm:text-2xl lg:text-3xl font-normal">
                 {title}
               </h1>
-              <div className='flex items-center mb-2 sm:mb-2 text-gray-500'>
+              <div className="flex items-center mb-2 sm:mb-2 text-gray-500">
                 <Image
                   src={categoryIcon}
-                  alt='Category'
-                  className='ml-1 mr-2 sm:mr-3 w-5 h-5'
+                  alt="Category"
+                  className="ml-1 mr-2 sm:mr-3 w-5 h-5"
                 />
-                <h3 className='text-lg sm:text-base'>{eventData.category}</h3>
+                <h3 className="text-lg sm:text-base">{eventData.category}</h3>
               </div>
 
               {formatSafeDate(eventStartDate) && (
-                <div className='flex items-center mb-2 sm:mb-2 text-gray-500'>
+                <div className="flex items-center mb-2 sm:mb-2 text-gray-500">
                   <Image
                     src={dateIcon}
-                    alt='Date and Time'
-                    className='ml-2 mr-3 sm:mr-2 w-4 h-4'
+                    alt="Date and Time"
+                    className="ml-2 mr-3 sm:mr-2 w-4 h-4"
                   />
                   <span>{formatSafeDate(eventStartDate)}</span>
                 </div>
               )}
 
-              <div className='flex items-center mb-2 sm:mb-2 text-gray-500'>
+              <div className="flex items-center mb-2 sm:mb-2 text-gray-500">
                 <Image
                   src={locationIcon}
-                  alt='Location'
-                  className='ml-1 mr-2 sm:mr-3 w-5 h-5'
+                  alt="Location"
+                  className="ml-1 mr-2 sm:mr-3 w-5 h-5"
                 />
                 <span>
                   {city}, {location}
                 </span>
               </div>
-              <div className='flex items-center justify-between'>
-                <div className='flex items-center'>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
                   {eventData.isPaid ? (
                     <>
                       <Image
                         src={currencyIcon}
-                        alt='Price'
-                        className='mr-2 w-6 h-6'
+                        alt="Price"
+                        className="mr-2 w-6 h-6"
                       />
-                      <span className='text-2xl font-normal'>
+                      <span className="text-2xl font-normal">
                         {ticketprice}
                       </span>
                     </>
                   ) : (
-                    <span className='text-2xl font-normal'>Free</span>
+                    <span className="text-2xl font-normal">Free</span>
                   )}
                 </div>
                 {isUpcoming ? (
                   <button
-                    className='bg-orange-500 text-white p-2 sm:p-3 rounded-lg hover:shadow-2xl'
+                    className="bg-orange-500 text-white p-2 sm:p-3 rounded-lg hover:shadow-2xl"
                     onClick={handleBooking}
                   >
                     Book Now
                   </button>
                 ) : (
-                  <div className='text-red-500'>Event has ended</div>
+                  <div className="text-red-500">Event has ended</div>
                 )}
               </div>
             </div>
@@ -364,29 +367,29 @@ const EventDetails = ({ params }) => {
             {(eventData.dignitaryRequests?.[0]?.dignitaryId?._id ||
               eventData?.dignitaryName) && (
               <>
-                <h3 className='font-semibold pb-2 text-gray-500'>Artist</h3>
-                <div className='bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6 flex items-center text-gray-500'>
+                <h3 className="font-semibold pb-2 text-gray-500">Artist</h3>
+                <div className="bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6 flex items-center text-gray-500">
                   {eventData.dignitaryRequests?.[0]?.dignitaryId?._id ? (
                     <Link
                       href={`/dignitaryprofile/${eventData.dignitaryRequests?.[0]?.dignitaryId?._id}`}
-                      className='cursor-pointer'
+                      className="cursor-pointer"
                     >
-                      <div className='flex items-center space-x-6'>
+                      <div className="flex items-center space-x-6">
                         <div>
                           <Image
                             src={
                               eventData.dignitaryRequests?.[0]?.dignitaryId
                                 ?.imageurl || profileIcon
                             }
-                            alt='Profile Picture'
-                            className='w-16 h-16 rounded-full object-cover border-2 border-gray-300'
+                            alt="Profile Picture"
+                            className="w-16 h-16 rounded-full object-cover border-2 border-gray-300"
                           />
                         </div>
 
                         {/* Name and Profession */}
                         <div>
                           <div>
-                            <span className='text-lg font-semibold text-gray-800'>
+                            <span className="text-lg font-semibold text-gray-800">
                               {
                                 eventData.dignitaryRequests?.[0]?.dignitaryId
                                   ?.name
@@ -394,7 +397,7 @@ const EventDetails = ({ params }) => {
                             </span>
                           </div>
                           <div>
-                            <span className='text-sm text-gray-400 font-semibold'>
+                            <span className="text-sm text-gray-400 font-semibold">
                               {
                                 eventData.dignitaryRequests?.[0]?.dignitaryId
                                   ?.profession
@@ -406,7 +409,7 @@ const EventDetails = ({ params }) => {
                     </Link>
                   ) : (
                     <div>
-                      <span className='text-lg font-semibold text-gray-800'>
+                      <span className="text-lg font-semibold text-gray-800">
                         {eventData?.dignitaryName}
                       </span>
                     </div>
@@ -416,64 +419,64 @@ const EventDetails = ({ params }) => {
             )}
 
             {/* Share Section */}
-            <div className='bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6 flex items-center text-gray-500'>
+            <div className="bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6 flex items-center text-gray-500">
               <Image
                 src={shareIcon}
-                alt='Share'
-                className='mr-2 sm:mr-4 w-6 h-6'
+                alt="Share"
+                className="mr-2 sm:mr-4 w-6 h-6"
               />
               <span>Share with Friends</span>
             </div>
 
             {/* Age and Language Section */}
-            <div className='bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-2 text-gray-500'>
-              <div className='flex items-center mb-2 sm:mb-4'>
+            <div className="bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-2 text-gray-500">
+              <div className="flex items-center mb-2 sm:mb-4">
                 <Image
                   src={ageIcon}
-                  alt='Age'
-                  className='mr-2 sm:mr-4 w-6 h-6'
+                  alt="Age"
+                  className="mr-2 sm:mr-4 w-6 h-6"
                 />
                 <span>Guide for Age 18+</span>
               </div>
-              <div className='flex items-center'>
+              <div className="flex items-center">
                 <Image
                   src={languageIcon}
-                  alt='Language'
-                  className='mr-2 sm:mr-4 w-6 h-6'
+                  alt="Language"
+                  className="mr-2 sm:mr-4 w-6 h-6"
                 />
                 <span>Language: {eventData.language}</span>
               </div>
             </div>
-            <h3 className='font-semibold pb-2 text-gray-500'>Organized By</h3>
+            <h3 className="font-semibold pb-2 text-gray-500">Organized By</h3>
 
             {/* Organized By Section */}
             <Link
               href={`/organizerprofile/${eventData?.organizerId?._id}`}
-              className='cursor-pointer'
+              className="cursor-pointer"
             >
-              <div className='bg-white border border-gray-300 p-2 sm:p-4 rounded-lg flex items-center mb-4 sm:mb-6'>
+              <div className="bg-white border border-gray-300 p-2 sm:p-4 rounded-lg flex items-center mb-4 sm:mb-6">
                 <CldImage
-                  className='mr-3 sm:mr-4 rounded-full w-14 h-14 sm:w-16 sm:h-16'
-                  width='1080'
-                  height='1080'
+                  className="mr-3 sm:mr-4 rounded-full w-14 h-14 sm:w-16 sm:h-16"
+                  width="1080"
+                  height="1080"
                   src={eventData?.organiserId.organiserLogo}
                   alt={eventData?.organiserId.organiserLogo}
-                  style={{ filter: 'brightness(0.8)' }} // Black overlay
+                  style={{ filter: "brightness(0.8)" }} // Black overlay
                 />
 
-                <div className='flex-1'>
-                  <h3 className='font-normal text-lg sm:text-xl'>
+                <div className="flex-1">
+                  <h3 className="font-normal text-lg sm:text-xl">
                     {eventData?.organiserId.fullName}
                   </h3>
                 </div>
                 {eventData?.organiserId?.socialLinks?.length > 0 && (
-                  <div className='flex space-x-3'>
+                  <div className="flex space-x-3">
                     {eventData?.organizerId?.socialLinks.instagram && (
                       <a
                         href={`https://www.instagram.com/${eventData?.organizerId.socialLinks.instagram}`}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='text-pink-500'
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-pink-500"
                       >
                         <FaInstagram size={24} />
                       </a>
@@ -482,9 +485,9 @@ const EventDetails = ({ params }) => {
                     {eventData?.organizerId.socialLinks.youtube && (
                       <a
                         href={`https://www.youtube.com/${eventData?.organizerId.socialLinks.youtube}`}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='text-red-600'
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-red-600"
                       >
                         <FaYoutube size={24} />
                       </a>
@@ -493,9 +496,9 @@ const EventDetails = ({ params }) => {
                     {eventData?.organizerId.socialLinks.website && (
                       <a
                         href={`https://${eventData?.organizerId.socialLinks.website}`}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='text-orange-500'
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-orange-500"
                       >
                         <FaGlobe size={24} />
                       </a>
@@ -504,35 +507,35 @@ const EventDetails = ({ params }) => {
                 )}
               </div>
             </Link>
-            <div className='bg-white border border-gray-300 rounded-lg p-4 mt-4 sm:mt-6'>
-              <h3 className='text-sm sm:text-base flex items-center font-semibold'>
-                <FaInfoCircle className='mr-2 w-5 h-5 text-blue-500' />
+            <div className="bg-white border border-gray-300 rounded-lg p-4 mt-4 sm:mt-6">
+              <h3 className="text-sm sm:text-base flex items-center font-semibold">
+                <FaInfoCircle className="mr-2 w-5 h-5 text-blue-500" />
                 Instructions
               </h3>
-              <p className='mt-2 sm:mt-2 text-gray-500 text-sm sm:text-base'>
+              <p className="mt-2 sm:mt-2 text-gray-500 text-sm sm:text-base">
                 {instructions}
               </p>
             </div>
 
-            <div className='bg-white border border-gray-300 rounded-lg p-4 mt-4 sm:mt-6 grid-cols-1 md:grid-cols-3 gap-4 block md:hidden'>
+            <div className="bg-white border border-gray-300 rounded-lg p-4 mt-4 sm:mt-6 grid-cols-1 md:grid-cols-3 gap-4 block md:hidden">
               {/* Utilities Section */}
-              <div className='flex flex-col py-2'>
-                <h3 className='text-sm sm:text-sm flex items-center'>
+              <div className="flex flex-col py-2">
+                <h3 className="text-sm sm:text-sm flex items-center">
                   <Image
                     src={providingIcon} // Icon for Utilities
-                    alt='Utilities Icon'
-                    className='mr-2 w-5 h-5 ml-1'
+                    alt="Utilities Icon"
+                    className="mr-2 w-5 h-5 ml-1"
                   />
                   Utilities
                 </h3>
-                <ul className='list-none mt-2'>
+                <ul className="list-none mt-2">
                   {utilities && utilities.length > 0 ? (
                     utilities.map((item, index) => (
                       <li
                         key={index}
-                        className='flex items-center text-gray-500 text-sm sm:text-sm'
+                        className="flex items-center text-gray-500 text-sm sm:text-sm"
                       >
-                        <FaCheck className=' mr-2 w-4 h-4  text-green-500' />
+                        <FaCheck className=" mr-2 w-4 h-4  text-green-500" />
                         <span>{item}</span>
                       </li>
                     ))
@@ -543,23 +546,23 @@ const EventDetails = ({ params }) => {
               </div>
 
               {/* Things to Carry Section */}
-              <div className='flex flex-col py-2'>
-                <h3 className='text-sm sm:text-sm flex items-center'>
+              <div className="flex flex-col py-2">
+                <h3 className="text-sm sm:text-sm flex items-center">
                   <Image
                     src={carryIcon} // Icon for Things to Carry
-                    alt='Carry Icon'
-                    className=' w-6 h-6'
+                    alt="Carry Icon"
+                    className=" w-6 h-6"
                   />
                   Things to Carry
                 </h3>
-                <ul className='list-none mt-2'>
+                <ul className="list-none mt-2">
                   {things_to_carry && things_to_carry.length > 0 ? (
                     things_to_carry.map((item, index) => (
                       <li
                         key={index}
-                        className='flex items-center text-gray-500 text-sm sm:text-sm'
+                        className="flex items-center text-gray-500 text-sm sm:text-sm"
                       >
-                        <FaCheck className='mr-2 w-4 h-4 text-green-500' />
+                        <FaCheck className="mr-2 w-4 h-4 text-green-500" />
                         <span>{item}</span>
                       </li>
                     ))
@@ -570,23 +573,23 @@ const EventDetails = ({ params }) => {
               </div>
 
               {/* Food Arrangements Section */}
-              <div className='flex flex-col py-2'>
-                <h3 className='text-sm sm:text-sm flex items-center'>
+              <div className="flex flex-col py-2">
+                <h3 className="text-sm sm:text-sm flex items-center">
                   <Image
                     src={providingIcon} // Icon for Food Arrangements
-                    alt='Providing Icon'
-                    className='mr-2 w-5 h-5 ml-1'
+                    alt="Providing Icon"
+                    className="mr-2 w-5 h-5 ml-1"
                   />
                   Food Arrangements
                 </h3>
-                <ul className='list-none mt-2'>
+                <ul className="list-none mt-2">
                   {food_arrangements && food_arrangements.length > 0 ? (
                     food_arrangements.map((item, index) => (
                       <li
                         key={index}
-                        className='flex items-center text-gray-500 text-sm sm:text-sm'
+                        className="flex items-center text-gray-500 text-sm sm:text-sm"
                       >
-                        <FaCheck className='mr-2 w-4 h-4 text-green-500' />
+                        <FaCheck className="mr-2 w-4 h-4 text-green-500" />
                         <span>{item}</span>
                       </li>
                     ))
@@ -595,7 +598,7 @@ const EventDetails = ({ params }) => {
                   )}
                 </ul>
               </div>
-              <GoogleMap locationLink={eventData.mapLocation} />
+              <GoogleMap location={eventData.mapLocation} />
             </div>
           </div>
         </div>

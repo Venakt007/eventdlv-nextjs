@@ -1,15 +1,15 @@
-'use client'
+"use client"
 
-import { useEffect, useRef } from 'react'
-import { useRouter } from 'next/navigation'
-import { useDispatch, useSelector } from 'react-redux'
+import { useEffect, useRef } from "react"
+import { useRouter } from "next/navigation"
+import { useDispatch, useSelector } from "react-redux"
 import {
   clearAuthMessage,
   fetchUserData,
   routingDone,
-} from '@/store/slices/authSlice'
-import { toast } from 'sonner'
-import Loader2 from '@/components/ui/Loader2'
+} from "@/store/slices/authSlice"
+import { toast } from "sonner"
+import Loader2 from "@/components/ui/Loader2"
 
 const checkOrg = (Component) => {
   return (props) => {
@@ -30,7 +30,7 @@ const checkOrg = (Component) => {
           if (globalMessage) {
             toast.info(globalMessage)
             dispatch(clearAuthMessage())
-            router.push('/auth/signin')
+            router.push("/auth/signin")
           }
         }
       }
@@ -43,25 +43,20 @@ const checkOrg = (Component) => {
         if (!user) return
 
         switch (user.userType) {
-          case 'normal':
-            toast.info('Apply For Organizer Profile')
-            router.push('/organiser/apply')
+          case "normal":
+            toast.info("Apply For Organizer Profile")
+            router.push("/organiser/apply")
             dispatch(routingDone())
             istoast.current = true
             break
-          case 'organiser':
-            router.push('/organiser/dashboard/overview')
+          case "orgInreview":
+            router.push("/organiser/dashboard/settings/application")
             dispatch(routingDone())
             istoast.current = true
             break
-          case 'orgInreview':
-            router.push('/organiser/dashboard/settings/application')
-            dispatch(routingDone())
-            istoast.current = true
-            break
-          case 'orgRejected':
-            toast.warning('Organizer Application is Rejected')
-            router.push('/')
+          case "orgRejected":
+            toast.warning("Organizer Application is Rejected")
+            router.push("/")
             dispatch(routingDone())
             istoast.current = true
             break
@@ -78,7 +73,7 @@ const checkOrg = (Component) => {
 
     if (currentLoading || !isRouting || (!currentLoading && !isAuthenticated)) {
       return (
-        <div className='loader-container'>
+        <div className="loader-container">
           <Loader2 />
         </div>
       )
