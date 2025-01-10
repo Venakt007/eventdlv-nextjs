@@ -1,8 +1,8 @@
-import axios from 'axios'
-import { handleApiCall } from './apiUtils'
-import { base64ToFile, transformEventData } from '@/utils/shared'
+import axios from "axios"
+import { handleApiCall } from "./apiUtils"
+import { base64ToFile, transformEventData } from "@/utils/shared"
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/event'
+const API_URL = process.env.NEXT_PUBLIC_API_URL + "/api/v1/event"
 
 //-----------------------Public Apis------------------------------
 
@@ -45,20 +45,22 @@ export const getEventByTag = async (hashtag) => {
 export const createEvent = async (data) => {
   const transformedData = transformEventData(data)
 
+  console.log(transformedData)
+
   const formData = new FormData()
   Object.keys(transformedData).forEach((key) => {
     if (Array.isArray(transformedData[key])) {
       if (
-        transformedData[key] === 'arrangementDetails' ||
-        transformedData[key] === 'itemsToCarry' ||
-        transformedData[key] === 'utilities'
+        transformedData[key] === "arrangementDetails" ||
+        transformedData[key] === "itemsToCarry" ||
+        transformedData[key] === "utilities"
       ) {
         formData.append(key, transformedData[key])
       } else {
         formData.append(key, JSON.stringify(transformedData[key]))
       }
     } else if (
-      typeof transformedData[key] === 'object' &&
+      typeof transformedData[key] === "object" &&
       transformedData[key] !== null
     ) {
       formData.append(key, JSON.stringify(transformedData[key]))
@@ -67,17 +69,19 @@ export const createEvent = async (data) => {
     }
   })
 
-  const storedImage = localStorage.getItem('bannerImage')
+  console.log(formData)
+
+  const storedImage = localStorage.getItem("bannerImage")
   if (!storedImage) {
-    alert('No image in local storage!')
+    alert("No image in local storage!")
     return
   }
-  const imageFile = base64ToFile(storedImage, 'uploaded-image.png')
-  formData.append('bannerImage', imageFile)
+  const imageFile = base64ToFile(storedImage, "uploaded-image.png")
+  formData.append("bannerImage", imageFile)
 
   const config = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      "Content-Type": "multipart/form-data",
     },
   }
 

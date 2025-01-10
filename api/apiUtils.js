@@ -41,6 +41,8 @@ export const handleApiCall = async (apiFunction, ...args) => {
 
 // locationService
 export const getLocationByCoords = async (lat, lon) => {
+  console.log('Location')
+
   const url = `https://api.opencagedata.com/geocode/v1/json?q=${lat}%2C${lon}&key=eb88828eefe7485a9547b3fa0da61537`
 
   try {

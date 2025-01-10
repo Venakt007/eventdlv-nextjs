@@ -13,7 +13,7 @@ export const fetchLocationByCoords = createAsyncThunk(
 const locationSlice = createSlice({
   name: 'location',
   initialState: {
-    location: 'Pune',
+    location: '',
     status: 'idle',
     error: null,
   },

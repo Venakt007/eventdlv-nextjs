@@ -1,13 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query"
 import {
   createEvent,
   getAllPublishedEvents,
   getEventById,
   likeEvent,
-} from '../event'
-import { useMutation } from '@tanstack/react-query'
-import { applyOrganiser, getAllEventByOrgId } from '../organiser'
-import { toast } from 'sonner'
+} from "../event"
+import { useMutation } from "@tanstack/react-query"
+import { applyOrganiser, getAllEventByOrgId } from "../organiser"
+import { toast } from "sonner"
 
 //------------------Event Routes Start------------------//
 
@@ -16,11 +16,11 @@ export const useCreateEvent = () => {
   return useMutation({
     mutationFn: (data) => createEvent(data),
     onSuccess: (data) => {
-      console.log('Event created successfully', data)
+      console.log("Event created successfully", data)
     },
     onError: (error) => {
       toast.error(error.message)
-      console.error('Error creating Event:', error)
+      console.error("Error creating Event:", error)
     },
   })
 }
@@ -28,13 +28,13 @@ export const useCreateEvent = () => {
 // Get All Published Events
 export const useGetAllPublisedEvent = (filters) => {
   return useQuery({
-    queryKey: ['allEvent', filters],
+    queryKey: ["allEvent", filters],
     queryFn: () => getAllPublishedEvents(filters),
     onSuccess: (data) => {
-      console.log('Events fetched successfully:', data)
+      console.log("Events fetched successfully:", data)
     },
     onError: (error) => {
-      console.error('Error fetching Events:', error)
+      console.error("Error fetching Events:", error)
     },
   })
 }
@@ -42,7 +42,7 @@ export const useGetAllPublisedEvent = (filters) => {
 // Get Search Events
 export const useSearchEvents = (filterParams) => {
   return useQuery({
-    queryKey: ['publishedEvents', filterParams],
+    queryKey: ["publishedEvents", filterParams],
     queryFn: () => {
       if (
         !filterParams ||
@@ -58,10 +58,10 @@ export const useSearchEvents = (filterParams) => {
       !!filterParams.title &&
       filterParams.title.trim().length > 0,
     onSuccess: (data) => {
-      console.log('Published events fetched successfully:', data)
+      console.log("Published events fetched successfully:", data)
     },
     onError: (error) => {
-      console.error('Error fetching published events:', error)
+      console.error("Error fetching published events:", error)
     },
   })
 }
@@ -69,14 +69,14 @@ export const useSearchEvents = (filterParams) => {
 // Event By ID
 export const useGetEventById = (id) => {
   return useQuery({
-    queryKey: ['eventbyid', id],
+    queryKey: ["eventbyid", id],
     queryFn: () => getEventById(id),
     enabled: !!id,
     onSuccess: (data) => {
-      console.log('Event fetched successfully:', data)
+      console.log("Event fetched successfully:", data)
     },
     onError: (error) => {
-      console.error('Error fetching Event:', error)
+      console.error("Error fetching Event:", error)
     },
   })
 }
@@ -86,10 +86,10 @@ export const useLikeEvent = () => {
   return useMutation({
     mutationFn: (eventId) => likeEvent(eventId),
     onSuccess: (data) => {
-      console.log('Event liked successfully:', data)
+      console.log("Event liked successfully:", data)
     },
     onError: (error) => {
-      console.error('Error liking Event:', error)
+      console.error("Error liking Event:", error)
     },
   })
 }
@@ -107,7 +107,7 @@ export const useApplyOrganiser = () => {
       console.log(response)
     },
     onError: (error) => {
-      console.error('Organiser application error:', error)
+      console.error("Organiser application error:", error)
     },
   })
 }
@@ -115,14 +115,14 @@ export const useApplyOrganiser = () => {
 // Get All Events By Organiser ID
 export const useGetAllEventByOrgId = (id) => {
   return useQuery({
-    queryKey: ['eventbyorgid', id],
+    queryKey: ["eventbyorgid", id],
     queryFn: () => getAllEventByOrgId(id),
     enabled: !!id,
     onSuccess: (data) => {
-      console.log('All Events fetched successfully:', data)
+      console.log("All Events fetched successfully:", data)
     },
     onError: (error) => {
-      console.error('Error fetching Events:', error)
+      console.error("Error fetching Events:", error)
     },
   })
 }

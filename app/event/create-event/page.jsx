@@ -1,34 +1,49 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { useForm, FormProvider } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { eventSchema } from '@/utils/formSchema'
+import { useState, useEffect } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { useForm, FormProvider } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { eventSchema } from "@/utils/formSchema"
 import {
   saveEventToLocalStorage,
   getEventFromLocalStorage,
   clearEventFromLocalStorage,
   saveCurrentStepToLocalStorage,
   getCurrentStepFromLocalStorage,
-} from '@/store/LocalStorage'
-import Step1BasicInfo from './components/Step1BasicInfo'
-import Step2EventDetails from './components/Step2EventDetails'
-import Step3Location from './components/Step3Location'
-import Step4Tickets from './components/Step4Tickets'
-import Step5AdditionalInfo from './components/Step5AdditionalInfo'
-import { clearEventData, setEventData } from '@/store/slices/eventSlice'
-import StepNavigation from './components/StepNavigation'
-import { Button } from '@/components/ui/button'
-import { toast } from 'sonner'
-import EventTypeQuestions from './components/EventTypeQuestions'
-import DiscardEventDialog from './components/DiscardEventDialog'
-import { useRouter } from 'next/navigation'
-import { useCreateEvent } from '@/api/react-query/queries'
-import Step6Preview from './components/Step6Preview'
-import Loader4 from '@/components/ui/Loading4'
-
-const categories = ['Conference', 'Seminar', 'Workshop', 'Other']
+} from "@/store/LocalStorage"
+import Step1BasicInfo from "./components/Step1BasicInfo"
+import Step2EventDetails from "./components/Step2EventDetails"
+import Step3Location from "./components/Step3Location"
+import Step4Tickets from "./components/Step4Tickets"
+import Step5AdditionalInfo from "./components/Step5AdditionalInfo"
+import { clearEventData } from "@/store/slices/eventSlice"
+import StepNavigation from "./components/StepNavigation"
+import { Button } from "@/components/ui/button"
+import { toast } from "sonner"
+import EventTypeQuestions from "./components/EventTypeQuestions"
+import DiscardEventDialog from "./components/DiscardEventDialog"
+import { useRouter } from "next/navigation"
+import { useCreateEvent } from "@/api/react-query/queries"
+import Step6Preview from "./components/Step6Preview"
+import Loader4 from "@/components/ui/Loading4"
+const categories = [
+  "Music",
+  "Conference",
+  "Seminar",
+  "Workshop",
+  "Art Exhibition",
+  "Food Festival",
+  "Tech Talk",
+  "Networking Event",
+  "Webinar",
+  "Charity Event",
+  "Sports Event",
+  "Theater Performance",
+  "Film Screening",
+  "Fashion Show",
+  "Book Launch",
+]
 
 export default function CreateEventPage() {
   const [currentStep, setCurrentStep] = useState(0)
@@ -41,20 +56,19 @@ export default function CreateEventPage() {
   const methods = useForm({
     resolver: zodResolver(eventSchema),
     defaultValues: eventData,
-    mode: 'onTouched',
-    reValidateMode: 'onBlur',
+    mode: "onTouched",
+    reValidateMode: "onBlur",
   })
-  const isPaid = methods.getValues('isPaid')
-  const isOffline = methods.getValues('isOffline')
+  const isPaid = methods.getValues("isPaid")
+  const isOffline = methods.getValues("isOffline")
 
   // Load event data from localStorage if available
   useEffect(() => {
     const savedEvent = getEventFromLocalStorage()
     const savedStep = getCurrentStepFromLocalStorage()
-    const savedBannerImage = localStorage.getItem('bannerImage')
+    const savedBannerImage = localStorage.getItem("bannerImage")
 
     if (savedEvent) {
-      dispatch(setEventData(savedEvent))
       methods.reset(savedEvent)
     }
     if (savedStep) {
@@ -62,8 +76,8 @@ export default function CreateEventPage() {
     }
 
     if (savedBannerImage) {
-      methods.setValue('bannerImage', [
-        { url: savedBannerImage, type: 'image' },
+      methods.setValue("bannerImage", [
+        { url: savedBannerImage, type: "image" },
       ])
     }
   }, [dispatch, methods])
@@ -80,44 +94,44 @@ export default function CreateEventPage() {
       // dispatch(clearEventData())
     } catch (error) {
       console.error(error)
-      toast.error('Failed to create event')
+      toast.error("Failed to create event")
     }
   }
 
   // Function to handle discarding the event
   const handleDiscard = () => {
     clearEventFromLocalStorage()
-    localStorage.removeItem('bannerImage')
+    localStorage.removeItem("bannerImage")
     dispatch(clearEventData())
     methods.reset({})
-    toast.info('Event discarded!')
-    router.push('/')
+    toast.info("Event discarded!")
+    router.push("/")
   }
 
   // Function to get fields to validate based on the current step
   const getFieldsToValidate = (step) => {
     switch (step) {
       case 1:
-        return ['bannerImage', 'title', 'category', 'description', 'hashtags']
+        return ["bannerImage", "title", "category", "description", "hashtags"]
       case 2:
-        return ['eventDates', 'contactPhone', 'contactEmail']
+        return ["eventDates", "contactPhone", "contactEmail"]
       case 3:
         return isOffline
-          ? ['city', 'eventVenue', 'mapLocation']
-          : ['eventUrl', 'city']
+          ? ["city", "eventVenue", "mapLocation"]
+          : ["eventUrl", "city"]
       case 4:
         return isPaid
           ? [
-              'totalTickets',
-              'minTicketsPerBooking',
-              'maxTicketsPerBooking',
-              'salesDatetime',
-              'ticketInfo',
+              "totalTickets",
+              "minTicketsPerBooking",
+              "maxTicketsPerBooking",
+              "salesDatetime",
+              "ticketInfo",
             ]
-          : ['totalTickets', 'minTicketsPerBooking', 'maxTicketsPerBooking']
+          : ["totalTickets", "minTicketsPerBooking", "maxTicketsPerBooking"]
       case 5:
         return isOffline
-          ? ['itemsToCarry', 'arrangementDetails', 'utilities']
+          ? ["itemsToCarry", "arrangementDetails", "utilities"]
           : []
       default:
         return []
@@ -134,8 +148,6 @@ export default function CreateEventPage() {
 
     if (result) {
       saveEventToLocalStorage(currentData)
-      dispatch(setEventData(currentData))
-
       if (currentStep < 6) {
         const nextStep = currentStep + 1
         setCurrentStep(nextStep)
@@ -144,8 +156,8 @@ export default function CreateEventPage() {
         methods.clearErrors(nextStepFields)
       }
     } else {
-      setFormError('Please fix the errors before proceeding.')
-      toast.error('There are validation errors. Please check the form.')
+      setFormError("Please fix the errors before proceeding.")
+      toast.error("There are validation errors. Please check the form.")
     }
   }
 
@@ -156,8 +168,6 @@ export default function CreateEventPage() {
 
     const currentData = methods.getValues()
     saveEventToLocalStorage(currentData)
-    dispatch(setEventData(currentData))
-
     setCurrentStep(step)
     saveCurrentStepToLocalStorage(step)
   }
@@ -185,14 +195,14 @@ export default function CreateEventPage() {
 
   return (
     <>
-      <div className='bg-[#d0f5f0] inset-0 bg-[radial-gradient(#838485_0.5px,transparent_1px)] [background-size:16px_16px] h-[100px] flex items-center'>
+      <div className="bg-[#d0f5f0] inset-0 bg-[radial-gradient(#838485_0.5px,transparent_1px)] [background-size:16px_16px] h-[100px] flex items-center">
         <h1
-          className='text-4xl bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-violet-500 font-thin px-4 sm:px-10 md:px-20 py-6 relative inline-block'
+          className="text-4xl bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-violet-500 font-thin px-4 sm:px-10 md:px-20 py-6 relative inline-block"
           style={{
-            textDecoration: 'underline',
-            textDecorationColor: '#EBBD5B',
-            textDecorationThickness: '3px',
-            textUnderlineOffset: '4px',
+            textDecoration: "underline",
+            textDecorationColor: "#EBBD5B",
+            textDecorationThickness: "3px",
+            textUnderlineOffset: "4px",
           }}
         >
           Create Event
@@ -207,38 +217,38 @@ export default function CreateEventPage() {
         />
       )}
 
-      <div className='common-container font-sans form-container'>
-        <div className='border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-[#D0DFDE]'>
+      <div className="common-container font-sans form-container">
+        <div className="border px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-6 md:py-8 lg:py-10 rounded-xl sm:rounded-2xl md:rounded-3xl lg:rounded-4xl bg-[#D0DFDE]">
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onSubmit)}>
               {renderStep()}
               {currentStep > 0 && (
-                <div className='mt-4 flex justify-between'>
+                <div className="mt-4 flex justify-between">
                   {currentStep > 1 && (
                     <Button
-                      type='button'
+                      type="button"
                       onClick={() => handleStepChange(currentStep - 1)}
                     >
                       Previous
                     </Button>
                   )}
                   {currentStep < (isOffline ? 6 : 5) ? (
-                    <Button type='button' onClick={handleSaveAndNext}>
+                    <Button type="button" onClick={handleSaveAndNext}>
                       Save and Next
                     </Button>
                   ) : (
                     <Button
-                      type='submit'
+                      type="submit"
                       onClick={onSubmit}
                       disabled={createEvent.isLoading}
                     >
                       {createEvent.isLoading ? (
-                        <div className='flex items-center'>
-                          <Loader4 className='mr-2' />
+                        <div className="flex items-center">
+                          <Loader4 className="mr-2" />
                           Creating Event...
                         </div>
                       ) : (
-                        'Create Event'
+                        "Create Event"
                       )}
                     </Button>
                   )}

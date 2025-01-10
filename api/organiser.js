@@ -1,7 +1,7 @@
-import axios from 'axios'
-import { handleApiCall } from './apiUtils'
+import axios from "axios"
+import { handleApiCall } from "./apiUtils"
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/org'
+const API_URL = process.env.NEXT_PUBLIC_API_URL + "/api/v1/org"
 
 // Secure APIs
 export const applyOrganiser = async (data) => {
@@ -9,16 +9,16 @@ export const applyOrganiser = async (data) => {
 
   const formData = new FormData()
   Object.keys(data).forEach((key) => {
-    if (key === 'organiserLogo') {
-      formData.append('companyLogo', data[key])
-    } else if (key === 'socialLinks') {
+    if (key === "organiserLogo") {
+      formData.append("companyLogo", data[key])
+    } else if (key === "socialLinks") {
       const socialLinksArray = Object.entries(data.socialLinks)
-        .filter(([platform, url]) => url.trim() !== '')
+        .filter(([platform, url]) => url.trim() !== "")
         .map(([platform, url]) => ({
           platform: platform.charAt(0).toUpperCase() + platform.slice(1),
           url,
         }))
-      formData.append('socialLinks', JSON.stringify(socialLinksArray))
+      formData.append("socialLinks", JSON.stringify(socialLinksArray))
     } else {
       formData.append(key, data[key])
     }
@@ -28,7 +28,7 @@ export const applyOrganiser = async (data) => {
 
   const config = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      "Content-Type": "multipart/form-data",
     },
   }
 
@@ -47,6 +47,6 @@ export const getAllEventByOrgId = async (id) => {
     const response = await axios.get(`${API_URL}/getevents?organiserId:${id}`, {
       withCredentials: true,
     })
-    return response.data
+    return response.data.data.events
   })
 }
