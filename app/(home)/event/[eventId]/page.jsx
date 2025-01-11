@@ -35,6 +35,7 @@ const EventDetails = ({ params }) => {
   const { eventId } = use(params)
   const { data: eventData, isLoading, error } = useGetEventById(eventId)
 
+  const organiserId = eventData?.organiserId?._id
   const router = useRouter()
   const [isUpcoming, setIsUpcoming] = useState(false)
   const [isAccepted, setIsAccepted] = useState(false)
@@ -450,10 +451,7 @@ const EventDetails = ({ params }) => {
             <h3 className="font-semibold pb-2 text-gray-500">Organized By</h3>
 
             {/* Organized By Section */}
-            <Link
-              href={`/organiser/${eventData?.organiserId._id}`}
-              className="cursor-pointer"
-            >
+            <Link href={`/organiser/${organiserId}`} className="cursor-pointer">
               <div className="bg-white border border-gray-300 p-2 sm:p-4 rounded-lg flex items-center mb-4 sm:mb-6">
                 <CldImage
                   className="mr-3 sm:mr-4 rounded-full w-14 h-14 sm:w-16 sm:h-16"

@@ -71,7 +71,7 @@ const categories = [
 export const Category = () => {
   return (
     <div className='common-container'>
-      <h1 className='text-black text-4xl font-light mb-6'>Category</h1>
+      <h1 className='text-black koulen-font text-4xl font-light'>Category</h1>
 
       {/* Large screen: 4 categories per row */}
       <div className='hidden lg:grid lg:grid-cols-4 lg:gap-6'>
@@ -90,7 +90,7 @@ export const Category = () => {
               height={80}
               className='w-12 h-12 lg:w-20 lg:h-20 mr-4'
             />
-            <div>
+            <div className='koulen-font'>
               <span className='text-orange-500'>"</span>
               {category.name}
               <span className='text-orange-500'>"</span>

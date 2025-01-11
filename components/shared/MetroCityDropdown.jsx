@@ -19,7 +19,6 @@ const cities = [
   "Pune",
   "Jaipur",
   "Surat",
-  // Add more metro cities as needed
 ]
 
 const MetroCityDropdown = () => {
@@ -35,6 +34,8 @@ const MetroCityDropdown = () => {
   }
 
   const handleInputChange = (e) => {
+    console.log("City")
+
     const query = e.target.value.toLowerCase()
     setFilteredCities(
       cities.filter((city) => city.toLowerCase().includes(query))
@@ -56,7 +57,7 @@ const MetroCityDropdown = () => {
   }, [])
 
   return (
-    <div className="hero-search-section" ref={dropdownRef}>
+    <div className="hero-location-section" ref={dropdownRef}>
       <HiOutlineLocationMarker className="hero-location-icon" />
       <input
         className="hero-input2"
