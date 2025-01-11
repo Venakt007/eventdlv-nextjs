@@ -55,22 +55,22 @@ export const Hero = () => {
     }
   }
   return (
-    <div className="common-container">
-      <div className="hero-top">
-        <div className="hero-greeting-section ">
-          <h1 className="hero-greeting-title " style={{ margin: "0" }}>
+    <div className='common-container'>
+      <div className='hero-top'>
+        <div className='hero-greeting-section '>
+          <h1 className='hero-greeting-title ' style={{ margin: "0" }}>
             HELLO.....
           </h1>
           {user ? (
             <h1
-              className="hero-greeting-title"
+              className='hero-greeting-title'
               style={{ color: "#8DBAB5", margin: "0" }}
             >
-              {user.fullName}
+              {user.fullName.split(" ")[0]} {/* Only the first word */}
             </h1>
           ) : (
             <h1
-              className="hero-greeting-title"
+              className='hero-greeting-title'
               style={{ color: "#8DBAB5", margin: "0" }}
             >
               Guest
@@ -78,62 +78,53 @@ export const Hero = () => {
           )}
         </div>
 
-        <div className="hero-right-section">
-          <div className="hero-search-bar">
-            <div className="hero-search-section">
-              <IoSearch className="hero-search-icon" />
+        <div className='hero-right-section'>
+          <div className='hero-search-bar'>
+            <div className='hero-search-section'>
+              <IoSearch className='hero-search-icon' />
               <input
-                className="hero-input"
-                type="text"
-                placeholder="Search For events"
+                className='hero-input'
+                type='text'
+                placeholder='Search all'
                 value={searchTitle}
                 onChange={handleSearchChange}
               />
             </div>
-            <div className="hero-divider"></div>
-            <div className="hero-location-section">
-              <span className="hero-location-icon">
-                {/* Replace with your location icon */}
-              </span>
-              <MetroCityDropdown />
-              <span className="hero-dropdown-icon">
-                {/* Replace with your dropdown icon */}
-              </span>
-            </div>
+            <MetroCityDropdown />
           </div>
 
           {/* Display search results */}
           {isLoading && <p>Loading events...</p>}
           {isError && <p>Error fetching events.</p>}
           {eventData && eventData.data.events.length > 0 && (
-            <div className="relative">
+            <div className='relative'>
               <div
-                className="absolute mt-2 w-full bg-white shadow-lg rounded-lg z-50 font-sans custom-scrollbar"
+                className='absolute mt-2 w-full bg-white shadow-lg rounded-lg z-50 font-sans custom-scrollbar'
                 style={{ maxHeight: "300px", overflowY: "scroll" }}
               >
                 {eventData.data.events.map((event) => (
                   <Link
                     key={event._id}
                     href={`/event/${event._id}`}
-                    className="block text-inherit"
+                    className='block text-inherit'
                   >
-                    <div className="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-[#E7EFEE] transition-colors duration-300 cursor-pointer">
+                    <div className='flex items-center bg-gray-100 p-3 rounded-lg hover:bg-[#E7EFEE] transition-colors duration-300 cursor-pointer'>
                       <CldImage
-                        className="w-12 h-12 rounded-full object-cover"
-                        width="1080"
-                        height="1080"
+                        className='w-12 h-12 rounded-full object-cover'
+                        width='1080'
+                        height='1080'
                         src={event.bannerImage}
                         alt={event.title}
                       />
-                      <div className="ml-4">
-                        <h3 className="text-lg font-semibold">{event.title}</h3>
+                      <div className='ml-4'>
+                        <h3 className='text-lg font-semibold'>{event.title}</h3>
                         {/* <div className='text-xs text-gray-400'>
                           <span>Dignitary: </span>
                           <span className='font-medium'>
                             {event.dignitaryName}
                           </span>
                         </div> */}
-                        <p className="text-sm text-gray-500">
+                        <p className='text-sm text-gray-500'>
                           {formatSafeDate(event.eventStartDate)}
                         </p>
                       </div>
@@ -143,39 +134,38 @@ export const Hero = () => {
               </div>
             </div>
           )}
-
-          <p className="hero-para">
-            Create and book events, both online and offline.
-            <br />
-            Share, join, or host virtual events effortlessly.
-          </p>
         </div>
+        <p className='hero-para'>
+          Create and book events, both online and offline.
+          <br />
+          Share, join, or host virtual events effortlessly.
+        </p>
       </div>
 
-      <div className="hero-container" style={backgroundImageStyle}>
-        <div className="hero-top-notch">NEW!!!</div>
-        <div className="hero-event-card">
-          <h2 className="hero-event-title">GLOBAL STARTUPS CLUB NETWORKING</h2>
-          <p className="hero-event-date">SATURDAY, AUGUST 17</p>
+      <div className='hero-container' style={backgroundImageStyle}>
+        <div className='hero-top-notch'>NEW!!!</div>
+        <div className='hero-event-card'>
+          <h2 className='hero-event-title'>GLOBAL STARTUPS CLUB NETWORKING</h2>
+          <p className='hero-event-date'>SATURDAY, AUGUST 17</p>
 
-          <div className="hero-host-info">
-            <Image src={hostImage} alt="Picture of the Host" />
-            <div className="hero-host-details">
-              <p className="hero-host-name">DEVA STANLEY</p>
-              <p className="hero-host-title">Entrepreneur</p>
+          <div className='hero-host-info'>
+            <Image src={hostImage} alt='Picture of the Host' />
+            <div className='hero-host-details'>
+              <p className='hero-host-name'>DEVA STANLEY</p>
+              <p className='hero-host-title'>Entrepreneur</p>
             </div>
-            <div className="hero-arrow">
+            <div className='hero-arrow'>
               <FaLongArrowAltRight />
             </div>
           </div>
         </div>
-        <div className="hero-startup-buttons ">
-          <button className="hero-startup-btn">
-            <FaBell className="hero-startup-icon" />
+        <div className='hero-startup-buttons '>
+          <button className='hero-startup-btn'>
+            <FaBell className='hero-startup-icon' />
             Remind Me
           </button>
-          <button className="hero-startup-btn">
-            <MdGroups className="hero-startup-icon" />
+          <button className='hero-startup-btn'>
+            <MdGroups className='hero-startup-icon' />
             <span style={{ color: "#FB554C" }}>32</span>/120 participants
           </button>
         </div>

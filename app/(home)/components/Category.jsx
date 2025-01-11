@@ -1,77 +1,77 @@
-'use client'
+"use client"
 
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
+import React from "react"
+import Link from "next/link"
+import Image from "next/image"
 
 // Manual imports for all category images
-import FoodAndDrinkIcon from 'assets/category/foodanddrink.svg'
-import AdventureIcon from 'assets/category/Adventure.svg'
-import MusicIcon from 'assets/category/Music.svg'
-import ArtsIcon from 'assets/category/Arts.svg'
-import SportsIcon from 'assets/category/Sports.svg'
-import ComedyIcon from 'assets/category/Workshop.svg'
-import EntertainmentIcon from 'assets/category/Adventure.svg'
-import BusinessIcon from 'assets/category/Business.svg'
+import FoodAndDrinkIcon from "assets/category/foodanddrink.svg"
+import AdventureIcon from "assets/category/Adventure.svg"
+import MusicIcon from "assets/category/Music.svg"
+import ArtsIcon from "assets/category/Arts.svg"
+import SportsIcon from "assets/category/Sports.svg"
+import ComedyIcon from "assets/category/Workshop.svg"
+import EntertainmentIcon from "assets/category/Adventure.svg"
+import BusinessIcon from "assets/category/Business.svg"
 
 const categoryStyles = {
-  'food-and-drink': 'h-30 text-xl lg:h-50 lg:text-2xl',
-  adventure: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  seminar: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  music: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  arts: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  sports: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  comedy: 'h-30 text-xl lg:h-50 lg:text-2xl',
-  business: 'h-30 text-xl lg:h-50 lg:text-2xl',
+  "food-and-drink": "h-30 text-xl lg:h-50 lg:text-2xl",
+  adventure: "h-30 text-xl lg:h-50 lg:text-2xl",
+  seminar: "h-30 text-xl lg:h-50 lg:text-2xl",
+  music: "h-30 text-xl lg:h-50 lg:text-2xl",
+  arts: "h-30 text-xl lg:h-50 lg:text-2xl",
+  sports: "h-30 text-xl lg:h-50 lg:text-2xl",
+  comedy: "h-30 text-xl lg:h-50 lg:text-2xl",
+  business: "h-30 text-xl lg:h-50 lg:text-2xl",
 }
 
 const categories = [
   {
-    name: 'FOOD',
+    name: "FOOD",
     image: FoodAndDrinkIcon,
-    style: 'food-and-drink',
+    style: "food-and-drink",
   },
   {
-    name: 'ADVENTURE',
+    name: "ADVENTURE",
     image: AdventureIcon,
-    style: 'adventure',
+    style: "adventure",
   },
   {
-    name: 'Music',
+    name: "Music",
     image: MusicIcon,
-    style: 'music',
+    style: "music",
   },
   {
-    name: 'ARTS',
+    name: "ARTS",
     image: ArtsIcon,
-    style: 'arts',
+    style: "arts",
   },
   {
-    name: 'SPORTS',
+    name: "SPORTS",
     image: SportsIcon,
-    style: 'sports',
+    style: "sports",
   },
   {
-    name: 'COMEDY',
+    name: "COMEDY",
     image: ComedyIcon,
-    style: 'comedy',
+    style: "comedy",
   },
   {
-    name: 'Seminar',
+    name: "Seminar",
     image: EntertainmentIcon,
-    style: 'seminar',
+    style: "seminar",
   },
   {
-    name: 'BUSINESS',
+    name: "BUSINESS",
     image: BusinessIcon,
-    style: 'business',
+    style: "business",
   },
 ]
 
 export const Category = () => {
   return (
     <div className='common-container'>
-      <h1 className='text-black text-4xl font-light mb-6'>Category</h1>
+      <h1 className='text-black koulen-font text-4xl font-light'>Category</h1>
 
       {/* Large screen: 4 categories per row */}
       <div className='hidden lg:grid lg:grid-cols-4 lg:gap-6'>
@@ -90,7 +90,7 @@ export const Category = () => {
               height={80}
               className='w-12 h-12 lg:w-20 lg:h-20 mr-4'
             />
-            <div>
+            <div className='koulen-font'>
               <span className='text-orange-500'>"</span>
               {category.name}
               <span className='text-orange-500'>"</span>
