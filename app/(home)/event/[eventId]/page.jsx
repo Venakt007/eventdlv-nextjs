@@ -292,7 +292,9 @@ const EventDetails = ({ params }) => {
                 </ul>
               </div>
             </div>
-            <GoogleMap location={eventData.mapLocation} />
+            <div className="hidden md:flex flex-col">
+              <GoogleMap location={eventData.mapLocation} />
+            </div>
           </div>
 
           {/* Right Section */}
@@ -449,7 +451,7 @@ const EventDetails = ({ params }) => {
 
             {/* Organized By Section */}
             <Link
-              href={`/organizerprofile/${eventData?.organizerId?._id}`}
+              href={`/organiser/${eventData?.organiserId._id}`}
               className="cursor-pointer"
             >
               <div className="bg-white border border-gray-300 p-2 sm:p-4 rounded-lg flex items-center mb-4 sm:mb-6">

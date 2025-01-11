@@ -1,0 +1,165 @@
+# This workflow will build and deploy a Next.js 14 application across different environments
+name: Next.js CI/CD
+on:
+  push:
+    branches: 
+      - main
+      - production
+      - development
+jobs:
+  build:
+    runs-on: self-hosted
+    
+    strategy:
+      matrix:
+        node-version: [20.x]
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    
+    # Clean installation and build directories
+    - name: Clean directories
+      run: |
+        echo "Cleaning previous build files..."
+        rm -rf .next
+        rm -rf node_modules
+
+
+     # Setup environment variables
+    - name: Setup Environment
+      run: |
+        touch .env
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          echo "${{ secrets.MAIN_ENV_FILE }}" > .env
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          echo "${{ secrets.PROD_ENV_FILE }}" > .env
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          echo "${{ secrets.DEV_ENV_FILE }}" > .env
+        fi
+    # Install dependencies and build with verbose output
+    - name: Install dependencies and build
+      run: |
+        echo "Installing dependencies..."
+        npm ci
+        npm install sharp
+        
+        echo "Starting Next.js build..."
+        npm run build
+        
+        echo "Verifying build output..."
+        ls -la .next/
+        
+        if [ ! -d ".next" ]; then
+          echo "Error: .next directory was not generated!"
+          exit 1
+        fi
+        
+        if [ ! -f ".next/BUILD_ID" ]; then
+          echo "Error: BUILD_ID file was not generated!"
+          exit 1
+        fi
+      
+
+
+    # Set deployment path based on branch
+    - name: Set Deployment Path
+      id: set-path
+      run: |
+        if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/main" >> $GITHUB_ENV
+        elif [[ "${{ github.ref }}" == "refs/heads/production" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/production" >> $GITHUB_ENV
+        elif [[ "${{ github.ref }}" == "refs/heads/development" ]]; then
+          echo "DEPLOY_PATH=/home/githubrunner/deployfrontendtest/development" >> $GITHUB_ENV
+        fi
+
+    # Create backup of existing deployment
+    - name: Backup Existing Deployment
+      run: |
+        if [ -d "$DEPLOY_PATH" ]; then
+          echo "Creating backup of existing deployment..."
+          rm -rf "$DEPLOY_PATH.backup"
+          cp -r "$DEPLOY_PATH" "$DEPLOY_PATH.backup"
+        fi
+
+    # Deploy the application with detailed build verification
+    - name: Deploy Application
+      run: |
+        echo "Deploying to $DEPLOY_PATH"
+        
+        # Remove existing deployment if it exists
+        rm -rf $DEPLOY_PATH
+        
+        # Create new deployment directory
+        mkdir -p $DEPLOY_PATH
+        
+        # Copy files with verbose output
+        echo "Copying project files..."
+        cp -Rv ./* $DEPLOY_PATH/
+        
+        echo "Copying .next directory..."
+        cp -Rv .next $DEPLOY_PATH/
+        
+        echo "Copying environment file..."
+        cp -v .env $DEPLOY_PATH/
+        
+        # Navigate to deployment directory
+        cd $DEPLOY_PATH
+        
+        # Install production dependencies
+        echo "Installing production dependencies..."
+        npm ci --omit=dev
+        npm install sharp
+        
+        # Verify build artifacts
+        echo "Verifying final build artifacts..."
+        ls -la .next/
+        
+        # Final build verification
+        if [ ! -d ".next" ]; then
+          echo "Error: .next directory not found in deployment!"
+          exit 1
+        fi
+        
+        if [ ! -f ".next/BUILD_ID" ]; then
+          echo "Error: BUILD_ID file not found in deployment!"
+          exit 1
+        fi
+        
+        # If using standalone output, verify and handle it
+        if [ -d ".next/standalone" ]; then
+          echo "Standalone build detected, copying standalone files..."
+          cp -Rv .next/standalone/* ./
+        fi
+        
+        # Set proper permissions
+        echo "Setting proper permissions..."
+        chmod -R 755 .next/
+        
+        echo "Deployment completed successfully!"
+
+    # Handle deployment failure
+    - name: Handle Deployment Failure
+      if: failure()
+      run: |
+        echo "Deployment failed. Starting rollback procedure..."
+        if [ -d "$DEPLOY_PATH.backup" ]; then
+          echo "Backup found, performing rollback..."
+          rm -rf $DEPLOY_PATH
+          mv "$DEPLOY_PATH.backup" $DEPLOY_PATH
+          echo "Rollback completed successfully"
+        else
+          echo "No backup found for rollback"
+          exit 1
+        fi
+       
+        - name: Restart PM2 Processes
+         run: |
+          echo "Restarting all PM2 processes..."
+          pm2 restart all
+
