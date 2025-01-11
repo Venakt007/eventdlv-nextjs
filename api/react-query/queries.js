@@ -8,6 +8,7 @@ import {
 import { useMutation } from "@tanstack/react-query"
 import { applyOrganiser, getAllEventByOrgId } from "../organiser"
 import { toast } from "sonner"
+import { getOrganiserById } from '../organiser'
 
 //------------------Event Routes Start------------------//
 
@@ -123,6 +124,20 @@ export const useGetAllEventByOrgId = (id) => {
     },
     onError: (error) => {
       console.error("Error fetching Events:", error)
+    },
+  })
+}
+
+export const useGetOrganiserById = (id) => {
+  return useQuery({
+    queryKey: ["organiserbyid", id],
+    queryFn: () => getOrganiserById(id),
+    enabled: !!id,
+    onSuccess: (data) => {
+      console.log("Organiser fetched successfully:", data)
+    },
+    onError: (error) => {
+      console.error("Error fetching Organiser:", error)
     },
   })
 }
