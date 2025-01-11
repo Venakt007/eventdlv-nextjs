@@ -44,9 +44,20 @@ export const applyOrganiser = async (data) => {
 // Get All Events By Organiser ID
 export const getAllEventByOrgId = async (id) => {
   return await handleApiCall(async () => {
-    const response = await axios.get(`${API_URL}/getevents?organiserId:${id}`, {
+    const response = await axios.get(`${API_URL}/getevents?organiserId=${id}`, {
       withCredentials: true,
     })
     return response.data.data.events
+  })
+}
+
+export const getOrganiserById = async (id) => {
+  return await handleApiCall(async () => {
+    const response = await axios.get(`${API_URL}/getorg?organiserId=${id}`, {
+      withCredentials: true,
+    })    
+    console.log(response);
+    
+    return response.data.data
   })
 }
