@@ -4,17 +4,15 @@ import { FaArrowLeft } from 'react-icons/fa'
 import googleLogo from 'assets/icons/google.svg'
 import facebookLogo from 'assets/icons/Facebook.svg'
 import appleLogo from 'assets/icons/apple.svg'
-import SendOtpForm from '@/components/auth/SendOtpForm'
-import { useRouter } from 'next/navigation' // Corrected import for Next.js navigation
-import AuthLayout from '@/components/layout/AuthLayout'
+import SendOtpForm from '@/components/forms/auth/SendOtpForm'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import withMainLayout from '@/components/layout/withMainLayout'
 
 const ForgotPassword = () => {
-  const router = useRouter() // Use Next.js router instead of useNavigate
+  const router = useRouter() //
 
   return (
-    <AuthLayout>
+    <>
       <div className='flex flex-col px-4'>
         {/* Back Button */}
         <button
@@ -67,8 +65,8 @@ const ForgotPassword = () => {
           {/* <div className="flex-grow border-t border-gray-300"></div> */}
         </div>
       </div>
-    </AuthLayout>
+    </>
   )
 }
 
-export default withMainLayout(ForgotPassword)
+export default ForgotPassword

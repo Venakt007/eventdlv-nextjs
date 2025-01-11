@@ -7,6 +7,7 @@ const initialState = {
   user: null,
   statusCode: null,
   isAuthenticated: false,
+  isRouting: false,
   loading: false,
   error: null,
   globalMessage: null,
@@ -79,7 +80,7 @@ export const sendOtp = createAsyncThunk(
       return { ...data, email }
     } catch (error) {
       return rejectWithValue(
-        error.response?.data || { message: 'Failed to send OTP' }
+        error.response.data || { message: 'Failed to send OTP' }
       )
     }
   }
@@ -137,10 +138,16 @@ const authSlice = createSlice({
       state.error = null
       state.statusCode = null
     },
+    routingDone: (state) => {
+      state.isRouting = true
+    },
     logout: (state) => {
       state.user = null
       state.isAuthenticated = false
       state.pendingVerificationEmail = null
+    },
+    updateLikedEvents: (state, action) => {
+      state.user.likedEvent = action.payload
     },
   },
   extraReducers: (builder) => {
@@ -152,8 +159,6 @@ const authSlice = createSlice({
         state.message = null
       })
       .addCase(loginUser.fulfilled, (state, action) => {
-        console.log(action.payload)
-
         state.loading = false
         state.user = action.payload.data.user
         state.message = action.payload.message || 'Login successful'
@@ -174,6 +179,7 @@ const authSlice = createSlice({
       .addCase(logoutUser.fulfilled, (state, action) => {
         state.globalMessage = action.payload.message
         state.user = null
+        state.statusCode = action.payload.statusCode
         state.isAuthenticated = false
         state.pendingVerificationEmail = null
       })
@@ -183,6 +189,7 @@ const authSlice = createSlice({
           action.payload.statusCode === 401 ||
           action.payload.statusCode === 403
         ) {
+          state.statusCode = 202
           state.globalMessage = 'Logout Successfully'
           state.user = null
           state.isAuthenticated = false
@@ -239,6 +246,7 @@ const authSlice = createSlice({
         if (action.payload.statusCode === 401) {
           state.globalMessage = action.payload.message
         }
+        state.globalMessage = action.payload.message
         state.message = action.payload.message
         state.currentLoading = false
         state.isAuthenticated = false
@@ -276,5 +284,6 @@ const authSlice = createSlice({
   },
 })
 
-export const { clearAuthMessage, logout } = authSlice.actions
+export const { clearAuthMessage, logout, routingDone, updateLikedEvents } =
+  authSlice.actions
 export default authSlice.reducer

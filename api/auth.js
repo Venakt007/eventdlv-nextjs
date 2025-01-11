@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { handleApiCall } from './apiUtils'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/user'
 
@@ -86,7 +87,7 @@ export const sendOtp = async ({ email }) => {
     return response.data
   } catch (error) {
     console.error(error)
-    throw error.response.data
+    throw error
   }
 }
 
@@ -114,42 +115,7 @@ export const resetPassword = async ({
   }
 }
 
-// Refresh Token
-export const refreshToken = async () => {
-  try {
-    const response = await axios.post(
-      `${API_URL}/refreshtoken`,
-      {},
-      {
-        withCredentials: true,
-      }
-    )
-    return response.data
-  } catch (error) {
-    console.error('Error refreshing token:', error)
-    throw error
-  }
-}
-
 // ----------------------------------Secured API's--------------------------------------
-
-// Wrapper function to handle API calls
-const handleApiCall = async (apiFunction, ...args) => {
-  try {
-    return await apiFunction(...args)
-  } catch (error) {
-    if (error.response?.status === 401) {
-      try {
-        await refreshToken()
-        return await apiFunction(...args)
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError)
-        throw refreshError
-      }
-    }
-    throw error
-  }
-}
 
 // Get user data with token refresh logic
 export const getUserData = async () => {
@@ -177,6 +143,7 @@ export const changePassword = async ({ oldPassword, newPassword }) => {
 export const changeAvtar = async ({ file }) => {
   const formData = new FormData()
   formData.append('avatar', file)
+  console.log(file)
 
   const config = {
     headers: {

@@ -37,8 +37,6 @@ const Navbar = () => {
   const toggleProfileMenu = (e) => {
     e.stopPropagation()
     if (isProfileMenuOpen == true) {
-      console.log(isProfileMenuOpen)
-
       setIsProfileMenuOpen(false)
     } else if (isProfileMenuOpen == false) {
       setIsProfileMenuOpen(true)
@@ -80,7 +78,7 @@ const Navbar = () => {
   }
 
   return (
-    <nav className='bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between  font-semibold '>
+    <nav className='bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between  font-semibold font-sans'>
       <Link href='/' onClick={handleLinkClick}>
         <div className='flex items-center space-x-5'>
           <Image
@@ -94,8 +92,8 @@ const Navbar = () => {
       <div className='md:hidden flex items-center' ref={menuRef}>
         {isAuthenticated && (
           <>
-            <Link href='/user/create-event' onClick={handleLinkClick}>
-              <button className='flex items-center space-x-1 mr-4 border-2 border-white rounded-full px-3 md:py-2 py-2'>
+            <Link href='/event/create-event' onClick={handleLinkClick}>
+              <button className='flex items-center space-x-1 mr-4 border-2 border-white rounded-full px-3 md:py-2 py-2 shadow-inner-outer'>
                 <Image
                   src={createEventIcon}
                   alt='Create Event'
@@ -137,11 +135,11 @@ const Navbar = () => {
               </li>
               <li>
                 <Link
-                  href='/organizer'
+                  href='/organiser'
                   className='block px-4 py-2 hover:bg-gray-200'
                   onClick={handleLinkClick}
                 >
-                  Organizer
+                  Organiser
                 </Link>
               </li>
               <li>
@@ -192,8 +190,8 @@ const Navbar = () => {
       {isAuthenticated ? (
         <div className='hidden md:flex items-center space-x-2'>
           <div className='flex items-center space-x-6'>
-            <Link href='/user/create-event' onClick={handleLinkClick}>
-              <button className='flex items-center space-x-2 border-2 border-white rounded-full px-4 md:py-2 py-2'>
+            <Link href='/event/create-event' onClick={handleLinkClick}>
+              <button className='flex items-center space-x-2 border-2 border-white rounded-full px-4 md:py-2 py-2 shadow-inner-outer'>
                 <Image
                   src={createEventIcon}
                   alt='Create Event'
@@ -258,11 +256,11 @@ const Navbar = () => {
                 </li>
                 <li>
                   <Link
-                    href='/organizer'
+                    href='/organiser'
                     className='block px-4 py-2 hover:bg-gray-200'
                     onClick={handleLinkClick}
                   >
-                    Organizer
+                    Organiser
                   </Link>
                 </li>
                 <li>

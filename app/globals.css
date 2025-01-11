@@ -1,13 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Koulen:wght@400&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Koulen:wght@400&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   background-color: #f3f3f3;
+}
+
+/* global.css */
+.koulen-font {
+  font-family: "Koulen", sans-serif;
+}
+/* global.css */
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+  @apply bg-white border border-gray-300 text-gray-700 rounded-md px-4 py-2 focus:outline-none focus:ring focus:ring-blue-500;
+}
+
+.form-container label {
+  @apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+.form-container select {
+  @apply bg-white focus:ring-blue-500;
 }
 
 /* General Layout */
@@ -80,4 +100,794 @@ body {
   align-items: center;
   justify-content: center;
   height: 100vh;
+}
+
+/* -------------------------------------------------------- */
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #dcdcde;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #5c5c7b;
+  border-radius: 50px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #7878a3;
+}
+
+.common-container {
+  @apply flex flex-col flex-1 gap-5 pt-3 pb-5 px-6 md:px-8 lg:px-14 custom-scrollbar;
+}
+
+/* All Users */
+.user-container {
+  @apply max-w-5xl flex flex-col items-start w-full gap-4 md:gap-9;
+}
+
+.common-container h1 {
+  color: #4e4f51;
+}
+
+.event-card-navigation-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.group-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 40px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #5c5c7b #dcdcde;
+}
+
+.group-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.group-container::-webkit-scrollbar-track {
+  background: #dcdcde;
+}
+
+.group-container::-webkit-scrollbar-thumb {
+  background: #5c5c7b;
+  border-radius: 10px;
+}
+
+.group-container::-webkit-scrollbar-thumb:hover {
+  background: #7878a3;
+}
+
+.group-component {
+  flex: 0 0 calc(32.333% - 50px);
+  /* Adjusted for horizontal scrolling */
+  display: block;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  background-color: #ffffff;
+  border-radius: 30px 30px 30px 30px;
+  padding-bottom: 20px;
+  box-shadow: 0px 43px 12px rgba(122, 122, 122, 0),
+    0px 28px 11px rgba(122, 122, 122, 0.01),
+    0px 16px 9px rgba(122, 122, 122, 0.05),
+    0px 7px 7px rgba(122, 122, 122, 0.09), 0px 2px 4px rgba(122, 122, 122, 0.1);
+  min-width: 257px;
+  max-width: 357px;
+}
+
+.event-card-image {
+  width: 100%;
+  height: 141px;
+  border-radius: 30px 30px 0px 0px;
+  object-fit: cover;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 13px;
+}
+
+.event-title {
+  font-size: 1.25rem;
+  font-weight: medium;
+  max-width: 100%;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.event-location,
+.event-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.event-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.event-price {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #fb554c;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.event-group-icons {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  padding-right: 20px;
+  flex-shrink: 0;
+}
+
+/* Medium screens (e.g., tablets) */
+@media (max-width: 768px) {
+  .event-price {
+    font-size: 18px;
+    /* Slightly decrease font size for medium screens */
+  }
+
+  .event-group-icons {
+    gap: 3px;
+    padding-right: 20px;
+  }
+
+  .eventslides-container {
+    padding: 10px 0px 10px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-bottom {
+    padding: 8px;
+  }
+
+  .event-price {
+    font-size: 16px;
+  }
+
+  .event-group-icons {
+    gap: 2px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .group-component {
+    flex: 0 0 calc(50% - 20px);
+  }
+}
+
+@media (max-width: 480px) {
+  .group-component {
+    flex: 0 0 89%;
+  }
+}
+
+/* Hide scrollbar for WebKit browsers */
+.group-container::-webkit-scrollbar {
+  display: none;
+}
+
+.group-container {
+  scrollbar-width: none;
+}
+
+.group-container {
+  -ms-overflow-style: none;
+}
+
+.button-container {
+  position: absolute;
+  right: 0;
+  margin: 20px;
+  /* Aligns the button container to the right edge of the parent */
+  /* Centers the button vertically within the parent */
+  transform: translateY(-50%);
+  /* Centers the button vertically */
+}
+
+.button {
+  background-color: transparent;
+  border: 2px solid black;
+  border-radius: 30px;
+  /* Adjust the radius for rounded corners */
+  padding: 5px 30px;
+  /* Adjust padding as needed */
+  color: black;
+  font-family: "Koulen", sans-serif;
+  /* Use your preferred font */
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  /* Removes underline for links */
+  display: inline-flex;
+  /* Changed to flex to align items */
+  align-items: center;
+  /* Center items vertically */
+  gap: 8px;
+  /* Space between icon and text */
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  /* Smooth transition for hover effects */
+}
+
+@media (max-width: 768px) {
+  .button {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .button {
+    font-size: 0.8rem;
+  }
+}
+
+.button:hover {
+  background-color: black;
+  /* Background color on hover */
+  color: white;
+  /* Text color on hover */
+}
+
+.button:focus {
+  outline: none;
+  /* Removes default focus outline */
+}
+
+.button-icon {
+  width: 20px;
+  /* Adjust size of the icon */
+  height: 20px;
+  /* Adjust size of the icon */
+  transition: filter 0.3s;
+  /* Smooth transition for filter */
+}
+
+/* Apply hover effect to the button and its icon */
+.button:hover .button-icon {
+  filter: invert(1);
+  /* Inverts the color of the icon */
+}
+
+.button-div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Space between buttons */
+  margin-left: 15px;
+  /* Add some margin from the "View All" button */
+}
+
+.left-button,
+.right-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid #4e4f51;
+  /* Subtle border color */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.left-button {
+  border-color: #4e4f51;
+}
+
+.left-button:hover {
+  background-color: #f3f3f3;
+  border-color: #000;
+}
+
+.right-button {
+  background-color: #4e4f51;
+}
+
+.right-button:hover {
+  background-color: #4e4f51;
+}
+
+.left-button img,
+.right-button img {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.left-button:hover img {
+  transform: translateX(-3px);
+}
+
+.right-button:hover img {
+  transform: translateX(3px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .button-div {
+    gap: 5px;
+    margin-left: 10px;
+  }
+
+  .left-button,
+  .right-button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .left-button img,
+  .right-button img {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.background-1 {
+  background-color: #f3f3f3;
+}
+
+/* ------------------Hero Page------------------ */
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap; /* Ensures wrapping for small screens */
+  padding: 0 1rem;
+}
+
+.hero-greeting-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.hero-greeting-title {
+  font-family: "Koulen";
+  line-height: 1;
+  letter-spacing: 3px;
+  font-size: 96;
+  /* Default font size for large screens */
+}
+
+/* Responsive font size for medium screens */
+@media (max-width: 1200px) {
+  .hero-greeting-title {
+    font-size: 50px;
+  }
+}
+
+/* Responsive font size for small screens */
+@media (max-width: 768px) {
+  .hero-greeting-title {
+    font-size: 38px;
+  }
+}
+
+/* Responsive font size for very small screens */
+@media (max-width: 480px) {
+  .hero-greeting-title {
+    font-size: 40px;
+  }
+}
+
+.hero-right-section {
+  flex: 2; /* Takes more space compared to hero-greeting-section */
+  margin-top: 2em;
+}
+/* Move .hero-right-section to the top on small screens */
+@media (max-width: 768px) {
+  .hero-top {
+    flex-direction: column; /* Stack items vertically */
+  }
+  .hero-right-section {
+    order: -1; /* Move .hero-right-section to the top */
+    margin-top: 0; /* Reset margin for better spacing */
+  }
+}
+.hero-search-bar {
+  display: flex;
+  background-color: white;
+  border-radius: 30px;
+  padding: 0 20px;
+  max-width: 586px;
+  width: 100%;
+  height: 60px;
+  margin-bottom: 1em;
+  /* Removed fixed positioning */
+}
+
+/* Move .hero-right-section to the top on small screens */
+@media (max-width: 768px) {
+  .hero-search-bar {
+    max-width: 620px;
+  }
+}
+.hero-search-section {
+  display: flex;
+  align-items: center;
+  flex: 2;
+  /* Make search section larger */
+}
+.hero-location-section {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  position: relative;
+}
+
+.hero-input2 {
+  width: 40px;
+}
+.hero-search-icon {
+  font-size: 28px;
+  margin-right: 1rem;
+}
+.dropdown-list {
+  position: absolute;
+  top: 100%; /* Aligns below the input */
+  left: 0;
+  width: 130%; /* Ensure width matches your design */
+  background-color: white;
+  border: 1px solid #ccc;
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 5px;
+}
+
+.dropdown-item {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
+}
+
+.hero-input {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  width: 100%;
+}
+
+.hero-divider {
+  width: 100%;
+}
+
+.hero-divider {
+  height: 60px;
+  width: 2px;
+  background-color: #ddd;
+  margin: 0 10px;
+}
+
+.hero-input::placeholder {
+  color: #000;
+}
+
+.hero-input[type="text"] {
+  border: none;
+  border-radius: 0;
+}
+
+.hero-location-icon {
+  color: green;
+  /* Set location icon color to green */
+  font-size: 28px;
+  /* Adjust size if needed */
+  margin-right: 0.5rem;
+}
+
+.hero-dropdown-icon {
+  font-size: 20px;
+  /* Adjust size for the dropdown icon */
+  color: #000;
+  /* Color for the dropdown icon */
+}
+
+.hero-para {
+  font-size: 16px;
+  text-align: right;
+  margin-top: 8rem;
+}
+
+@media (max-width: 768px) {
+  .hero-para {
+    font-size: 12px;
+    text-align: right;
+    margin-top: 2rem;
+    display: none;
+  }
+}
+
+.hero-container {
+  position: relative;
+  margin-top: 3rem;
+  border-radius: 2rem;
+  padding: 3rem;
+}
+
+.hero-top-notch {
+  height: 5.5em;
+  /* Base size for larger screens */
+  width: 5.5em;
+  /* Base size for larger screens */
+  background-color: #fb554c;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  /* Center it on larger screens */
+  top: -3.1em;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  /* Use rem for scalability */
+  transform: translateX(-50%);
+  /* Center using transform */
+}
+
+/* Media query for smaller screens */
+@media (max-width: 640px) {
+  .hero-top-notch {
+    height: 4em;
+    /* Adjust height for smaller screens */
+    width: 4em;
+    /* Adjust width for smaller screens */
+    font-size: 1.5rem;
+    /* Smaller font size for mobile */
+    top: -2.5em;
+    /* Adjust position for smaller screens */
+  }
+}
+
+.hero-event-card {
+  width: 100%;
+  /* Full width on small screens */
+  max-width: 320px;
+  /* Limit maximum width on larger screens */
+  height: auto;
+  /* Allow height to adjust based on content */
+  padding: 1rem;
+  /* Adjust padding for smaller screens */
+  background-color: #f9f9f9;
+  border-radius: 1rem;
+  /* Adjust border radius */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  position: relative;
+  font-family: "Arial", sans-serif;
+}
+
+.hero-event-title {
+  font-size: 15px;
+  /* Use rem for scalability */
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.hero-event-date {
+  font-size: 1em;
+  /* Keep this responsive */
+  color: #ff5a5f;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  /* Adjust margin */
+}
+
+.hero-host-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Allow wrapping for smaller screens */
+}
+
+.hero-host-image {
+  width: 40px;
+  /* Adjust for mobile */
+  height: 40px;
+  /* Adjust for mobile */
+  border-radius: 0.5rem;
+  /* Smaller border radius */
+}
+
+.hero-host-name {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.hero-host-title {
+  font-size: 0.8em;
+  /* Adjust font size */
+  color: #7f7f7f;
+  margin: 0;
+}
+
+.hero-arrow {
+  font-size: 1.5em;
+  color: #ff5a5f;
+  margin-top: 1rem;
+  /* Adjust margin for smaller screens */
+  cursor: pointer;
+}
+
+.hero-startup-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-startup-btn {
+  padding: 0.5em 1em;
+  /* Adjust padding for mobile */
+  outline: none;
+  border: none;
+  border-radius: 5em;
+  font-weight: bold;
+}
+
+.hero-startup-icon {
+  font-size: 1.2em;
+  /* Adjust icon size */
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Media query for larger screens */
+@media (min-width: 640px) {
+  .hero-event-card {
+    padding: 2rem;
+    /* Increase padding for larger screens */
+  }
+
+  .hero-event-title {
+    font-size: 15px;
+    /* Increase font size for larger screens */
+  }
+
+  .hero-host-image {
+    width: 50px;
+    /* Original size for larger screens */
+    height: 50px;
+    /* Original size for larger screens */
+  }
+
+  .hero-host-title {
+    font-size: 1em;
+    /* Original size for larger screens */
+  }
+}
+
+@layer base {
+  :root {
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.settings-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0f2f1;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-left: 5px;
+  cursor: pointer;
 }

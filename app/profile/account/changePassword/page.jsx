@@ -1,13 +1,10 @@
 import React from 'react'
-import ChangePasswordForm from '@/components/auth/ChangePasswordForm'
-import ProfileLayout from '@/layout/ProfileLayout'
+import ChangePasswordForm from '@/components/forms/auth/ChangePasswordForm'
 
 const ChangePassword = () => {
   return (
     <>
-      <ProfileLayout>
-        <ChangePasswordForm />
-      </ProfileLayout>
+      <ChangePasswordForm />
     </>
   )
 }
