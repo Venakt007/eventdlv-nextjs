@@ -47,7 +47,25 @@ export const getAllEventByOrgId = async (id) => {
     const response = await axios.get(`${API_URL}/getevents?organiserId=${id}`, {
       withCredentials: true,
     })
+    console.log(response.data.data);
+    
     return response.data.data.events
+  })
+}
+
+export const getAllEventByOrgIdPaginated = async (id,page=1,limit=10) => {
+  return await handleApiCall(async () => {
+    const response = await axios.get(`${API_URL}/getevents?organiserId=${id}&page=${page}&limit=${limit}`, {
+      withCredentials: true,
+    })
+    // console.log(response.data.data);
+    
+    return {
+      events: response.data.data.events,
+      totalEvents: response.data.data.totalEvents,
+      currentPage: response.data.data.currentPage,
+      totalPages: response.data.data.totalPages
+    }
   })
 }
 
@@ -56,8 +74,6 @@ export const getOrganiserById = async (id) => {
     const response = await axios.get(`${API_URL}/getorg?organiserId=${id}`, {
       withCredentials: true,
     })    
-    console.log(response);
-    
     return response.data.data
   })
 }

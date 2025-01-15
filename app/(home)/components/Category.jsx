@@ -27,12 +27,12 @@ const categoryStyles = {
 
 const categories = [
   {
-    name: 'FOOD',
+    name: 'Food',
     image: FoodAndDrinkIcon,
     style: 'food-and-drink',
   },
   {
-    name: 'ADVENTURE',
+    name: 'Adventure',
     image: AdventureIcon,
     style: 'adventure',
   },
@@ -42,17 +42,17 @@ const categories = [
     style: 'music',
   },
   {
-    name: 'ARTS',
+    name: 'Arts',
     image: ArtsIcon,
     style: 'arts',
   },
   {
-    name: 'SPORTS',
+    name: 'Sports',
     image: SportsIcon,
     style: 'sports',
   },
   {
-    name: 'COMEDY',
+    name: 'Comedy',
     image: ComedyIcon,
     style: 'comedy',
   },
@@ -62,7 +62,7 @@ const categories = [
     style: 'seminar',
   },
   {
-    name: 'BUSINESS',
+    name: 'Business',
     image: BusinessIcon,
     style: 'business',
   },

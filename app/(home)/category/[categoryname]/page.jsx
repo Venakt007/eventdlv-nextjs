@@ -88,6 +88,8 @@ const CategoryPage = ({ params }) => {
     error: categoryerror,
   } = useGetAllPublisedEvent(defaultFilters)
 
+  console.log(categoryEvents)
+
   const eventList = categoryEvents?.data?.events
 
   const handleSearch = (e) => {

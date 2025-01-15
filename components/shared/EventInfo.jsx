@@ -82,8 +82,6 @@ const EventInfoPage = () => {
     maplocation,
   } = eventData
 
-  console.log(eventData)
-
   const words = description?.split(' ')
 
   const toggleExpansion = () => {

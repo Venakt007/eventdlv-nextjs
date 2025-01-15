@@ -6,9 +6,10 @@ import {
   likeEvent,
 } from "../event"
 import { useMutation } from "@tanstack/react-query"
-import { applyOrganiser, getAllEventByOrgId } from "../organiser"
+import { applyOrganiser, getAllEventByOrgId, getAllEventByOrgIdPaginated } from "../organiser"
 import { toast } from "sonner"
 import { getOrganiserById } from '../organiser'
+import { getEventByHashtag } from "../hashtag"
 
 //------------------Event Routes Start------------------//
 
@@ -128,6 +129,20 @@ export const useGetAllEventByOrgId = (id) => {
   })
 }
 
+export const useGetAllEventByOrgIdPaginated = (id, page = 1, limit = 5) => {
+  return useQuery({
+    queryKey: ["eventbyorgid", id, page, limit],
+    queryFn: () => getAllEventByOrgIdPaginated(id, page, limit),
+    enabled: !!id,
+    onSuccess: (data) => {
+      console.log("All Events fetched successfully:", data)
+    },
+    onError: (error) => {
+      console.error("Error fetching Events:", error)
+    },
+  })
+}
+
 export const useGetOrganiserById = (id) => {
   return useQuery({
     queryKey: ["organiserbyid", id],
@@ -143,3 +158,21 @@ export const useGetOrganiserById = (id) => {
 }
 
 //------------------Organiser Routes End------------------//
+
+//------------------Hashtag Routes Start------------------//
+
+export const useGetEventByHashtag = (hashtagId) => {
+  return useQuery({
+    queryKey: ["hashtagid", hashtagId],
+    queryFn: () => getEventByHashtag(hashtagId),
+    enabled: !!hashtagId,
+    onSuccess: (data) => {
+      console.log("Event fetched successfully:", data)
+    },
+    onError: (error) => {
+      console.error("Error fetching Event:", error)
+    },
+  })
+}
+
+//------------------Hashtag Routes End------------------//

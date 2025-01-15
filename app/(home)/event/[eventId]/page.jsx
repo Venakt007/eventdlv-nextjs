@@ -40,6 +40,7 @@ const EventDetails = ({ params }) => {
   const [isAccepted, setIsAccepted] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
   const wordLimit = 20
+ 
 
   useEffect(() => {
     if (eventData && eventData?.eventStartDate) {
@@ -87,9 +88,7 @@ const EventDetails = ({ params }) => {
     city,
     maplocation,
   } = eventData
-
-  console.log(eventData)
-
+  
   const words = description?.split(" ")
 
   const toggleExpansion = () => {
@@ -197,19 +196,23 @@ const EventDetails = ({ params }) => {
                 )}
               </button>
             )}
-
+         
             <div className="flex flex-wrap mt-4">
               {hashtagIds &&
                 hashtagIds.length > 0 &&
                 hashtagIds.map((hashtag, index) => (
+                  <Link key={index} href={`/hashtag/${hashtag._id}`}>
                   <span
                     key={index}
                     className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
+                   
                   >
                     #{hashtag.name}
                   </span>
+                  </Link>
                 ))}
             </div>
+          
             <div className="mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Utilities Section */}
               <div className="hidden md:flex flex-col">
