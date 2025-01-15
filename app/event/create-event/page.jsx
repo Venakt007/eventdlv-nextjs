@@ -197,7 +197,7 @@ export default function CreateEventPage() {
     <>
       <div className="bg-[#d0f5f0] inset-0 bg-[radial-gradient(#838485_0.5px,transparent_1px)] [background-size:16px_16px] h-[100px] flex items-center">
         <h1
-          className="text-4xl bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-violet-500 font-thin px-4 sm:px-10 md:px-20 py-6 relative inline-block"
+          className="text-4xl bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-violet-500 font-thin px-4 sm:px-10 md:px-20 py-6 relative inline-block koulen-font"
           style={{
             textDecoration: "underline",
             textDecorationColor: "#EBBD5B",
