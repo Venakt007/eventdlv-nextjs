@@ -1,6 +1,6 @@
 "use client"
 
-import React, { use } from "react"
+import React, { use, useState } from "react"
 import { CldImage } from "next-cloudinary"
 import {
   FaCheckCircle,
@@ -18,26 +18,38 @@ import {
 // import EventCard from '../EventCard'
 import {
   useGetAllEventByOrgId,
+  useGetAllPublicEventByOrgId,
   useGetOrganiserById,
 } from "@/api/react-query/queries"
 import EventCard from "@/components/shared/EventCard"
 import { Loader2 } from "lucide-react"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 
 const ShowOrganizerProfile = ({ params }) => {
   const organiserId = use(params).orgniserId || params.orgniserId
+  const [currentPage, setCurrentPage] = useState(1)
 
-  const { data: events, isLoading: eventLoading } =
-    useGetAllEventByOrgId(organiserId)
+  const { data: events, isLoading: eventLoading } = useGetAllPublicEventByOrgId(
+    { organiserId: organiserId }
+  )
   const {
     data: organiserData,
     isLoading,
     isError,
     error,
   } = useGetOrganiserById(organiserId)
-
   console.log(events)
-  console.log(organiserData)
 
+  const handlePageChange = (page) => {
+    setCurrentPage(page)
+  }
   // Handle loading state
   if (eventLoading || isLoading) {
     return (
@@ -106,7 +118,7 @@ const ShowOrganizerProfile = ({ params }) => {
             {/* Name and Follower Count */}
             <div>
               <h2 className="text-2xl font-bold flex items-center">
-                {organiserData.name}
+                {organiserData.fullName}
                 {organiserData.status === "verified" && (
                   <FaCheckCircle className="text-blue-500 ml-2" size={24} />
                 )}
@@ -210,8 +222,8 @@ const ShowOrganizerProfile = ({ params }) => {
               Past & Upcoming Events
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-24">
-              {events.length ? (
-                events.map((event) => (
+              {events?.events?.length ? (
+                events?.events?.map((event) => (
                   <EventCard key={event._id} event={event} />
                 ))
               ) : (
@@ -220,6 +232,55 @@ const ShowOrganizerProfile = ({ params }) => {
             </div>
           </div>
         </div>
+        {/* Pagination Controls */}
+        {events && events.totalPages > 0 && (
+          <div className="flex justify-center mt-6">
+            <Pagination>
+              <PaginationContent>
+                {/* Previous Button */}
+                <PaginationItem>
+                  <PaginationPrevious
+                    href="#"
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    className={
+                      currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                    }
+                  >
+                    Previous
+                  </PaginationPrevious>
+                </PaginationItem>
+
+                {/* Dynamic Page Numbers */}
+                {Array.from({ length: events?.totalPages }, (_, index) => (
+                  <PaginationItem key={index}>
+                    <PaginationLink
+                      href="#"
+                      onClick={() => handlePageChange(index + 1)}
+                      isActive={currentPage === index + 1}
+                    >
+                      {index + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+
+                {/* Next Button */}
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    className={
+                      currentPage === events?.totalPages
+                        ? "pointer-events-none opacity-50"
+                        : ""
+                    }
+                  >
+                    Next
+                  </PaginationNext>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -107,3 +107,18 @@ export const likeEvent = async (eventId) => {
     return response.data
   })
 }
+
+export const getAllPublishedEventByOrgId = async (id) => {
+  const queryParams = new URLSearchParams(id).toString()
+  return await handleApiCall(async () => {
+    const response = await axios.get(`${API_URL}/getevents?${queryParams}`, {
+      withCredentials: true,
+    })
+    return {
+      events: response.data.data.events,
+      totalEvents: response.data.data.totalEvents,
+      currentPage: response.data.data.currentPage,
+      totalPages: response.data.data.totalPages,
+    }
+  })
+}
