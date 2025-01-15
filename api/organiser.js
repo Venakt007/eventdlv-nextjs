@@ -47,6 +47,8 @@ export const getAllEventByOrgId = async (id) => {
     const response = await axios.get(`${API_URL}/getevents?organiserId=${id}`, {
       withCredentials: true,
     })
+    console.log(response.data.data)
+
     return response.data.data.events
   })
 }

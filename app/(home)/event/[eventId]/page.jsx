@@ -58,6 +58,8 @@ const EventDetails = ({ params }) => {
     )
   }
 
+  console.log(organiserId)
+
   if (error) {
     return (
       <div className="flex justify-center items-center h-screen">
@@ -88,8 +90,6 @@ const EventDetails = ({ params }) => {
     city,
     maplocation,
   } = eventData
-
-  console.log(eventData)
 
   const words = description?.split(" ")
 
@@ -203,14 +203,17 @@ const EventDetails = ({ params }) => {
               {hashtagIds &&
                 hashtagIds.length > 0 &&
                 hashtagIds.map((hashtag, index) => (
-                  <span
-                    key={index}
-                    className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
-                  >
-                    #{hashtag.name}
-                  </span>
+                  <Link key={index} href={`/hashtag/${hashtag._id}`}>
+                    <span
+                      key={index}
+                      className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
+                    >
+                      #{hashtag.name}
+                    </span>
+                  </Link>
                 ))}
             </div>
+
             <div className="mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Utilities Section */}
               <div className="hidden md:flex flex-col">
