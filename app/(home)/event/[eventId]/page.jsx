@@ -1,12 +1,12 @@
-"use client"
-import React, { useEffect, useState } from "react"
-import { use } from "react"
-import Head from "next/head"
-import { useGetEventById } from "@/api/react-query/queries"
-import { useRouter } from "next/navigation"
-import { format } from "date-fns"
-import { toast } from "sonner"
-import Link from "next/link"
+"use client";
+import React, { useEffect, useState } from "react";
+import { use } from "react";
+import Head from "next/head";
+import { useGetEventById } from "@/api/react-query/queries";
+import { useRouter } from "next/navigation";
+import { format } from "date-fns";
+import { toast } from "sonner";
+import Link from "next/link";
 
 import {
   FaInstagram,
@@ -14,56 +14,58 @@ import {
   FaGlobe,
   FaCheck,
   FaInfoCircle,
-} from "react-icons/fa"
-import { FiChevronDown, FiChevronUp } from "react-icons/fi"
-import locationIcon from "assets/icons/location1.svg"
-import dateIcon from "assets/icons/calender1.svg"
-import currencyIcon from "assets/icons/currency.svg"
-import shareIcon from "assets/icons/share.svg"
-import ageIcon from "assets/icons/age.svg"
-import languageIcon from "assets/icons/language.svg"
-import carryIcon from "assets/icons/carry.svg"
-import providingIcon from "assets/icons/providing.svg"
-import categoryIcon from "assets/icons/category.svg"
-import GoogleMap from "@/components/shared/GoogleMap"
-import { getRandomColorClass } from "@/utils/shared"
-import { CldImage } from "next-cloudinary"
-import Image from "next/image"
-import { EventSkeleton } from "@/components/shared/EventSkeleton"
+} from "react-icons/fa";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import locationIcon from "assets/icons/location1.svg";
+import dateIcon from "assets/icons/calender1.svg";
+import currencyIcon from "assets/icons/currency.svg";
+import shareIcon from "assets/icons/share.svg";
+import ageIcon from "assets/icons/age.svg";
+import languageIcon from "assets/icons/language.svg";
+import carryIcon from "assets/icons/carry.svg";
+import providingIcon from "assets/icons/providing.svg";
+import categoryIcon from "assets/icons/category.svg";
+import GoogleMap from "@/components/shared/GoogleMap";
+import { getRandomColorClass } from "@/utils/shared";
+import { CldImage } from "next-cloudinary";
+import Image from "next/image";
+import { EventSkeleton } from "@/components/shared/EventSkeleton";
 
 const EventDetails = ({ params }) => {
-  const { eventId } = use(params)
-  const { data: eventData, isLoading, error } = useGetEventById(eventId)
+  const { eventId } = use(params);
+  const { data: eventData, isLoading, error } = useGetEventById(eventId);
 
-  const router = useRouter()
-  const [isUpcoming, setIsUpcoming] = useState(false)
-  const [isAccepted, setIsAccepted] = useState(false)
-  const [isExpanded, setIsExpanded] = useState(false)
-  const wordLimit = 20
- 
+  const organiserId = eventData?.organiserId?._id;
+  const router = useRouter();
+  const [isUpcoming, setIsUpcoming] = useState(false);
+  const [isAccepted, setIsAccepted] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const wordLimit = 20;
 
   useEffect(() => {
     if (eventData && eventData?.eventStartDate) {
-      const eventDate = new Date(eventData?.eventStartDate)
-      setIsUpcoming(eventDate > new Date())
+      const eventDate = new Date(eventData?.eventStartDate);
+      setIsUpcoming(eventDate > new Date());
       // setIsAccepted(eventData?.dignitaryRequests[0]?.status === 'accepted')
     }
-  }, [eventData])
+  }, [eventData]);
 
   if (isLoading) {
     return (
       <>
         <EventSkeleton />
       </>
-    )
+    );
   }
+
+  console.log(organiserId);
 
   if (error) {
     return (
       <div className="flex justify-center items-center h-screen">
         <p className="text-center text-xl mt-10">No events found.</p>
       </div>
-    )
+    );
   }
 
   if (!eventData) {
@@ -71,7 +73,7 @@ const EventDetails = ({ params }) => {
       <div className="flex justify-center items-center h-screen">
         <p className="text-red-600 text-xl">Event Not Found</p>
       </div>
-    )
+    );
   }
 
   const {
@@ -87,38 +89,37 @@ const EventDetails = ({ params }) => {
     hashtagIds,
     city,
     maplocation,
-  } = eventData
-  
-  const words = description?.split(" ")
+  } = eventData;
+  const words = description?.split(" ");
 
   const toggleExpansion = () => {
-    setIsExpanded(!isExpanded)
-  }
+    setIsExpanded(!isExpanded);
+  };
 
   const formatSafeDate = (dateString) => {
     try {
-      const dateValue = new Date(dateString)
+      const dateValue = new Date(dateString);
 
       if (isNaN(dateValue.getTime())) {
-        return null
+        return null;
       }
 
-      return format(dateValue, "EEEE, MMM d, yyyy h:mm a")
+      return format(dateValue, "EEEE, MMM d, yyyy h:mm a");
     } catch (err) {
-      console.error("Error formatting date:", err)
-      return null
+      console.error("Error formatting date:", err);
+      return null;
     }
-  }
+  };
 
   const handleBooking = () => {
     if (isAccepted) {
-      router.push(`/user/booking/${eventData._id}`)
+      router.push(`/user/booking/${eventData._id}`);
     } else {
       toast.info(`This event's booking is not live.`, {
         description: "Please contact the organiser for further details.",
-      })
+      });
     }
-  }
+  };
 
   return (
     <>
@@ -196,23 +197,22 @@ const EventDetails = ({ params }) => {
                 )}
               </button>
             )}
-         
+
             <div className="flex flex-wrap mt-4">
               {hashtagIds &&
                 hashtagIds.length > 0 &&
                 hashtagIds.map((hashtag, index) => (
                   <Link key={index} href={`/hashtag/${hashtag._id}`}>
-                  <span
-                    key={index}
-                    className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
-                   
-                  >
-                    #{hashtag.name}
-                  </span>
+                    <span
+                      key={index}
+                      className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
+                    >
+                      #{hashtag.name}
+                    </span>
                   </Link>
                 ))}
             </div>
-          
+
             <div className="mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Utilities Section */}
               <div className="hidden md:flex flex-col">
@@ -453,10 +453,7 @@ const EventDetails = ({ params }) => {
             <h3 className="font-semibold pb-2 text-gray-500">Organized By</h3>
 
             {/* Organized By Section */}
-            <Link
-              href={`/organiser/${eventData?.organiserId._id}`}
-              className="cursor-pointer"
-            >
+            <Link href={`/organiser/${organiserId}`} className="cursor-pointer">
               <div className="bg-white border border-gray-300 p-2 sm:p-4 rounded-lg flex items-center mb-4 sm:mb-6">
                 <CldImage
                   className="mr-3 sm:mr-4 rounded-full w-14 h-14 sm:w-16 sm:h-16"
@@ -607,7 +604,7 @@ const EventDetails = ({ params }) => {
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default EventDetails
+export default EventDetails;

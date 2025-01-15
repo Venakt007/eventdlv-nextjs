@@ -66,7 +66,7 @@ export const Hero = () => {
               className="hero-greeting-title"
               style={{ color: "#8DBAB5", margin: "0" }}
             >
-              {user.fullName}
+              {user.fullName.split(" ")[0]} {/* Only the first word */}
             </h1>
           ) : (
             <h1
@@ -85,21 +85,12 @@ export const Hero = () => {
               <input
                 className="hero-input"
                 type="text"
-                placeholder="Search For events"
+                placeholder="Search all"
                 value={searchTitle}
                 onChange={handleSearchChange}
               />
             </div>
-            <div className="hero-divider"></div>
-            <div className="hero-location-section">
-              <span className="hero-location-icon">
-                {/* Replace with your location icon */}
-              </span>
-              <MetroCityDropdown />
-              <span className="hero-dropdown-icon">
-                {/* Replace with your dropdown icon */}
-              </span>
-            </div>
+            <MetroCityDropdown />
           </div>
 
           {/* Display search results */}
@@ -143,13 +134,12 @@ export const Hero = () => {
               </div>
             </div>
           )}
-
-          <p className="hero-para">
-            Create and book events, both online and offline.
-            <br />
-            Share, join, or host virtual events effortlessly.
-          </p>
         </div>
+        <p className="hero-para">
+          Create and book events, both online and offline.
+          <br />
+          Share, join, or host virtual events effortlessly.
+        </p>
       </div>
 
       <div className="hero-container" style={backgroundImageStyle}>
