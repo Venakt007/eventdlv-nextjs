@@ -70,11 +70,11 @@ const categories = [
 
 export const Category = () => {
   return (
-    <div className='common-container'>
-      <h1 className='text-black koulen-font text-4xl font-light'>Category</h1>
+    <div className="common-container">
+      <h1 className="text-black koulen-font text-4xl font-light">Category</h1>
 
       {/* Large screen: 4 categories per row */}
-      <div className='hidden lg:grid lg:grid-cols-4 lg:gap-6'>
+      <div className="hidden lg:grid lg:grid-cols-4 lg:gap-6">
         {categories.map((category) => (
           <Link
             key={category.name}
@@ -88,19 +88,19 @@ export const Category = () => {
               alt={category.name}
               width={80}
               height={80}
-              className='w-12 h-12 lg:w-20 lg:h-20 mr-4'
+              className="w-12 h-12 lg:w-20 lg:h-20 mr-4"
             />
-            <div className='koulen-font'>
-              <span className='text-orange-500'>"</span>
+            <div className="koulen-font">
+              <span className="text-orange-500">"</span>
               {category.name}
-              <span className='text-orange-500'>"</span>
+              <span className="text-orange-500">"</span>
             </div>
           </Link>
         ))}
       </div>
 
       {/* Small screen: flex layout, image and name on the same line */}
-      <div className='lg:hidden grid grid-cols-2 gap-4'>
+      <div className="lg:hidden grid grid-cols-2 gap-4">
         {categories.map((category) => (
           <Link
             key={category.name}
@@ -109,17 +109,17 @@ export const Category = () => {
               categoryStyles[category.style]
             }`}
           >
-            <p className='koulen-font font-medium text-center flex-grow '>
-              <span className='text-orange-500'>"</span>
+            <p className="koulen-font font-medium text-center flex-grow ">
+              <span className="text-orange-500">"</span>
               {category.name}
-              <span className='text-orange-500'>"</span>
+              <span className="text-orange-500">"</span>
             </p>
             <Image
               src={category.image}
               alt={category.name}
               width={40}
               height={40}
-              className='w-10 h-10 mr-2'
+              className="w-10 h-10 mr-2"
             />
           </Link>
         ))}
