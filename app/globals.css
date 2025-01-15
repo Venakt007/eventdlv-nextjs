@@ -1,12 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Koulen:wght@400&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 body {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: "General Sans", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   background-color: #f3f3f3;
 }
 
@@ -14,6 +15,7 @@ body {
 .koulen-font {
   font-family: "Koulen", sans-serif;
 }
+
 /* global.css */
 
 .form-container input,
@@ -463,7 +465,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  flex-wrap: wrap; /* Ensures wrapping for small screens */
+  flex-wrap: wrap;
+  /* Ensures wrapping for small screens */
   padding: 0 1rem;
 }
 
@@ -502,19 +505,26 @@ body {
 }
 
 .hero-right-section {
-  flex: 2; /* Takes more space compared to hero-greeting-section */
+  flex: 2;
+  /* Takes more space compared to hero-greeting-section */
   margin-top: 2em;
 }
+
 /* Move .hero-right-section to the top on small screens */
 @media (max-width: 768px) {
   .hero-top {
-    flex-direction: column; /* Stack items vertically */
+    flex-direction: column;
+    /* Stack items vertically */
   }
+
   .hero-right-section {
-    order: -1; /* Move .hero-right-section to the top */
-    margin-top: 0; /* Reset margin for better spacing */
+    order: -1;
+    /* Move .hero-right-section to the top */
+    margin-top: 0;
+    /* Reset margin for better spacing */
   }
 }
+
 .hero-search-bar {
   display: flex;
   background-color: white;
@@ -533,12 +543,14 @@ body {
     max-width: 620px;
   }
 }
+
 .hero-search-section {
   display: flex;
   align-items: center;
   flex: 2;
   /* Make search section larger */
 }
+
 .hero-location-section {
   display: flex;
   align-items: center;
@@ -547,17 +559,21 @@ body {
 }
 
 .hero-input2 {
-  width: 40px;
+  width: 60px;
 }
+
 .hero-search-icon {
   font-size: 28px;
   margin-right: 1rem;
 }
+
 .dropdown-list {
   position: absolute;
-  top: 100%; /* Aligns below the input */
+  top: 100%;
+  /* Aligns below the input */
   left: 0;
-  width: 130%; /* Ensure width matches your design */
+  width: 130%;
+  /* Ensure width matches your design */
   background-color: white;
   border: 1px solid #ccc;
   z-index: 1000;
