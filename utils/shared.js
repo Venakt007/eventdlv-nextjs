@@ -47,17 +47,19 @@ export const transformEventData = (data) => {
     totalTickets: data.totalTickets || 0,
     minTicketsPerBooking: data.minTicketsPerBooking || 1,
     maxTicketsPerBooking: data.maxTicketsPerBooking || 10,
-    saleStartDatetime: data.salesDatetime.saleStartDatetime
-      ? new Date(data.salesDatetime.saleStartDatetime).toISOString()
+    saleStartDatetime: data?.salesDatetime?.saleStartDatetime
+      ? new Date(data?.salesDatetime?.saleStartDatetime).toISOString()
       : null,
-    saleEndDatetime: data.salesDatetime.saleEndDatetime
+    saleEndDatetime: data?.salesDatetime?.saleEndDatetime
       ? new Date(data.salesDatetime.saleEndDatetime).toISOString()
       : null,
     ticketInfo: data.ticketInfo ? JSON.stringify(data.ticketInfo) : "[]",
     eventVenue: data.eventVenue,
-    mapLocation: data.mapLocation
-      ? data.mapLocation
-      : `https://maps.google.com?q=${encodeURIComponent(data.eventVenue.name)}`,
+    mapLocation: data?.mapLocation
+      ? data?.mapLocation
+      : `https://maps.google.com?q=${encodeURIComponent(
+          data.eventVenue?.name
+        )}`,
     city: data.city || "",
     itemsToCarry: Array.isArray(data.itemsToCarry)
       ? data.itemsToCarry

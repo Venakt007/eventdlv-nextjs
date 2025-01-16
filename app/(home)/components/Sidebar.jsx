@@ -34,7 +34,7 @@ const Sidebar = ({ title, children }) => {
           {children}
         </div>
         <div className="button-container">
-          <Link href="/category/">
+          <Link href="/category/allevent">
             <ButtonBlack icon={Vector} className="button">
               View All
             </ButtonBlack>

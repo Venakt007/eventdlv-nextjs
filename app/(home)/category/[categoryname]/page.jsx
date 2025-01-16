@@ -1,7 +1,6 @@
 "use client"
 
-import React, { use, useState } from "react"
-import ReactPaginate from "react-paginate"
+import React, { use, useMemo, useState } from "react"
 
 // Importing images
 const MUSIC =
@@ -29,6 +28,16 @@ import {
   PaginationEllipsis,
   PaginationContent,
 } from "@/components/ui/pagination"
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "@/components/ui/select"
+import ReactSlider from "react-slider"
+import { debounce } from "lodash"
 
 const CategoryPage = ({ params }) => {
   const { categoryname } = use(params)
@@ -46,14 +55,15 @@ const CategoryPage = ({ params }) => {
   const [minEventDuration, setMinEventDuration] = useState("")
   const [maxEventDuration, setMaxEventDuration] = useState("")
   const [isPaid, setIsPaid] = useState("")
+  const [isOffline, setIsOffline] = useState(false)
 
   const defaultFilters = {
     page: currentPage,
     limit: eventsPerPage,
-    isOffline: "",
+    isOffline: isOffline ? false : "",
     title: searchQuery,
     city: "",
-    category: categoryname,
+    category: categoryname === "allevent" ? "" : categoryname,
     isPublished: "",
     isPaid: isPaid,
     hashtagIds: "",
@@ -92,12 +102,32 @@ const CategoryPage = ({ params }) => {
 
   const handleSearch = (e) => {
     setSearchQuery(e.target.value)
-    setCurrentPage(0) // Reset to the first page on search
+    setCurrentPage(0)
   }
 
-  const handleSortChange = (e) => {
-    setSortOption(e.target.value)
-    setCurrentPage(0) // Reset to the first page on sort change
+  const handleSortChange = (value) => {
+    setSortOption(value)
+    setCurrentPage(0)
+  }
+
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage - 1)
+    }
+  }
+
+  const debouncedFilterEvents = useMemo(
+    () =>
+      debounce(() => {
+        setCurrentPage(0)
+      }, 300),
+    []
+  )
+
+  const handleSliderChange = (val) => {
+    setMinPrice(val[0])
+    setMaxPrice(val[1])
+    debouncedFilterEvents()
   }
 
   const backgroundImage = categoryImages[categoryname] || MUSIC
@@ -132,17 +162,10 @@ const CategoryPage = ({ params }) => {
 
   // Apply sorting
   const filteredAndSortedEventList = sortEvents(filteredEventList)
-
-  const handlePageChange = (newPage) => {
-    if (newPage >= 1 && newPage <= totalPages) {
-      setCurrentPage(newPage - 1)
-    }
-  }
-
   const totalPages = categoryEvents?.data?.totalPages
 
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* Header and Search section */}
       <div
         className="relative w-full h-[326px] bg-cover bg-center"
@@ -155,8 +178,8 @@ const CategoryPage = ({ params }) => {
         {/* Overlay div for the dark effect */}
         <div className="absolute inset-0 bg-black opacity-30"></div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
-          <h1 className="text-5xl">
-            {categoryname !== "event" ? categoryname : "All Event"}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-8xl koulen-font">
+            {categoryname !== "allevent" ? categoryname : "All Event"}
           </h1>
           <input
             type="text"
@@ -170,90 +193,118 @@ const CategoryPage = ({ params }) => {
 
       <div className="flex flex-col lg:flex-row lg:mt-10 lg:ml-10">
         {/* Filters Section */}
-        <div className="w-full lg:w-1/6 p-5">
-          <div className="flex flex-wrap gap-4 mb-6">
+        <div className="w-full lg:w-1/6 p-5 bg-white rounded-lg shadow-md border-gray-300 border-2 relative">
+          <h2 className="text-2xl sm:text-2xl md:text-2xl lg:text-4xl xl:text-4xl text-[#323334] mb-4 koulen-font border-b-4 border-dashed border-gray-300">
+            Filter
+          </h2>
+
+          <div className="flex flex-wrap gap-6">
             {/* Price Range Filter */}
-            {/* Free/Paid Filter */}
-            <select
-              className="w-full p-2 rounded border"
-              value={isPaid}
-              onChange={(e) => setIsPaid(e.target.value)}
-            >
-              <option value="">All Events</option>
-              <option value="true">Paid</option>
-              <option value="false">Free</option>
-            </select>
-            <input
-              type="number"
-              placeholder="Min Price"
-              value={minPrice}
-              onChange={(e) => setMinPrice(e.target.value)}
-              className="w-full p-2 rounded border"
-            />
-            <input
-              type="number"
-              placeholder="Max Price"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value)}
-              className="w-full p-2 rounded border"
-            />
+            <div className="w-full">
+              <h3 className="font-semibold mb-2">Price Range</h3>
+              <ReactSlider
+                value={[minPrice, maxPrice]}
+                onChange={handleSliderChange}
+                min={0}
+                max={10000}
+                step={1}
+                className="slider"
+                thumbClassName="slider-thumb"
+                trackClassName="slider-track"
+                renderThumb={(props, state) => (
+                  <div {...props} className="slider-thumb" />
+                )}
+                renderTrack={(props, state) => (
+                  <div {...props} className="slider-track" />
+                )}
+              />
 
-            {/* Tickets Available Filter */}
-            <input
-              type="number"
-              placeholder="Min Tickets Available"
-              value={minTicketsAvailable}
-              onChange={(e) => setMinTicketsAvailable(e.target.value)}
-              className="w-full p-2 rounded border"
-            />
-            <input
-              type="number"
-              placeholder="Max Tickets Available"
-              value={maxTicketsAvailable}
-              onChange={(e) => setMaxTicketsAvailable(e.target.value)}
-              className="w-full p-2 rounded border"
-            />
+              <div className="flex justify-between mt-2 text-sm text-gray-600">
+                <span>₹{minPrice}</span>
+                <span>₹{maxPrice}</span>
+              </div>
+            </div>
 
-            {/* Event Duration Filter */}
-            <input
-              type="number"
-              placeholder="Min Event Duration (hours)"
-              value={minEventDuration}
-              onChange={(e) => setMinEventDuration(e.target.value)}
-              className="w-full p-2 rounded border"
-            />
-            <input
-              type="number"
-              placeholder="Max Event Duration (hours)"
-              value={maxEventDuration}
-              onChange={(e) => setMaxEventDuration(e.target.value)}
-              className="w-full p-2 rounded border"
-            />
+            {/* Event Type Filter */}
+            <div className="w-full">
+              <h3 className="font-semibold mb-2">Event Type</h3>
+              <div className="flex flex-wrap gap-4">
+                <button
+                  onClick={() => setIsPaid("")}
+                  className={`rounded-full px-4 py-1 border-2 border-gray-200 ${
+                    isPaid === ""
+                      ? "bg-[#F9DEDD] text-black"
+                      : "bg-white text-black"
+                  }`}
+                >
+                  All Events
+                </button>
+                <button
+                  onClick={() => setIsPaid("true")}
+                  className={`rounded-full px-4 py-1 border-2 border-gray-200 ${
+                    isPaid === "true"
+                      ? "bg-[#F9DEDD] text-black"
+                      : "bg-white text-black"
+                  }`}
+                >
+                  Paid
+                </button>
+                <button
+                  onClick={() => setIsPaid("false")}
+                  className={`rounded-full px-4 py-1 border-2 border-gray-200 ${
+                    isPaid === "false"
+                      ? "bg-[#F9DEDD] text-black"
+                      : "bg-white text-black"
+                  }`}
+                >
+                  Free
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
         <div className="w-full lg:w-3/4 p-5">
+          <h2 className="text-4xl text-[#323334] mb-2 koulen-font">
+            {categoryname !== "allevent" ? categoryname : "All Event"} (
+            {categoryEvents?.data?.totalEvents || 0})
+          </h2>
           {/* Sorting Section */}
+          <div className="flex items-center space-x-2 mb-4">
+            <Label htmlFor="event-toggle">Online Events</Label>
+            <Switch
+              id="event-toggle"
+              checked={isOffline}
+              onCheckedChange={(checked) => setIsOffline(checked)}
+              className="data-[state=checked]:bg-[#E86154] data-[state=unchecked]:bg-gray-500"
+            ></Switch>
+
+            <Select value={sortOption} onValueChange={handleSortChange}>
+              <SelectTrigger className="pl-2 pr-2 rounded-lg border bg-white w-[180px]">
+                Sort by
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="default">Sort by</SelectItem>
+                <SelectItem value="priceLowToHigh">
+                  Price: Low to High
+                </SelectItem>
+                <SelectItem value="priceHighToLow">
+                  Price: High to Low
+                </SelectItem>
+                <SelectItem value="alphabetical">Alphabetical Order</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
           <div className="flex flex-wrap gap-4 mb-6">
-            <button className="bg-blue-500 text-white pl-4 pr-4 p-2 rounded-lg">
+            <button className=" text-[#E86154] px-6 p-2 rounded-full border-2 font-semibold">
               Trekking
             </button>
-            <button className="bg-blue-500 text-white pl-4 pr-4 p-2 rounded-lg">
+            <button className=" text-[#E86154] px-6 p-2 rounded-full border-2 font-semibold">
               Camping
             </button>
-            <button className="bg-blue-500 text-white pl-4 pr-4 p-2 rounded-lg">
+            <button className=" text-[#E86154] px-6 p-2 rounded-full border-2 font-semibold">
               Safari
             </button>
-            <select
-              className="pl-2 pr-2 rounded-lg border bg-white"
-              value={sortOption}
-              onChange={handleSortChange}
-            >
-              <option value="default">Sort by</option>
-              <option value="priceLowToHigh">Price: Low to High</option>
-              <option value="priceHighToLow">Price: High to Low</option>
-              <option value="alphabetical">Alphabetical Order</option>
-            </select>
           </div>
 
           {/* Events Display */}

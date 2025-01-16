@@ -907,3 +907,37 @@ body {
   margin-left: 5px;
   cursor: pointer;
 }
+
+/* SLider */
+
+/* slider.css */
+
+.slider {
+  width: 100%;
+  height: 8px;
+  background-color: #ddd;
+  border-radius: 4px;
+  position: relative;
+}
+
+/* Slider Thumb */
+.slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #E86154;
+  border: 2px solid #fff;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Centers the thumb vertically */
+  transition: left 0.3s ease;
+}
+
+.slider-track {
+  background-color: #b9bdb9;
+  border-radius: 4px;
+  height: 8px;
+}

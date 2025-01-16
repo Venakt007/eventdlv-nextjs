@@ -13,6 +13,7 @@ import { predefinedHashtags } from "@/utils/hashtags"
 import { FaCamera, FaVideo, FaTrashAlt } from "react-icons/fa"
 import { GoUpload } from "react-icons/go"
 import { toast } from "sonner"
+import { useEffect } from "react"
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024 // 2MB
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
@@ -26,6 +27,10 @@ export default function Step1BasicInfo({ categories }) {
     trigger,
     clearErrors,
   } = useFormContext()
+
+  useEffect(() => {
+    clearErrors() // Clear all errors initially
+  }, [clearErrors])
 
   const validateFile = (file) => {
     if (!file) return "Banner image is required."
