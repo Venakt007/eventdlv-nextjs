@@ -19,7 +19,6 @@ import Step4Tickets from "./components/Step4Tickets"
 import Step5AdditionalInfo from "./components/Step5AdditionalInfo"
 import { clearEventData } from "@/store/slices/eventSlice"
 import StepNavigation from "./components/StepNavigation"
-import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import EventTypeQuestions from "./components/EventTypeQuestions"
 import DiscardEventDialog from "./components/DiscardEventDialog"
@@ -27,6 +26,7 @@ import { useRouter } from "next/navigation"
 import { useCreateEvent } from "@/api/react-query/queries"
 import Step6Preview from "./components/Step6Preview"
 import Loader4 from "@/components/ui/Loading4"
+import { FaRegCircle } from "react-icons/fa"
 const categories = [
   "Music",
   "Conference",
@@ -116,9 +116,7 @@ export default function CreateEventPage() {
       case 2:
         return ["eventDates", "contactPhone", "contactEmail"]
       case 3:
-        return isOffline
-          ? ["city", "eventVenue", "mapLocation"]
-          : ["eventUrl", "city"]
+        return isOffline ? ["city", "eventVenue", "mapLocation"] : ["eventUrl"]
       case 4:
         return isPaid
           ? [
@@ -162,12 +160,24 @@ export default function CreateEventPage() {
   }
 
   // Helper function to save event data to localStorage
-  const handleStepChange = (step) => {
+  const handleStepChange = async (step) => {
+    if (step > currentStep) {
+      const fieldsToValidate = getFieldsToValidate(currentStep)
+      const isValid = await methods.trigger(fieldsToValidate)
+
+      if (!isValid) {
+        setFormError("Please fix the errors before proceeding.")
+        toast.error("There are validation errors. Please check the form.")
+        return
+      }
+
+      const currentData = methods.getValues()
+      saveEventToLocalStorage(currentData)
+    }
+
     const fieldsToClear = getFieldsToValidate(step - 1)
     methods.clearErrors(fieldsToClear)
 
-    const currentData = methods.getValues()
-    saveEventToLocalStorage(currentData)
     setCurrentStep(step)
     saveCurrentStepToLocalStorage(step)
   }
@@ -225,20 +235,27 @@ export default function CreateEventPage() {
               {currentStep > 0 && (
                 <div className="mt-4 flex justify-between">
                   {currentStep > 1 && (
-                    <Button
+                    <button
                       type="button"
+                      className="border-black border-2 p-2 font-semibold"
                       onClick={() => handleStepChange(currentStep - 1)}
                     >
                       Previous
-                    </Button>
+                    </button>
                   )}
                   {currentStep < (isOffline ? 6 : 5) ? (
-                    <Button type="button" onClick={handleSaveAndNext}>
+                    <button
+                      type="button"
+                      className="border-black border-2 p-2 font-semibold flex items-center gap-2"
+                      onClick={handleSaveAndNext}
+                    >
+                      <FaRegCircle />
                       Save and Next
-                    </Button>
+                    </button>
                   ) : (
-                    <Button
+                    <button
                       type="submit"
+                      className="border-black border-2 p-2 font-semibold"
                       onClick={onSubmit}
                       disabled={createEvent.isLoading}
                     >
@@ -250,7 +267,7 @@ export default function CreateEventPage() {
                       ) : (
                         "Create Event"
                       )}
-                    </Button>
+                    </button>
                   )}
                 </div>
               )}

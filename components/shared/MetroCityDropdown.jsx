@@ -1,5 +1,9 @@
 "use client"
-import { setLocation } from "@/store/slices/locationSlice"
+
+import {
+  fetchLocationByCoords,
+  setLocation,
+} from "@/store/slices/locationSlice"
 import React, { useState, useEffect, useRef } from "react"
 import {
   HiOutlineLocationMarker,
@@ -34,13 +38,29 @@ const MetroCityDropdown = () => {
   }
 
   const handleInputChange = (e) => {
-    console.log("City")
-
     const query = e.target.value.toLowerCase()
     setFilteredCities(
       cities.filter((city) => city.toLowerCase().includes(query))
     )
     setDropdownOpen(true)
+  }
+
+  const handleLocationClick = () => {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords
+          dispatch(fetchLocationByCoords({ lat: latitude, lon: longitude }))
+        },
+        (error) => {
+          console.error("Error fetching location:", error)
+          alert("Unable to fetch location. Please check your permissions.")
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      )
+    } else {
+      alert("Geolocation is not supported by your browser.")
+    }
   }
 
   useEffect(() => {
@@ -58,7 +78,10 @@ const MetroCityDropdown = () => {
 
   return (
     <div className="hero-location-section" ref={dropdownRef}>
-      <HiOutlineLocationMarker className="hero-location-icon" />
+      <HiOutlineLocationMarker
+        className="hero-location-icon"
+        onClick={handleLocationClick}
+      />
       <input
         className="hero-input2"
         type="text"

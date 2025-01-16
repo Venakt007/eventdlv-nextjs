@@ -21,13 +21,10 @@ const EventCard = ({ event }) => {
   const dispatch = useDispatch()
   const likeMutation = useLikeEvent()
 
-  // Safely truncate text
-  const truncateText = (text, wordLimit) => {
+  // Safely truncate text by character limit
+  const truncateText = (text, charLimit) => {
     if (!text || typeof text !== "string") return ""
-    const words = text.split(" ")
-    return words.length > wordLimit
-      ? words.slice(0, wordLimit).join(" ") + "..."
-      : text
+    return text.length > charLimit ? text.slice(0, charLimit) + "..." : text
   }
 
   // Safely format date
@@ -134,10 +131,10 @@ const EventCard = ({ event }) => {
         />
         <div className="px-4 font-semibold font-sans">
           <div className="event-title">
-            {truncateText(event?.title || "Untitled Event", 3)}
+            {truncateText(event?.title || "Untitled Event", 25)}
           </div>
           <div className="event-description">
-            {truncateText(event?.description || "No description available", 3)}
+            {truncateText(event?.description || "No description available", 27)}
           </div>
           <div className="event-info flex justify-between mt-2">
             <div className="event-location flex items-center">
@@ -164,7 +161,7 @@ const EventCard = ({ event }) => {
         </div>
       </Link>
       <div className="event-bottom px-4 pt-2 flex justify-between items-center ">
-        <div className="event-price flex items-center">
+        <div className="event-price flex items-center font-bold">
           <Image
             src={imagesData.currencyIcon}
             alt="Currency Icon"
