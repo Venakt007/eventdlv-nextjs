@@ -134,10 +134,6 @@ body {
   @apply max-w-5xl flex flex-col items-start w-full gap-4 md:gap-9;
 }
 
-.common-container h1 {
-  color: #4e4f51;
-}
-
 .event-card-navigation-controls {
   display: flex;
   justify-content: flex-end;
@@ -466,8 +462,7 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  /* Ensures wrapping for small screens */
-  padding: 0 1rem;
+
 }
 
 .hero-greeting-section {
@@ -475,7 +470,7 @@ body {
   min-width: 200px;
 }
 
-.hero-greeting-title {
+.hero-greeting-title1 {
   font-family: "Koulen";
   line-height: 1;
   letter-spacing: 3px;
@@ -485,21 +480,21 @@ body {
 
 /* Responsive font size for medium screens */
 @media (max-width: 1200px) {
-  .hero-greeting-title {
+  .hero-greeting-title1 {
     font-size: 50px;
   }
 }
 
 /* Responsive font size for small screens */
 @media (max-width: 768px) {
-  .hero-greeting-title {
+  .hero-greeting-title1 {
     font-size: 38px;
   }
 }
 
 /* Responsive font size for very small screens */
 @media (max-width: 480px) {
-  .hero-greeting-title {
+  .hero-greeting-title1 {
     font-size: 40px;
   }
 }
@@ -559,7 +554,7 @@ body {
 }
 
 .hero-input2 {
-  width: 60px;
+  width: 43px;
 }
 
 .hero-search-icon {
@@ -901,7 +896,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #e0f2f1;
+  background-color: #ff6860;
   border-radius: 10px;
   padding: 8px 12px;
   margin-left: 5px;
