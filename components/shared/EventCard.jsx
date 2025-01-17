@@ -188,13 +188,21 @@ const EventCard = ({ event }) => {
 
           <RWebShare
             data={{
-              text: `🎉 ${event?.title || "Untitled Event"}\n\n📄 ${
-                event?.description || "No description available"
-              }\n\n🌍 Location: ${getLocation()}\n💰 Price: ${getEventPrice()}\n🔗 Link: https://event-dtl.vercel.appy/event/${
-                event._id || ""
-              }`,
-              url: "", // Leave this empty as the full URL is already included in the text
-              title: "Check out this event!",
+              text: `🎉 Discover an Exciting Event! 🎉\n\n
+📝 **Title:** ${event?.title || "Untitled Event"}\n
+📅 **Date & Time:** ${
+                event?.eventStartDate
+                  ? formatEventDate(event.eventStartDate)
+                  : "Date Not Available"
+              }\n
+📄 **Description:** ${event?.description || "No description available"}\n
+🌍 **Location:** ${getLocation()}\n
+💰 **Price:** ${getEventPrice()}\n\n
+🌐 Learn more and join us here:\n
+🚀 **Want to organize your own event?**\n
+👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply) to get started!`,
+              url: `/event/${event?._id || ""}`,
+              title: `🎉 ${event?.title || "EventDTL"} 🎉`,
             }}
           >
             <Image
