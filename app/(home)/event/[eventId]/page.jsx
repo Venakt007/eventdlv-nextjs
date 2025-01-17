@@ -1,12 +1,12 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { use } from "react";
-import Head from "next/head";
-import { useGetEventById } from "@/api/react-query/queries";
-import { useRouter } from "next/navigation";
-import { format } from "date-fns";
-import { toast } from "sonner";
-import Link from "next/link";
+"use client"
+import React, { useEffect, useState } from "react"
+import { use } from "react"
+import Head from "next/head"
+import { useGetEventById } from "@/api/react-query/queries"
+import { useRouter } from "next/navigation"
+import { format } from "date-fns"
+import { toast } from "sonner"
+import Link from "next/link"
 
 import {
   FaInstagram,
@@ -14,77 +14,77 @@ import {
   FaGlobe,
   FaCheck,
   FaInfoCircle,
-} from "react-icons/fa";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
-import locationIcon from "assets/icons/location1.svg";
-import dateIcon from "assets/icons/calender1.svg";
-import currencyIcon from "assets/icons/currency.svg";
-import shareIcon from "assets/icons/share.svg";
-import ageIcon from "assets/icons/age.svg";
-import languageIcon from "assets/icons/language.svg";
-import carryIcon from "assets/icons/carry.svg";
-import providingIcon from "assets/icons/providing.svg";
-import categoryIcon from "assets/icons/category.svg";
-import GoogleMap from "@/components/shared/GoogleMap";
-import { getRandomColorClass } from "@/utils/shared";
-import { CldImage } from "next-cloudinary";
-import Image from "next/image";
-import { EventSkeleton } from "@/components/shared/EventSkeleton";
-import { FaCopy } from "react-icons/fa";
-import { RWebShare } from "react-web-share";
+} from "react-icons/fa"
+import { FiChevronDown, FiChevronUp } from "react-icons/fi"
+import locationIcon from "assets/icons/location1.svg"
+import dateIcon from "assets/icons/calender1.svg"
+import currencyIcon from "assets/icons/currency.svg"
+import shareIcon from "assets/icons/share.svg"
+import ageIcon from "assets/icons/age.svg"
+import languageIcon from "assets/icons/language.svg"
+import carryIcon from "assets/icons/carry.svg"
+import providingIcon from "assets/icons/providing.svg"
+import categoryIcon from "assets/icons/category.svg"
+import GoogleMap from "@/components/shared/GoogleMap"
+import { getRandomColorClass } from "@/utils/shared"
+import { CldImage } from "next-cloudinary"
+import Image from "next/image"
+import { EventSkeleton } from "@/components/shared/EventSkeleton"
+import { FaCopy } from "react-icons/fa"
+import { RWebShare } from "react-web-share"
 
 const EventDetails = ({ params }) => {
-  const { eventId } = use(params);
-  const { data: eventData, isLoading, error } = useGetEventById(eventId);
-  const [copyText, setCopyText] = useState("");
-  const organiserId = eventData?.organiserId?._id;
-  const router = useRouter();
-  const [isUpcoming, setIsUpcoming] = useState(false);
-  const [isAccepted, setIsAccepted] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const wordLimit = 20;
+  const { eventId } = use(params)
+  const { data: eventData, isLoading, error } = useGetEventById(eventId)
+  const [copyText, setCopyText] = useState("")
+  const organiserId = eventData?.organiserId?._id
+  const router = useRouter()
+  const [isUpcoming, setIsUpcoming] = useState(false)
+  const [isAccepted, setIsAccepted] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
+  const wordLimit = 20
 
   const handleCopy = async (text) => {
     try {
-      await navigator.clipboard.writeText(text);
-      setCopyText("Copied!");
-      setTimeout(() => setCopyText(""), 10000); // Clear message after 10 seconds
+      await navigator.clipboard.writeText(text)
+      setCopyText("Copied!")
+      setTimeout(() => setCopyText(""), 10000) // Clear message after 10 seconds
     } catch (error) {
-      setCopyText("Failed to copy");
+      setCopyText("Failed to copy")
     }
-  };
+  }
 
   useEffect(() => {
-    if (copyText !== '') {
-      toast.success(copyText);
-      setCopyText('');
+    if (copyText !== "") {
+      toast.success(copyText)
+      setCopyText("")
     }
-  }, [copyText]);
+  }, [copyText])
 
   useEffect(() => {
     if (eventData && eventData?.eventStartDate) {
-      const eventDate = new Date(eventData?.eventStartDate);
-      setIsUpcoming(eventDate > new Date());
+      const eventDate = new Date(eventData?.eventStartDate)
+      setIsUpcoming(eventDate > new Date())
       // setIsAccepted(eventData?.dignitaryRequests[0]?.status === 'accepted')
     }
-  }, [eventData]);
+  }, [eventData])
 
   if (isLoading) {
     return (
       <>
         <EventSkeleton />
       </>
-    );
+    )
   }
 
-  console.log(organiserId);
+  console.log(eventData)
 
   if (error) {
     return (
       <div className="flex justify-center items-center h-screen">
         <p className="text-center text-xl mt-10">No events found.</p>
       </div>
-    );
+    )
   }
 
   if (!eventData) {
@@ -92,7 +92,7 @@ const EventDetails = ({ params }) => {
       <div className="flex justify-center items-center h-screen">
         <p className="text-red-600 text-xl">Event Not Found</p>
       </div>
-    );
+    )
   }
 
   const {
@@ -108,37 +108,37 @@ const EventDetails = ({ params }) => {
     hashtagIds,
     city,
     maplocation,
-  } = eventData;
-  const words = description?.split(" ");
+  } = eventData
+  const words = description?.split(" ")
 
   const toggleExpansion = () => {
-    setIsExpanded(!isExpanded);
-  };
+    setIsExpanded(!isExpanded)
+  }
 
   const formatSafeDate = (dateString) => {
     try {
-      const dateValue = new Date(dateString);
+      const dateValue = new Date(dateString)
 
       if (isNaN(dateValue.getTime())) {
-        return null;
+        return null
       }
 
-      return format(dateValue, "EEEE, MMM d, yyyy h:mm a");
+      return format(dateValue, "EEEE, MMM d, yyyy h:mm a")
     } catch (err) {
-      console.error("Error formatting date:", err);
-      return null;
+      console.error("Error formatting date:", err)
+      return null
     }
-  };
+  }
 
   const handleBooking = () => {
     if (isAccepted) {
-      router.push(`/user/booking/${eventData._id}`);
+      router.push(`/user/booking/${eventData._id}`)
     } else {
       toast.info(`This event's booking is not live.`, {
         description: "Please contact the organiser for further details.",
-      });
+      })
     }
-  };
+  }
 
   return (
     <>
@@ -446,27 +446,28 @@ const EventDetails = ({ params }) => {
                 src={shareIcon}
                 alt="Share"
                 className="mr-2 sm:mr-4 w-6 h-6"
-            />
-            
-              <span className="cursor-pointer" onClick={() => handleCopy(window.location.href)}>
-                  Share with Friends
-              </span>   
+              />
+
+              <span
+                className="cursor-pointer"
+                onClick={() => handleCopy(window.location.href)}
+              >
+                Share with Friends
+              </span>
 
               <div className="flex items-center ml-auto">
-              <RWebShare
-                   data={{
-                     text: eventData.description,
-                     url: window.location.href,
-                     title: eventData.title,
-                   }}
-                   onClick={() => console.log("shared successfully!")}
-              >
-                   <button>Share 🔗</button>
-              </RWebShare>
+                <RWebShare
+                  data={{
+                    text: eventData.description,
+                    url: window.location.href,
+                    title: eventData.title,
+                  }}
+                  onClick={() => console.log("shared successfully!")}
+                >
+                  <button>Share 🔗</button>
+                </RWebShare>
               </div>
-          </div>
-
-         
+            </div>
 
             {/* Age and Language Section */}
             <div className="bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-2 text-gray-500">
@@ -641,7 +642,7 @@ const EventDetails = ({ params }) => {
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-export default EventDetails;
+export default EventDetails
