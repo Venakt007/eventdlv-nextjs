@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import React, { useState } from "react"
-import { useGetAllEventByOrgId } from "@/api/react-query/queries"
-import { useSelector } from "react-redux"
+import React, { useState } from "react";
+import { useGetAllEventByOrgId } from "@/api/react-query/queries";
+import { useSelector } from "react-redux";
 import {
   Table,
   TableBody,
@@ -11,22 +11,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import DashboardSummary from "./components/DashboardSummary"
-import Link from "next/link"
+} from "@/components/ui/table";
+import DashboardSummary from "./components/DashboardSummary";
+import Link from "next/link";
 
 const EventSections = () => {
-  const { user } = useSelector((state) => state.auth)
+  const { user } = useSelector((state) => state.auth);
   const {
     data: eventsData = [],
     isLoading,
     error,
-  } = useGetAllEventByOrgId(user?.organiser?._id)
+  } = useGetAllEventByOrgId(user?.organiser?._id);
 
-  const [activeTab, setActiveTab] = useState("upcoming")
+  const [activeTab, setActiveTab] = useState("upcoming");
 
   if (isLoading) {
-    return <div className="text-center py-4">Loading events...</div>
+    return <div className="text-center py-4">Loading events...</div>;
   }
 
   if (error) {
@@ -34,23 +34,23 @@ const EventSections = () => {
       <div className="text-center py-4 text-red-500">
         Error loading events. Please try again later.
       </div>
-    )
+    );
   }
 
   // Filter events based on their status
   const upcomingEvents = eventsData.filter(
     (event) => new Date(event.eventStartDate) > new Date()
-  )
+  );
   const pastEvents = eventsData.filter(
     (event) => new Date(event.eventStartDate) < new Date()
-  )
+  );
   const cancelledEvents = eventsData.filter(
     (event) => event.status === "cancelled"
-  )
+  );
 
   const renderEventsTable = (events) => {
     if (events.length === 0) {
-      return <div className="text-center py-4">No events found.</div>
+      return <div className="text-center py-4">No events found.</div>;
     }
 
     return (
@@ -87,8 +87,8 @@ const EventSections = () => {
           ))}
         </TableBody>
       </Table>
-    )
-  }
+    );
+  };
 
   return (
     <div className="p-4">
@@ -131,7 +131,7 @@ const EventSections = () => {
       {activeTab === "past" && renderEventsTable(pastEvents)}
       {activeTab === "cancelled" && renderEventsTable(cancelledEvents)}
     </div>
-  )
-}
+  );
+};
 
-export default EventSections
+export default EventSections;

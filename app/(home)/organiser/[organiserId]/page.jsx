@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import React, { use, useState } from "react"
-import { CldImage } from "next-cloudinary"
+import React, { use, useState } from "react";
+import { CldImage } from "next-cloudinary";
 import {
   FaCheckCircle,
   FaTwitter,
@@ -12,7 +12,7 @@ import {
   FaGlobe,
   FaEnvelope,
   FaPhone,
-} from "react-icons/fa"
+} from "react-icons/fa";
 
 // import Loader2 from '../../Ui/Loader2'
 // import EventCard from '../EventCard'
@@ -20,9 +20,9 @@ import {
   useGetAllEventByOrgId,
   useGetAllPublicEventByOrgId,
   useGetOrganiserById,
-} from "@/api/react-query/queries"
-import EventCard from "@/components/shared/EventCard"
-import { Loader2 } from "lucide-react"
+} from "@/api/react-query/queries";
+import EventCard from "@/components/shared/EventCard";
+import { Loader2 } from "lucide-react";
 import {
   Pagination,
   PaginationContent,
@@ -30,33 +30,33 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination"
+} from "@/components/ui/pagination";
 
 const ShowOrganizerProfile = ({ params }) => {
-  const organiserId = use(params).orgniserId || params.orgniserId
-  const [currentPage, setCurrentPage] = useState(1)
+  const organiserId = use(params).organiserId || params.organiserId;
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { data: events, isLoading: eventLoading } = useGetAllPublicEventByOrgId(
     { organiserId: organiserId }
-  )
+  );
   const {
     data: organiserData,
     isLoading,
     isError,
     error,
-  } = useGetOrganiserById(organiserId)
-  console.log(events)
+  } = useGetOrganiserById(organiserId);
+  console.log(events);
 
   const handlePageChange = (page) => {
-    setCurrentPage(page)
-  }
+    setCurrentPage(page);
+  };
   // Handle loading state
   if (eventLoading || isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
         <Loader2 />
       </div>
-    )
+    );
   }
 
   // Handle error state
@@ -67,7 +67,7 @@ const ShowOrganizerProfile = ({ params }) => {
           Profile Not Found: {error?.message || "Profile Not Available"}
         </p>
       </div>
-    )
+    );
   }
 
   const socialMediaIcons = {
@@ -77,11 +77,11 @@ const ShowOrganizerProfile = ({ params }) => {
     linkedin: <FaLinkedin className="text-blue-600" />,
     youtube: <FaYoutube className="text-red-500" />,
     website: <FaGlobe className="text-gray-600" />,
-  }
+  };
 
   const handleSocialClick = (url) => {
-    window.open(url, "_blank")
-  }
+    window.open(url, "_blank");
+  };
   return (
     <div className="bg-white shadow-lg overflow-hidden font-sans background-1 lg:px-5 lg:py-5">
       {/* Background Image at the top */}
@@ -283,7 +283,7 @@ const ShowOrganizerProfile = ({ params }) => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ShowOrganizerProfile
+export default ShowOrganizerProfile;

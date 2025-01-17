@@ -1,18 +1,18 @@
-"use client"
+"use client";
 
-import React from "react"
-import Link from "next/link"
-import Image from "next/image"
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 // Manual imports for all category images
-import FoodAndDrinkIcon from "assets/category/foodanddrink.svg"
-import AdventureIcon from "assets/category/Adventure.svg"
-import MusicIcon from "assets/category/Music.svg"
-import ArtsIcon from "assets/category/Arts.svg"
-import SportsIcon from "assets/category/Sports.svg"
-import ComedyIcon from "assets/category/Workshop.svg"
-import EntertainmentIcon from "assets/category/Adventure.svg"
-import BusinessIcon from "assets/category/Business.svg"
+import FoodAndDrinkIcon from "assets/category/foodanddrink.svg";
+import AdventureIcon from "assets/category/Adventure.svg";
+import MusicIcon from "assets/category/Music.svg";
+import ArtsIcon from "assets/category/Arts.svg";
+import SportsIcon from "assets/category/Sports.svg";
+import ComedyIcon from "assets/category/Workshop.svg";
+import EntertainmentIcon from "assets/category/Adventure.svg";
+import BusinessIcon from "assets/category/Business.svg";
 
 const categoryStyles = {
   "food-and-drink": "h-30 text-xl lg:h-50 lg:text-2xl",
@@ -23,7 +23,7 @@ const categoryStyles = {
   sports: "h-30 text-xl lg:h-50 lg:text-2xl",
   comedy: "h-30 text-xl lg:h-50 lg:text-2xl",
   business: "h-30 text-xl lg:h-50 lg:text-2xl",
-}
+};
 
 const categories = [
   {
@@ -66,7 +66,7 @@ const categories = [
     image: BusinessIcon,
     style: "business",
   },
-]
+];
 
 export const Category = () => {
   return (
@@ -125,5 +125,5 @@ export const Category = () => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};

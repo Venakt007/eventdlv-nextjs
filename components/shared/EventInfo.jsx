@@ -1,53 +1,53 @@
-import React, { useEffect, useState } from "react"
-import { useNavigate, useParams } from "react-router-dom"
-import { Link } from "react-router-dom"
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FaInstagram,
   FaYoutube,
   FaGlobe,
   FaCheck,
   FaInfoCircle,
-} from "react-icons/fa"
-import { FiChevronDown, FiChevronUp } from "react-icons/fi"
-import locationIcon from "../../assets/lyraiconlocation.svg"
-import dateIcon from "../../assets/blankcalendarblankcalendardatedaymonthempty.svg"
-import currencyIcon from "../../assets/vector-4.svg"
-import shareIcon from "../../assets/icons/share.svg"
-import ageIcon from "../../assets/icons/age.svg"
-import languageIcon from "../../assets/icons/language.svg"
-import carryIcon from "../../assets/icons/carry.svg"
-import providingIcon from "../../assets/icons/providing.svg"
-import categoryIcon from "../../assets/icons/category.svg"
-import Loader2 from "../Ui/Loader2"
-import { format } from "date-fns"
-import { useFetchEventsById } from "../../Services/react-query/queries"
-import GoogleMap from "../Ui/GoogleMap"
-import { toast } from "sonner"
-import { getRandomColorClass } from "../../Utils/utils"
+} from "react-icons/fa";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import locationIcon from "../../assets/lyraiconlocation.svg";
+import dateIcon from "../../assets/blankcalendarblankcalendardatedaymonthempty.svg";
+import currencyIcon from "../../assets/vector-4.svg";
+import shareIcon from "../../assets/icons/share.svg";
+import ageIcon from "../../assets/icons/age.svg";
+import languageIcon from "../../assets/icons/language.svg";
+import carryIcon from "../../assets/icons/carry.svg";
+import providingIcon from "../../assets/icons/providing.svg";
+import categoryIcon from "../../assets/icons/category.svg";
+import Loader2 from "../Ui/Loader2";
+import { format } from "date-fns";
+import { useFetchEventsById } from "../../Services/react-query/queries";
+import GoogleMap from "../Ui/GoogleMap";
+import { toast } from "sonner";
+import { getRandomColorClass } from "../../Utils/utils";
 
 const EventInfoPage = () => {
-  const { id } = useParams()
-  const navigate = useNavigate()
-  const [isUpcoming, setIsUpcoming] = useState(false)
-  const [isAccepted, setIsAccepted] = useState(false)
-  const { data: eventData, isLoading, isError, error } = useFetchEventsById(id)
-  const [isExpanded, setIsExpanded] = useState(false)
-  const wordLimit = 20
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [isUpcoming, setIsUpcoming] = useState(false);
+  const [isAccepted, setIsAccepted] = useState(false);
+  const { data: eventData, isLoading, isError, error } = useFetchEventsById(id);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const wordLimit = 20;
 
   useEffect(() => {
     if (eventData && eventData?.dateandtime) {
-      const eventDate = new Date(eventData?.dateandtime)
-      setIsUpcoming(eventDate > new Date())
-      setIsAccepted(eventData?.dignitaryRequests[0]?.status === "accepted")
+      const eventDate = new Date(eventData?.dateandtime);
+      setIsUpcoming(eventDate > new Date());
+      setIsAccepted(eventData?.dignitaryRequests[0]?.status === "accepted");
     }
-  }, [eventData])
+  }, [eventData]);
 
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
         <Loader2 />
       </div>
-    )
+    );
   }
 
   if (isError) {
@@ -55,7 +55,7 @@ const EventInfoPage = () => {
       <div className="flex justify-center items-center h-screen">
         <p className="text-red-600 text-xl">Event Not Found: {error.message}</p>
       </div>
-    )
+    );
   }
 
   if (!eventData) {
@@ -63,7 +63,7 @@ const EventInfoPage = () => {
       <div className="flex justify-center items-center h-screen">
         <p className="text-red-600 text-xl">Event Not Found</p>
       </div>
-    )
+    );
   }
 
   const {
@@ -80,30 +80,30 @@ const EventInfoPage = () => {
     hashtags,
     city,
     maplocation,
-  } = eventData
+  } = eventData;
 
-  console.log(eventData)
+  console.log(eventData);
 
-  const words = description?.split(" ")
+  const words = description?.split(" ");
 
   const toggleExpansion = () => {
-    setIsExpanded(!isExpanded)
-  }
+    setIsExpanded(!isExpanded);
+  };
 
-  const dateValue = new Date(dateandtime)
+  const dateValue = new Date(dateandtime);
   if (isNaN(dateValue.getTime())) {
-    return <span>Invalid date</span>
+    return <span>Invalid date</span>;
   }
 
   const handleBooking = () => {
     if (isAccepted) {
-      navigate(`/user/booking/${eventData._id}`)
+      navigate(`/user/booking/${eventData._id}`);
     } else {
       toast.info(`This event's booking is not live.`, {
         description: "Please contact the organizer for further details.",
-      })
+      });
     }
-  }
+  };
 
   return (
     <div className="p-4 sm:p-6 lg:p-10 bg-white min-h-screen font-sans font-semibold">
@@ -520,7 +520,7 @@ const EventInfoPage = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default EventInfoPage
+export default EventInfoPage;
