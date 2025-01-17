@@ -197,10 +197,9 @@ const EventCard = ({ event }) => {
               }\n
 📄 **Description:** ${event?.description || "No description available"}\n
 🌍 **Location:** ${getLocation()}\n
-💰 **Price:** ${getEventPrice()}\n\n
-🌐 Learn more and join us here:\n
-🚀 **Want to organize your own event?**\n
-👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply) to get started!`,
+💰 **Price:** ${getEventPrice()}\n
+🚀 **organize your own event**\n
+👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply)\n\n`,
               url: `/event/${event?._id || ""}`,
               title: `🎉 ${event?.title || "EventDTL"} 🎉`,
             }}
