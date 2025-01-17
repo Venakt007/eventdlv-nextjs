@@ -258,8 +258,8 @@ body {
 @media (max-width: 768px) {
   .upcoming-group-component {
     flex: 0 0 calc(100% - 20px);
-    min-width: 100%;
-    max-width: 100%;
+    min-width: 90%;
+    max-width: 90%;
     border-radius: 48px;
     height: 300px;
     margin-bottom: 20px;
