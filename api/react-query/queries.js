@@ -120,10 +120,10 @@ export const useApplyOrganiser = () => {
 };
 
 // Get All Events By Organiser ID
-export const useGetAllEventByOrgId = (id) => {
+export const useGetAllEventByOrgId = (id, datetype) => {
   return useQuery({
-    queryKey: ["eventbyorgid", id],
-    queryFn: () => getAllEventByOrgId(id),
+    queryKey: ["eventbyorgid", id, datetype],
+    queryFn: () => getAllEventByOrgId(id, datetype),
     enabled: !!id,
     onSuccess: (data) => {
       console.log("All Events fetched successfully:", data);

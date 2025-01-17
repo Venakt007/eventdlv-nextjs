@@ -1,11 +1,11 @@
-import EventCard from '@/components/shared/EventCard'
-import React from 'react'
+import EventCard from "@/components/shared/EventCard"
+import React from "react"
 
 const EventList = ({ events }) => {
   const eventList = events?.data?.events
 
   if (!Array.isArray(eventList)) {
-    return <p className='text-red-500'>No events available.</p>
+    return <p className="text-red-500">No events available.</p>
   }
 
   return (
