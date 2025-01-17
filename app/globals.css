@@ -129,6 +129,10 @@ body {
   @apply flex flex-col flex-1 gap-5 pt-3 pb-5 px-6 md:px-8 lg:px-14 custom-scrollbar;
 }
 
+.common-container2 {
+  @apply flex flex-col flex-1 gap-5 pt-3 pb-5 custom-scrollbar;
+}
+
 /* All Users */
 .user-container {
   @apply max-w-5xl flex flex-col items-start w-full gap-4 md:gap-9;
@@ -168,6 +172,26 @@ body {
   background: #7878a3;
 }
 
+
+.group-container2 {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 5px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Hides the scrollbar in Firefox */
+  position: relative;
+  scroll-snap-type: x mandatory;
+  /* Ensures smooth snapping */
+}
+
+.group-container2::-webkit-scrollbar {
+  display: none;
+  /* Hides the scrollbar in Chrome, Edge, and Safari */
+}
+
+
 .group-component {
   flex: 0 0 calc(32.333% - 50px);
   /* Adjusted for horizontal scrolling */
@@ -184,6 +208,70 @@ body {
     0px 7px 7px rgba(122, 122, 122, 0.09), 0px 2px 4px rgba(122, 122, 122, 0.1);
   min-width: 257px;
   max-width: 357px;
+}
+
+.upcoming-group-component {
+  flex: 0 0 calc(32.333% - 50px);
+  background-color: #ffffff;
+  font-family: "Koulen", sans-serif;
+  border-radius: 78px;
+  box-shadow: 0px 43px 12px rgba(122, 122, 122, 0),
+    0px 28px 11px rgba(122, 122, 122, 0.01),
+    0px 16px 9px rgba(122, 122, 122, 0.05),
+    0px 7px 7px rgba(122, 122, 122, 0.09), 0px 2px 4px rgba(122, 122, 122, 0.1);
+  min-width: 257px;
+  max-width: 447px;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Push content to the bottom */
+  padding: 10px;
+}
+
+/* Title alignment */
+.upevent-title {
+  word-wrap: break-word;
+  max-width: 50%;
+  font-size: 2rem;
+  color: #ffffff;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+
+/* Location alignment (fixed to bottom-right) */
+.upevent-location {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  max-width: 40%;
+  color: #fb554c;
+  font-size: 1.5rem;
+  text-align: right;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .upcoming-group-component {
+    flex: 0 0 calc(100% - 20px);
+    min-width: 100%;
+    max-width: 100%;
+    border-radius: 48px;
+    height: 300px;
+    margin-bottom: 20px;
+  }
+
+  .upevent-title {
+    font-size: 2rem;
+  }
+
+  .upevent-location {
+    font-size: 1.5rem;
+  }
 }
 
 .event-card-image {
@@ -303,63 +391,11 @@ body {
 }
 
 .button-container {
-  position: absolute;
-  right: 0;
-  margin: 20px;
-  /* Aligns the button container to the right edge of the parent */
-  /* Centers the button vertically within the parent */
-  transform: translateY(-50%);
-  /* Centers the button vertically */
-}
-
-.button {
-  background-color: transparent;
-  border: 2px solid black;
-  border-radius: 30px;
-  /* Adjust the radius for rounded corners */
-  padding: 5px 30px;
-  /* Adjust padding as needed */
-  color: black;
-  font-family: "Koulen", sans-serif;
-  /* Use your preferred font */
-  font-size: 1rem;
-  text-align: center;
-  text-decoration: none;
-  /* Removes underline for links */
-  display: inline-flex;
-  /* Changed to flex to align items */
+  display: flex;
   align-items: center;
-  /* Center items vertically */
-  gap: 8px;
-  /* Space between icon and text */
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
-  /* Smooth transition for hover effects */
+  justify-content: flex-end;
 }
 
-@media (max-width: 768px) {
-  .button {
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .button {
-    font-size: 0.8rem;
-  }
-}
-
-.button:hover {
-  background-color: black;
-  /* Background color on hover */
-  color: white;
-  /* Text color on hover */
-}
-
-.button:focus {
-  outline: none;
-  /* Removes default focus outline */
-}
 
 .button-icon {
   width: 20px;
@@ -896,10 +932,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ff6860;
   border-radius: 10px;
-  padding: 8px 12px;
-  margin-left: 5px;
+  margin-left: 8px;
   cursor: pointer;
 }
 

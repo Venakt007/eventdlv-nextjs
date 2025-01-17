@@ -1,5 +1,4 @@
 "use client"
-
 import {
   fetchLocationByCoords,
   setLocation,
@@ -11,6 +10,8 @@ import {
   HiOutlineAdjustments,
 } from "react-icons/hi"
 import { useDispatch, useSelector } from "react-redux"
+import Settingicon from "../../assets/buttons/setting.svg"
+import Image from "next/image"
 
 const cities = [
   "Mumbai",
@@ -107,7 +108,7 @@ const MetroCityDropdown = () => {
         </div>
       )}
       <div className="settings-button">
-        <HiOutlineAdjustments className="hero-dropdown-icon" />
+        <Image src={Settingicon} alt="Setting" />
       </div>
     </div>
   )

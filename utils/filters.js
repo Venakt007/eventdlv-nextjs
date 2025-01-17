@@ -30,7 +30,7 @@ export const priceFilters = {
   isOffline: "",
   city: "",
   minPrice: "1",
-  maxPrice: "50",
+  maxPrice: "500",
   isPublished: "false",
   isPaid: "",
   hashtagIds: "",
