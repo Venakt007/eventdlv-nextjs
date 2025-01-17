@@ -30,17 +30,36 @@ import { getRandomColorClass } from "@/utils/shared";
 import { CldImage } from "next-cloudinary";
 import Image from "next/image";
 import { EventSkeleton } from "@/components/shared/EventSkeleton";
+import { FaCopy } from "react-icons/fa";
+import { RWebShare } from "react-web-share";
 
 const EventDetails = ({ params }) => {
   const { eventId } = use(params);
   const { data: eventData, isLoading, error } = useGetEventById(eventId);
-
+  const [copyText, setCopyText] = useState("");
   const organiserId = eventData?.organiserId?._id;
   const router = useRouter();
   const [isUpcoming, setIsUpcoming] = useState(false);
   const [isAccepted, setIsAccepted] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const wordLimit = 20;
+
+  const handleCopy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyText("Copied!");
+      setTimeout(() => setCopyText(""), 10000); // Clear message after 10 seconds
+    } catch (error) {
+      setCopyText("Failed to copy");
+    }
+  };
+
+  useEffect(() => {
+    if (copyText !== '') {
+      toast.success(copyText);
+      setCopyText('');
+    }
+  }, [copyText]);
 
   useEffect(() => {
     if (eventData && eventData?.eventStartDate) {
@@ -427,9 +446,27 @@ const EventDetails = ({ params }) => {
                 src={shareIcon}
                 alt="Share"
                 className="mr-2 sm:mr-4 w-6 h-6"
-              />
-              <span>Share with Friends</span>
-            </div>
+            />
+            
+              <span className="cursor-pointer" onClick={() => handleCopy(window.location.href)}>
+                  Share with Friends
+              </span>   
+
+              <div className="flex items-center ml-auto">
+              <RWebShare
+                   data={{
+                     text: eventData.description,
+                     url: window.location.href,
+                     title: eventData.title,
+                   }}
+                   onClick={() => console.log("shared successfully!")}
+              >
+                   <button>Share 🔗</button>
+              </RWebShare>
+              </div>
+          </div>
+
+         
 
             {/* Age and Language Section */}
             <div className="bg-white border border-gray-300 p-4 sm:p-6 rounded-lg mb-4 sm:mb-2 text-gray-500">

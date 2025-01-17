@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/pagination";
 
 const ShowOrganizerProfile = ({ params }) => {
-  const organiserId = use(params).orgniserId || params.orgniserId;
+  const organiserId = use(params).organiserId || params.organiserId;
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data: events, isLoading: eventLoading } = useGetAllPublicEventByOrgId(
