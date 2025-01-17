@@ -452,7 +452,7 @@ const EventDetails = ({ params }) => {
                 className="cursor-pointer"
                 onClick={() => handleCopy(window.location.href)}
               >
-                Share with Friends
+                Copy to Clipboard
               </span>
 
               <div className="flex items-center ml-auto">
