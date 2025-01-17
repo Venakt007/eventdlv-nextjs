@@ -1,6 +1,6 @@
-import axios from 'axios'
+import axios from "axios"
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL + '/api/v1/user'
+const API_URL = process.env.NEXT_PUBLIC_API_URL + "/api/v1/user"
 
 // Refresh Token
 export const refreshToken = async () => {
@@ -14,7 +14,7 @@ export const refreshToken = async () => {
     )
     return response.data
   } catch (error) {
-    console.error('Error refreshing token:', error)
+    console.error("Error refreshing token:", error)
     throw error
   }
 }
@@ -31,7 +31,7 @@ export const handleApiCall = async (apiFunction, ...args) => {
         await refreshToken()
         return await apiFunction(...args)
       } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError)
+        console.error("Token refresh failed:", refreshError)
         throw refreshError
       }
     }
@@ -41,8 +41,6 @@ export const handleApiCall = async (apiFunction, ...args) => {
 
 // locationService
 export const getLocationByCoords = async (lat, lon) => {
-  console.log('Location')
-
   const url = `https://api.opencagedata.com/geocode/v1/json?q=${lat}%2C${lon}&key=eb88828eefe7485a9547b3fa0da61537`
 
   try {
@@ -51,7 +49,7 @@ export const getLocationByCoords = async (lat, lon) => {
 
     return city
   } catch (error) {
-    console.error('Error fetching location:', error)
+    console.error("Error fetching location:", error)
     throw error
   }
 }

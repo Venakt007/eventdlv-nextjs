@@ -134,10 +134,6 @@ body {
   @apply max-w-5xl flex flex-col items-start w-full gap-4 md:gap-9;
 }
 
-.common-container h1 {
-  color: #4e4f51;
-}
-
 .event-card-navigation-controls {
   display: flex;
   justify-content: flex-end;
@@ -466,8 +462,7 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  /* Ensures wrapping for small screens */
-  padding: 0 1rem;
+
 }
 
 .hero-greeting-section {
@@ -475,7 +470,7 @@ body {
   min-width: 200px;
 }
 
-.hero-greeting-title {
+.hero-greeting-title1 {
   font-family: "Koulen";
   line-height: 1;
   letter-spacing: 3px;
@@ -485,21 +480,21 @@ body {
 
 /* Responsive font size for medium screens */
 @media (max-width: 1200px) {
-  .hero-greeting-title {
+  .hero-greeting-title1 {
     font-size: 50px;
   }
 }
 
 /* Responsive font size for small screens */
 @media (max-width: 768px) {
-  .hero-greeting-title {
+  .hero-greeting-title1 {
     font-size: 38px;
   }
 }
 
 /* Responsive font size for very small screens */
 @media (max-width: 480px) {
-  .hero-greeting-title {
+  .hero-greeting-title1 {
     font-size: 40px;
   }
 }
@@ -559,7 +554,7 @@ body {
 }
 
 .hero-input2 {
-  width: 60px;
+  width: 43px;
 }
 
 .hero-search-icon {
@@ -901,9 +896,43 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #e0f2f1;
+  background-color: #ff6860;
   border-radius: 10px;
   padding: 8px 12px;
   margin-left: 5px;
   cursor: pointer;
+}
+
+/* SLider */
+
+/* slider.css */
+
+.slider {
+  width: 100%;
+  height: 8px;
+  background-color: #ddd;
+  border-radius: 4px;
+  position: relative;
+}
+
+/* Slider Thumb */
+.slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #E86154;
+  border: 2px solid #fff;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Centers the thumb vertically */
+  transition: left 0.3s ease;
+}
+
+.slider-track {
+  background-color: #b9bdb9;
+  border-radius: 4px;
+  height: 8px;
 }

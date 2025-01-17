@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import React, { use, useState } from "react"
-import { CldImage } from "next-cloudinary"
+import React, { use, useState } from "react";
+import { CldImage } from "next-cloudinary";
 import {
   FaCheckCircle,
   FaTwitter,
@@ -12,47 +12,51 @@ import {
   FaGlobe,
   FaEnvelope,
   FaPhone,
-} from "react-icons/fa"
+} from "react-icons/fa";
 
 // import Loader2 from '../../Ui/Loader2'
 // import EventCard from '../EventCard'
 import {
   useGetAllEventByOrgId,
-  useGetAllEventByOrgIdPaginated,
+  useGetAllPublicEventByOrgId,
   useGetOrganiserById,
-} from "@/api/react-query/queries"
-import EventCard from "@/components/shared/EventCard"
-import { Loader2 } from "lucide-react"
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
+} from "@/api/react-query/queries";
+import EventCard from "@/components/shared/EventCard";
+import { Loader2 } from "lucide-react";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 const ShowOrganizerProfile = ({ params }) => {
-  
-  
-  const organiserId = use(params).organiserId || params.organiserId
- const [currentPage, setCurrentPage] = useState(1)
+  const organiserId = use(params).orgniserId || params.orgniserId;
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const { data: events, isLoading: eventLoading, } =
-    useGetAllEventByOrgIdPaginated(organiserId,currentPage,5)
-  
-    const {
+  const { data: events, isLoading: eventLoading } = useGetAllPublicEventByOrgId(
+    { organiserId: organiserId }
+  );
+  const {
     data: organiserData,
     isLoading,
     isError,
     error,
-  } = useGetOrganiserById(organiserId)
-  console.log(organiserData);
+  } = useGetOrganiserById(organiserId);
+  console.log(events);
 
-  
   const handlePageChange = (page) => {
-    setCurrentPage(page)
-  }
+    setCurrentPage(page);
+  };
   // Handle loading state
   if (eventLoading || isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
         <Loader2 />
       </div>
-    )
+    );
   }
 
   // Handle error state
@@ -63,7 +67,7 @@ const ShowOrganizerProfile = ({ params }) => {
           Profile Not Found: {error?.message || "Profile Not Available"}
         </p>
       </div>
-    )
+    );
   }
 
   const socialMediaIcons = {
@@ -73,11 +77,11 @@ const ShowOrganizerProfile = ({ params }) => {
     linkedin: <FaLinkedin className="text-blue-600" />,
     youtube: <FaYoutube className="text-red-500" />,
     website: <FaGlobe className="text-gray-600" />,
-  }
+  };
 
   const handleSocialClick = (url) => {
-    window.open(url, "_blank")
-  }
+    window.open(url, "_blank");
+  };
   return (
     <div className="bg-white shadow-lg overflow-hidden font-sans background-1 lg:px-5 lg:py-5">
       {/* Background Image at the top */}
@@ -120,15 +124,15 @@ const ShowOrganizerProfile = ({ params }) => {
                 )}
               </h2>
               {/* Follower Count */}
-              <div className="text-lg font-semibold text-gray-500">
+              {/* <div className="text-lg font-semibold text-gray-500">
                 Followers {organiserData.followers?.length || "860"}
-              </div>
+              </div> */}
             </div>
 
             {/* Follow Button */}
-            <button className="bg-[#323334] text-white rounded-full py-2 ml-2 px-8">
+            {/* <button className="bg-[#323334] text-white rounded-full py-2 ml-2 px-8">
               Follow
-            </button>
+            </button> */}
           </div>
         </div>
 
@@ -213,70 +217,73 @@ const ShowOrganizerProfile = ({ params }) => {
           </div>
 
           {/* Past and Upcoming Events - Right Side */}
-           <div className="col-span-3">
+          <div className="col-span-3">
             <h3 className="text-xl font-semibold mb-4">
               Past & Upcoming Events
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-24">
-              {events.events.length ? (
-                events.events.map((event) => (
+              {events?.events?.length ? (
+                events?.events?.map((event) => (
                   <EventCard key={event._id} event={event} />
                 ))
               ) : (
                 <p>No Events.</p>
               )}
             </div>
-          </div> 
+          </div>
         </div>
         {/* Pagination Controls */}
-        {events &&
-            events.totalPages > 0 &&
-            (
-              <div className='flex justify-center mt-6'>
-                <Pagination>
-                  <PaginationContent>
-                    {/* Previous Button */}
-                    <PaginationItem>
-                    <PaginationPrevious
-                        href="#"
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
+        {events && events.totalPages > 0 && (
+          <div className="flex justify-center mt-6">
+            <Pagination>
+              <PaginationContent>
+                {/* Previous Button */}
+                <PaginationItem>
+                  <PaginationPrevious
+                    href="#"
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    className={
+                      currentPage === 1 ? "pointer-events-none opacity-50" : ""
+                    }
+                  >
+                    Previous
+                  </PaginationPrevious>
+                </PaginationItem>
+
+                {/* Dynamic Page Numbers */}
+                {Array.from({ length: events?.totalPages }, (_, index) => (
+                  <PaginationItem key={index}>
+                    <PaginationLink
+                      href="#"
+                      onClick={() => handlePageChange(index + 1)}
+                      isActive={currentPage === index + 1}
                     >
-                      Previous
-                    </PaginationPrevious>
-                    </PaginationItem>
+                      {index + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
 
-                    {/* Dynamic Page Numbers */}
-                    {Array.from({ length: events?.totalPages }, (_, index) => (
-                      <PaginationItem key={index}>
-                        <PaginationLink
-                          href='#'
-                          onClick={() => handlePageChange(index + 1)}
-                          isActive={currentPage === index+1}
-                        >
-                          {index + 1}
-                        </PaginationLink>
-                      </PaginationItem>
-                    ))}
+                {/* Next Button */}
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    className={
+                      currentPage === events?.totalPages
+                        ? "pointer-events-none opacity-50"
+                        : ""
+                    }
+                  >
+                    Next
+                  </PaginationNext>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
-                    {/* Next Button */}
-                    <PaginationItem>
-                      <PaginationNext
-                        href='#'
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        className={currentPage === events?.totalPages ? "pointer-events-none opacity-50" : ""}
-                      
-                      >
-                        Next
-                      </PaginationNext>
-                    </PaginationItem>
-                  </PaginationContent>
-                </Pagination>
-              </div>
-            )}
-        </div>  
-      </div> 
-  )
-}
-
-export default ShowOrganizerProfile
+export default ShowOrganizerProfile;
