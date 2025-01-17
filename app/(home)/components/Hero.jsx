@@ -58,19 +58,19 @@ export const Hero = () => {
     <div className="common-container">
       <div className="hero-top">
         <div className="hero-greeting-section ">
-          <h1 className="hero-greeting-title" style={{ margin: "0" }}>
+          <h1 className="hero-greeting-title1" style={{ margin: "0" }}>
             HELLO.....
           </h1>
           {user ? (
             <h1
-              className="hero-greeting-title"
+              className="hero-greeting-title1"
               style={{ color: "#8DBAB5", margin: "0" }}
             >
               {user.fullName.split(" ")[0]} {/* Only the first word */}
             </h1>
           ) : (
             <h1
-              className="hero-greeting-title"
+              className="hero-greeting-title1"
               style={{ color: "#8DBAB5", margin: "0" }}
             >
               Guest

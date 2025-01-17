@@ -179,7 +179,7 @@ const CategoryPage = ({ params }) => {
         <div className="absolute inset-0 bg-black opacity-30"></div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-8xl koulen-font">
-            {categoryname !== "allevent" ? categoryname : "All Event"}
+            {categoryname !== "allevent" ? categoryname : "All Events"}
           </h1>
           <input
             type="text"
@@ -193,7 +193,7 @@ const CategoryPage = ({ params }) => {
 
       <div className="flex flex-col lg:flex-row lg:mt-10 lg:ml-10">
         {/* Filters Section */}
-        <div className="w-full lg:w-1/6 p-5 bg-white rounded-lg shadow-md border-gray-300 border-2 relative">
+        <div className="w-full lg:h-[360px] lg:w-1/6 p-5 bg-white rounded-lg shadow-md border-gray-300 border-2 relative">
           <h2 className="text-2xl sm:text-2xl md:text-2xl lg:text-4xl xl:text-4xl text-[#323334] mb-4 koulen-font border-b-4 border-dashed border-gray-300">
             Filter
           </h2>
