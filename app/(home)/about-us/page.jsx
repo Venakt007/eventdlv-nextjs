@@ -1,5 +1,11 @@
-import React from "react"
-import Head from "next/head"
+import React from "react";
+import Head from "next/head";
+import About from "./components/about";
+import WhatWeDo from "./components/what-we-do";
+import bottomImage from "assets/about-us/bottom.svg";
+import Image from "next/image";
+import FounderAndTeam from "./components/FounderAndTeam";
+import BottomImage from "@/components/shared/BottomImage";
 
 const AboutUs = () => {
   return (
@@ -18,21 +24,15 @@ const AboutUs = () => {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.eventdtl.com/about-us" />
       </Head>
-      <div className="p-6 m-4 font-sans">
-        <h1 className="text-3xl font-bold mb-4">About Us</h1>
-        <h2 className="text-2xl font-semibold mb-2">Welcome to EventDTL</h2>
-        <p className="mb-4">
-          Your Ultimate Destination for Event Discovery and Booking.
-        </p>
-        <p>
-          EventDTL connects you with unforgettable events. Discover and book
-          concerts, festivals, workshops, and more with ease. We're here to make
-          event finding and ticketing simple and enjoyable, offering a seamless
-          experience for every event enthusiast.
-        </p>
+      <div className="min-h-screen">
+        <About />
+        <WhatWeDo />
+        <FounderAndTeam />
+        {/* Wide Image at the Bottom */}
+        <BottomImage />
       </div>
     </>
-  )
-}
+  );
+};
 
-export default AboutUs
+export default AboutUs;

@@ -452,17 +452,27 @@ const EventDetails = ({ params }) => {
                 className="cursor-pointer"
                 onClick={() => handleCopy(window.location.href)}
               >
-                Share with Friends
+                Copy to Clipboard
               </span>
 
               <div className="flex items-center ml-auto">
                 <RWebShare
                   data={{
-                    text: eventData.description,
+                    text: `🎉 Discover an Exciting Event! 🎉\n\n
+📝 **Title:** ${eventData?.title || "Untitled Event"}\n
+📅 **Date & Time:** ${
+                      eventData?.eventStartDate
+                        ? formatSafeDate(eventStartDate)
+                        : "Date Not Available"
+                    }\n
+📄 **Description:** ${eventData?.description || "No description available"}\n
+🌍 **Location:** ${location}\n
+💰 **Price:** ${ticketprice}\n
+🚀 **organize your own event**\n
+👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply)\n\n`,
                     url: window.location.href,
-                    title: eventData.title,
+                    title: `🎉 ${eventData?.title || "EventDTL"} 🎉`,
                   }}
-                  onClick={() => console.log("shared successfully!")}
                 >
                   <button>Share 🔗</button>
                 </RWebShare>

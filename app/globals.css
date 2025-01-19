@@ -172,7 +172,6 @@ body {
   background: #7878a3;
 }
 
-
 .group-container2 {
   display: flex;
   overflow-x: auto;
@@ -190,7 +189,6 @@ body {
   display: none;
   /* Hides the scrollbar in Chrome, Edge, and Safari */
 }
-
 
 .group-component {
   flex: 0 0 calc(32.333% - 50px);
@@ -258,8 +256,8 @@ body {
 @media (max-width: 768px) {
   .upcoming-group-component {
     flex: 0 0 calc(100% - 20px);
-    min-width: 100%;
-    max-width: 100%;
+    min-width: 90%;
+    max-width: 90%;
     border-radius: 48px;
     height: 300px;
     margin-bottom: 20px;
@@ -396,7 +394,6 @@ body {
   justify-content: flex-end;
 }
 
-
 .button-icon {
   width: 20px;
   /* Adjust size of the icon */
@@ -498,7 +495,6 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-
 }
 
 .hero-greeting-section {
@@ -954,7 +950,7 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background-color: #E86154;
+  background-color: #e86154;
   border: 2px solid #fff;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
   cursor: pointer;
@@ -969,4 +965,31 @@ body {
   background-color: #b9bdb9;
   border-radius: 4px;
   height: 8px;
+}
+
+/* Custom typing effect animation */
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.typing-effect {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid black; /* You can adjust the color and thickness */
+  width: 0;
+  animation: typing 3s steps(30) infinite, blink-caret 0.75s step-end infinite;
+  animation-delay: 0s, 2s; /* Start the typing effect immediately, but delay the blinking */
+}
+
+/* Cursor blink animation */
+@keyframes blink-caret {
+  50% {
+    border-color: transparent;
+  }
 }

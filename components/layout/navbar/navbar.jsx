@@ -1,48 +1,48 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useSelector, useDispatch } from "react-redux"
-import { logoutUser } from "@/store/slices/authSlice"
-import myTicketsIcon from "assets/icons/ticket.svg"
-import notificationIcon from "assets/icons/notification.svg"
-import profileIcon from "assets/icons/profile.svg"
-import createEventIcon from "assets/icons/add.svg"
-import menuIcon from "assets/icons/menu.png"
-import loginIcon from "assets/icons/login.png"
-import eventDTLLogo from "assets/eventdtl/EventDTL-Logo-white.png"
+import Link from "next/link";
+import { useSelector, useDispatch } from "react-redux";
+import { logoutUser } from "@/store/slices/authSlice";
+import myTicketsIcon from "assets/icons/ticket.svg";
+import notificationIcon from "assets/icons/notification.svg";
+import profileIcon from "assets/icons/profile.svg";
+import createEventIcon from "assets/icons/add.svg";
+import menuIcon from "assets/icons/menu.png";
+import loginIcon from "assets/icons/login.png";
+import eventDTLLogo from "assets/eventdtl/EventDTL-Logo-white.png";
 
-import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 const Navbar = () => {
-  const dispatch = useDispatch()
-  const { isAuthenticated } = useSelector((state) => state.auth)
+  const dispatch = useDispatch();
+  const { isAuthenticated } = useSelector((state) => state.auth);
 
   const handleLogout = () => {
-    dispatch(logoutUser())
-  }
+    dispatch(logoutUser());
+  };
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
 
-  const profileMenuRef = useRef(null)
-  const menuRef = useRef(null)
+  const profileMenuRef = useRef(null);
+  const menuRef = useRef(null);
 
   useEffect(() => {
     if (!isAuthenticated) {
-      setIsProfileMenuOpen(false)
+      setIsProfileMenuOpen(false);
     }
-  }, [isAuthenticated])
+  }, [isAuthenticated]);
 
   const toggleProfileMenu = (e) => {
-    e.stopPropagation()
+    e.stopPropagation();
     if (isProfileMenuOpen == true) {
-      setIsProfileMenuOpen(false)
+      setIsProfileMenuOpen(false);
     } else if (isProfileMenuOpen == false) {
-      setIsProfileMenuOpen(true)
+      setIsProfileMenuOpen(true);
     }
-    setIsMenuOpen(false)
-  }
+    setIsMenuOpen(false);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -52,30 +52,30 @@ const Navbar = () => {
         menuRef.current &&
         !menuRef.current.contains(e.target)
       ) {
-        setIsMenuOpen(false)
+        setIsMenuOpen(false);
       }
-    }
+    };
 
     const handleScroll = () => {
-      setIsProfileMenuOpen(false)
-      setIsMenuOpen(false)
-    }
+      setIsProfileMenuOpen(false);
+      setIsMenuOpen(false);
+    };
 
-    document.addEventListener("click", handleClickOutside)
-    window.addEventListener("scroll", handleScroll)
+    document.addEventListener("click", handleClickOutside);
+    window.addEventListener("scroll", handleScroll);
 
     return () => {
-      document.removeEventListener("click", handleClickOutside)
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
+      document.removeEventListener("click", handleClickOutside);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
-  const toggleMenu = () => setIsMenuOpen((prev) => !prev)
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
   const handleLinkClick = () => {
-    setIsProfileMenuOpen(false)
-    setIsMenuOpen(false)
-  }
+    setIsProfileMenuOpen(false);
+    setIsMenuOpen(false);
+  };
 
   return (
     <nav className="bg-[#2e2e2e] text-white px-4 lg:px-8 py-4 flex items-center justify-between  font-semibold font-sans">
@@ -284,7 +284,7 @@ const Navbar = () => {
         </Link>
       )}
     </nav>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

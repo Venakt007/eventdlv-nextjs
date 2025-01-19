@@ -1,4 +1,5 @@
 "use client"
+
 import React from "react"
 import locationIcon from "assets/icons/location1.svg"
 import dateIcon from "assets/icons/calender1.svg"
@@ -15,11 +16,14 @@ import { useLikeEvent } from "@/api/react-query/queries"
 import { useSelector, useDispatch } from "react-redux"
 import { toast } from "sonner"
 import { updateLikedEvents } from "@/store/slices/authSlice"
+import { RWebShare } from "react-web-share"
 
 const EventCard = ({ event }) => {
   const user = useSelector((state) => state.auth.user)
   const dispatch = useDispatch()
   const likeMutation = useLikeEvent()
+
+  console.log(event)
 
   // Safely truncate text by character limit
   const truncateText = (text, charLimit) => {
@@ -182,11 +186,30 @@ const EventCard = ({ event }) => {
             />
           </div>
 
-          <Image
-            src={groupIcon2}
-            alt="Share Event"
-            className="cursor-pointer transition-transform duration-300 hover:scale-110"
-          />
+          <RWebShare
+            data={{
+              text: `🎉 Discover an Exciting Event! 🎉\n\n
+📝 **Title:** ${event?.title || "Untitled Event"}\n
+📅 **Date & Time:** ${
+                event?.eventStartDate
+                  ? formatEventDate(event.eventStartDate)
+                  : "Date Not Available"
+              }\n
+📄 **Description:** ${event?.description || "No description available"}\n
+🌍 **Location:** ${getLocation()}\n
+💰 **Price:** ${getEventPrice()}\n
+🚀 **organize your own event**\n
+👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply)\n\n`,
+              url: `/event/${event?._id || ""}`,
+              title: `🎉 ${event?.title || "EventDTL"} 🎉`,
+            }}
+          >
+            <Image
+              src={groupIcon2}
+              alt="Share Event"
+              className="cursor-pointer transition-transform duration-300 hover:scale-110"
+            />
+          </RWebShare>
         </div>
       </div>
     </div>

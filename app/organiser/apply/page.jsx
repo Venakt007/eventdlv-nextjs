@@ -60,7 +60,7 @@ const OrganiserApply = () => {
     const handleRouting = () => {
       if (user.userType === "organiser") {
         toast.info("You are Already an Organiser")
-        router.push("/organiser/dashboard")
+        router.push("/organiser")
       }
       if (user.userType === "orgInreview") {
         toast.info("Your Application is under review")
