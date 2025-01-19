@@ -30,17 +30,36 @@ import { getRandomColorClass } from "@/utils/shared"
 import { CldImage } from "next-cloudinary"
 import Image from "next/image"
 import { EventSkeleton } from "@/components/shared/EventSkeleton"
+import { FaCopy } from "react-icons/fa"
+import { RWebShare } from "react-web-share"
 
 const EventDetails = ({ params }) => {
   const { eventId } = use(params)
   const { data: eventData, isLoading, error } = useGetEventById(eventId)
-
+  const [copyText, setCopyText] = useState("")
   const organiserId = eventData?.organiserId?._id
   const router = useRouter()
   const [isUpcoming, setIsUpcoming] = useState(false)
   const [isAccepted, setIsAccepted] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
   const wordLimit = 20
+
+  const handleCopy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopyText("Copied!")
+      setTimeout(() => setCopyText(""), 10000) // Clear message after 10 seconds
+    } catch (error) {
+      setCopyText("Failed to copy")
+    }
+  }
+
+  useEffect(() => {
+    if (copyText !== "") {
+      toast.success(copyText)
+      setCopyText("")
+    }
+  }, [copyText])
 
   useEffect(() => {
     if (eventData && eventData?.eventStartDate) {
@@ -57,6 +76,8 @@ const EventDetails = ({ params }) => {
       </>
     )
   }
+
+  console.log(eventData)
 
   if (error) {
     return (
@@ -88,9 +109,6 @@ const EventDetails = ({ params }) => {
     city,
     maplocation,
   } = eventData
-
-  console.log(eventData)
-
   const words = description?.split(" ")
 
   const toggleExpansion = () => {
@@ -203,14 +221,17 @@ const EventDetails = ({ params }) => {
               {hashtagIds &&
                 hashtagIds.length > 0 &&
                 hashtagIds.map((hashtag, index) => (
-                  <span
-                    key={index}
-                    className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
-                  >
-                    #{hashtag.name}
-                  </span>
+                  <Link key={index} href={`/hashtag/${hashtag._id}`}>
+                    <span
+                      key={index}
+                      className={`mr-2 ${getRandomColorClass()} text-sm lg:text-base font-semibold bg-gray-200 rounded-full px-3 py-1 mt-1`}
+                    >
+                      #{hashtag.name}
+                    </span>
+                  </Link>
                 ))}
             </div>
+
             <div className="mt-4 sm:mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Utilities Section */}
               <div className="hidden md:flex flex-col">
@@ -426,7 +447,36 @@ const EventDetails = ({ params }) => {
                 alt="Share"
                 className="mr-2 sm:mr-4 w-6 h-6"
               />
-              <span>Share with Friends</span>
+
+              <span
+                className="cursor-pointer"
+                onClick={() => handleCopy(window.location.href)}
+              >
+                Copy to Clipboard
+              </span>
+
+              <div className="flex items-center ml-auto">
+                <RWebShare
+                  data={{
+                    text: `🎉 Discover an Exciting Event! 🎉\n\n
+📝 **Title:** ${eventData?.title || "Untitled Event"}\n
+📅 **Date & Time:** ${
+                      eventData?.eventStartDate
+                        ? formatSafeDate(eventStartDate)
+                        : "Date Not Available"
+                    }\n
+📄 **Description:** ${eventData?.description || "No description available"}\n
+🌍 **Location:** ${location}\n
+💰 **Price:** ${ticketprice}\n
+🚀 **organize your own event**\n
+👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply)\n\n`,
+                    url: window.location.href,
+                    title: `🎉 ${eventData?.title || "EventDTL"} 🎉`,
+                  }}
+                >
+                  <button>Share 🔗</button>
+                </RWebShare>
+              </div>
             </div>
 
             {/* Age and Language Section */}

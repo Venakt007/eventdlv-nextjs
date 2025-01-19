@@ -14,19 +14,24 @@ import {
 } from "@/components/ui/table"
 import DashboardSummary from "./components/DashboardSummary"
 import Link from "next/link"
+import Loader4 from "@/components/ui/Loading4"
 
 const EventSections = () => {
   const { user } = useSelector((state) => state.auth)
+  const [activeTab, setActiveTab] = useState("upcoming")
+
   const {
     data: eventsData = [],
     isLoading,
     error,
-  } = useGetAllEventByOrgId(user?.organiser?._id)
-
-  const [activeTab, setActiveTab] = useState("upcoming")
+  } = useGetAllEventByOrgId(user?.organiser?._id, activeTab)
 
   if (isLoading) {
-    return <div className="text-center py-4">Loading events...</div>
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader4 />
+      </div>
+    )
   }
 
   if (error) {

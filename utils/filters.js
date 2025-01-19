@@ -8,7 +8,7 @@ export const defaultFilters = {
   isPaid: "",
   hashtagIds: "",
   startDate: "",
-  endDate: "",
+  datetype: "upcoming",
   sortBy: "eventStartDate:desc",
 }
 
@@ -21,8 +21,6 @@ export const categoryFilters = {
   isPublished: "false",
   isPaid: "true",
   hashtagIds: "",
-  startDate: "",
-  endDate: "",
   sortBy: "eventStartDate:desc",
 }
 
@@ -32,12 +30,10 @@ export const priceFilters = {
   isOffline: "",
   city: "",
   minPrice: "1",
-  maxPrice: "50",
+  maxPrice: "500",
   isPublished: "false",
   isPaid: "",
   hashtagIds: "",
-  startDate: "",
-  endDate: "",
   sortBy: "eventStartDate:desc",
 }
 
@@ -48,7 +44,5 @@ export const upcomingFilters = {
   city: "",
   isPublished: "false",
   hashtagIds: "",
-  startDate: "",
-  endDate: "",
   sortBy: "eventStartDate:desc",
 }

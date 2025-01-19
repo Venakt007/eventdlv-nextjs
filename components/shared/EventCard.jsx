@@ -1,4 +1,5 @@
 "use client"
+
 import React from "react"
 import locationIcon from "assets/icons/location1.svg"
 import dateIcon from "assets/icons/calender1.svg"
@@ -15,19 +16,19 @@ import { useLikeEvent } from "@/api/react-query/queries"
 import { useSelector, useDispatch } from "react-redux"
 import { toast } from "sonner"
 import { updateLikedEvents } from "@/store/slices/authSlice"
+import { RWebShare } from "react-web-share"
 
 const EventCard = ({ event }) => {
   const user = useSelector((state) => state.auth.user)
   const dispatch = useDispatch()
   const likeMutation = useLikeEvent()
 
-  // Safely truncate text
-  const truncateText = (text, wordLimit) => {
+  console.log(event)
+
+  // Safely truncate text by character limit
+  const truncateText = (text, charLimit) => {
     if (!text || typeof text !== "string") return ""
-    const words = text.split(" ")
-    return words.length > wordLimit
-      ? words.slice(0, wordLimit).join(" ") + "..."
-      : text
+    return text.length > charLimit ? text.slice(0, charLimit) + "..." : text
   }
 
   // Safely format date
@@ -134,10 +135,10 @@ const EventCard = ({ event }) => {
         />
         <div className="px-4 font-semibold font-sans">
           <div className="event-title">
-            {truncateText(event?.title || "Untitled Event", 3)}
+            {truncateText(event?.title || "Untitled Event", 25)}
           </div>
           <div className="event-description">
-            {truncateText(event?.description || "No description available", 3)}
+            {truncateText(event?.description || "No description available", 27)}
           </div>
           <div className="event-info flex justify-between mt-2">
             <div className="event-location flex items-center">
@@ -164,7 +165,7 @@ const EventCard = ({ event }) => {
         </div>
       </Link>
       <div className="event-bottom px-4 pt-2 flex justify-between items-center ">
-        <div className="event-price flex items-center">
+        <div className="event-price flex items-center font-bold">
           <Image
             src={imagesData.currencyIcon}
             alt="Currency Icon"
@@ -185,11 +186,30 @@ const EventCard = ({ event }) => {
             />
           </div>
 
-          <Image
-            src={groupIcon2}
-            alt="Share Event"
-            className="cursor-pointer transition-transform duration-300 hover:scale-110"
-          />
+          <RWebShare
+            data={{
+              text: `🎉 Discover an Exciting Event! 🎉\n\n
+📝 **Title:** ${event?.title || "Untitled Event"}\n
+📅 **Date & Time:** ${
+                event?.eventStartDate
+                  ? formatEventDate(event.eventStartDate)
+                  : "Date Not Available"
+              }\n
+📄 **Description:** ${event?.description || "No description available"}\n
+🌍 **Location:** ${getLocation()}\n
+💰 **Price:** ${getEventPrice()}\n
+🚀 **organize your own event**\n
+👉 Visit [EventDTL](https://event-dtl.vercel.app/organiser/apply)\n\n`,
+              url: `/event/${event?._id || ""}`,
+              title: `🎉 ${event?.title || "EventDTL"} 🎉`,
+            }}
+          >
+            <Image
+              src={groupIcon2}
+              alt="Share Event"
+              className="cursor-pointer transition-transform duration-300 hover:scale-110"
+            />
+          </RWebShare>
         </div>
       </div>
     </div>
