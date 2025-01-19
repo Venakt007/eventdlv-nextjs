@@ -1,11 +1,14 @@
-import "./globals.css"
-import { Providers } from "../store/providers"
-import { Toaster } from "sonner"
+import "./globals.css";
+import { Providers } from "../store/providers";
+import { Toaster } from "sonner";
 
 export const metadata = {
   title: "EventDTL",
-  description: "Book Events",
-}
+  description:
+    "Discover EventDTL - your ultimate destination for event discovery and booking. Explore unforgettable concerts, festivals, workshops, and more. Seamless event finding and ticketing experience for every enthusiast",
+  keywords:
+    "Event discovery, event booking, concerts, festivals, workshops, EventDTL, ticketing, events near me",
+};
 
 export default function RootLayout({ children }) {
   return (
@@ -52,5 +55,5 @@ export default function RootLayout({ children }) {
         <Toaster />
       </body>
     </html>
-  )
+  );
 }
