@@ -15,11 +15,11 @@ export const footerData = [
     items: [
       {
         name: "Free Event Registration",
-        href: "/services/free-event-registration",
+        href: "/organiser/apply",
       },
-      { name: "Sell Tickets Online", href: "/services/sell-tickets-online" },
-      { name: "Create Event", href: "/services/create-event" },
-      { name: "Organizer Features", href: "/services/organizer-features" },
+      { name: "Sell Tickets Online", href: "/organiser/apply" },
+      { name: "Create Event", href: "/event/create-event" },
+      { name: "Organizer Features", href: "/organiser/apply" },
       { name: "Why EventDTL", href: "/services/why-eventdtl" },
     ],
   },
@@ -38,9 +38,9 @@ export const footerData = [
   {
     title: "Connect with Us",
     items: [
-      { name: "Contact Support", href: "/support" },
-      { name: "Help Line", href: "/helpline" },
-      { name: "Chat with us", href: "/chat" },
+      { name: "Contact Support", href: "/contact-us" },
+      { name: "Help Line", href: "/contact-us" },
+      { name: "Chat with us", href: "/contact-us" },
     ],
   },
-]
+];

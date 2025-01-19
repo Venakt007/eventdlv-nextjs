@@ -5,6 +5,7 @@ import WhatWeDo from "./components/what-we-do";
 import bottomImage from "assets/about-us/bottom.svg";
 import Image from "next/image";
 import FounderAndTeam from "./components/FounderAndTeam";
+import BottomImage from "@/components/shared/BottomImage";
 
 const AboutUs = () => {
   return (
@@ -28,13 +29,7 @@ const AboutUs = () => {
         <WhatWeDo />
         <FounderAndTeam />
         {/* Wide Image at the Bottom */}
-        <div className="mt-16 flex justify-center">
-          <Image
-            src={bottomImage}
-            alt="Wide Image"
-            className="w-full max-w-4xl rounded-lg"
-          />
-        </div>
+        <BottomImage />
       </div>
     </>
   );

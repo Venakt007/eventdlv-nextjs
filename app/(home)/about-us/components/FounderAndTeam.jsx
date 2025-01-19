@@ -88,7 +88,7 @@ const FounderAndTeam = () => {
                   <Image
                     src={member.img}
                     alt={member.name}
-                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-2xl border-4 border-white shadow-lg mb-3"
+                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-2xl border-8 border-white shadow-lg mb-3"
                   />
                   <p className="font-bold text-sm sm:text-base md:text-lg">
                     {member.name}
@@ -133,7 +133,7 @@ const FounderAndTeam = () => {
                   <Image
                     src={member.img}
                     alt={member.name}
-                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-2xl border-4 border-white shadow-lg mb-3"
+                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-2xl border-8 border-white shadow-lg mb-3"
                   />
                   <p className="font-bold text-sm sm:text-base md:text-lg">
                     {member.name}
